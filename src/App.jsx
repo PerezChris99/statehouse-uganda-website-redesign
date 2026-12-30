@@ -22,7 +22,7 @@ export function App() {
     document.documentElement.dataset.theme=theme;
     document.documentElement.dataset.contrast=contrast?"high":"normal";
     document.documentElement.dataset.underline=underline?"yes":"no";
-    document.documentElement.style.setProperty("--scale",String(scale));
+    document.documentElement.style.setProperty("--sh-scale",String(scale));
   },[theme,scale,contrast,underline]);
   return <SiteShell>
     <RouteEffects/>

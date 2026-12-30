@@ -1,3 +1,2 @@
-# API requests are proxied only after a real mock API host is configured in netlify.toml.
-# The React Router SPA fallback keeps direct refreshes on nested routes working.
+# Pre-rendered static routes are served as files. Unknown and dynamic content routes fall back to the React application.
  /* /index.html 200
