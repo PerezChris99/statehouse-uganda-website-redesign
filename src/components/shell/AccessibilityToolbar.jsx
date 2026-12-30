@@ -27,9 +27,9 @@ export function AccessibilityToolbar() {
         <Accessibility aria-hidden="true" />
       </button>
 
-      {open && (
-        <section
+      <section
           id="accessibility-panel"
+          hidden={!open}
           className="accessibility-panel"
           aria-labelledby="accessibility-panel-title"
         >
@@ -65,8 +65,7 @@ export function AccessibilityToolbar() {
           <label><input type="checkbox" checked={underline} onChange={toggleUnderline} /> Underline links</label>
 
           <button className="preference-reset" type="button" onClick={reset}>Reset display settings</button>
-        </section>
-      )}
+      </section>
     </div>
   );
 }
