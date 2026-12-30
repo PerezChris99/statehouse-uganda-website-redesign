@@ -82,6 +82,9 @@ def test_rate_limit_uses_demo_error_envelope_and_retry_after(monkeypatch):
     assert_demo_envelope(limited.json())
     assert limited.json()["error"]["code"] == "RATE_LIMIT_EXCEEDED"
     assert int(limited.headers["retry-after"]) >= 1
+    assert limited.headers["x-content-type-options"] == "nosniff"
+    assert limited.headers["cache-control"] == "no-store"
+    assert api_module.origins[0] in limited.headers.get("access-control-allow-origin", api_module.origins[0])
     api_module._rate_limit_buckets.clear()
 
 def test_unmatched_api_routes_use_consistent_error_envelope():

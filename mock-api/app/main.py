@@ -78,13 +78,6 @@ origins = [
     ).split(",")
     if origin.strip()
 ]
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=origins,
-    allow_credentials=False,
-    allow_methods=["GET", "POST", "OPTIONS"],
-    allow_headers=["Accept", "Content-Type"],
-)
 
 class SecurityHeadersMiddleware(BaseHTTPMiddleware):
     async def dispatch(self, request, call_next):
@@ -103,6 +96,14 @@ class DemoRateLimitMiddleware(BaseHTTPMiddleware):
         now = time.monotonic()
         retry_after = 0
         with _rate_limit_lock:
+            if len(_rate_limit_buckets) > 10000:
+                stale_before = now - RATE_LIMIT_WINDOW_SECONDS
+                stale_hosts = [
+                    host for host, entries in _rate_limit_buckets.items()
+                    if not entries or entries[-1] <= stale_before
+                ]
+                for host in stale_hosts:
+                    _rate_limit_buckets.pop(host, None)
             bucket = _rate_limit_buckets[client_host]
             cutoff = now - RATE_LIMIT_WINDOW_SECONDS
             while bucket and bucket[0] <= cutoff:
@@ -130,8 +131,17 @@ class DemoRateLimitMiddleware(BaseHTTPMiddleware):
         response.headers["X-RateLimit-Remaining"] = str(remaining)
         return response
 
-app.add_middleware(SecurityHeadersMiddleware)
+# Add the limiter first and CORS last so preflight and 429 responses also receive CORS headers.
 app.add_middleware(DemoRateLimitMiddleware)
+app.add_middleware(SecurityHeadersMiddleware)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Accept", "Content-Type"],
+    expose_headers=["Retry-After", "X-RateLimit-Limit", "X-RateLimit-Remaining"],
+)
 
 @app.exception_handler(RequestValidationError)
 async def validation_error(request: Request, exc: RequestValidationError):
