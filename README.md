@@ -1,135 +1,106 @@
-# Presidency & State House — Uganda
-### Independent public-information website concept
+# State House Uganda — Digital Experience Rebuild (Concept)
 
-An independent redesign concept exploring a clearer, more accessible way to navigate public information about the Presidency and State House of Uganda.
+An independent, non-commissioned digital experience concept for navigating public information about the Presidency and State House of Uganda.
 
-> **This is an independent concept, not the official State House website.** It is not commissioned, operated, affiliated with, approved or endorsed by State House, the Presidency or the Government of Uganda.
+> **Concept redesign — demonstration only. Not the official State House website.** This project is not commissioned, operated, affiliated with, approved or endorsed by State House, the Presidency or the Government of Uganda. It is not a government service.
 
-## Project status
+## Technology
 
-The first static frontend implementation is now present. It provides a responsive, multi-page public-information experience with source-linked institutional summaries and project notices.
-
-| Area | Current state |
+| Layer | Technology |
 |---|---|
-| Public-facing frontend | Initial static implementation present |
-| Content | Small, source-attributed starter set |
-| Runtime architecture | Static HTML, CSS and vanilla JavaScript |
-| API / database / authentication | Not required or implemented |
-| Forms / citizen-data processing | Not included |
-| Automated test suite | Source-level tests included; run manually |
-| CI pipeline | Intentionally not configured |
-| Deployment | Not selected or approved |
-| Production approval | Not granted |
+| Frontend | React 18, JavaScript JSX, Vite 8 |
+| Routing | React Router 6 |
+| Interface state | Zustand |
+| Localisation | i18next + react-i18next (English, Luganda, Kiswahili resources) |
+| Styling | Hand-authored CSS, CSS Modules, custom properties, cascade layers, container queries and responsive layout |
+| Demo API | FastAPI / Python 3.11 under `mock-api/` |
+| Frontend verification | Vitest, React Testing Library, Playwright, axe-core |
+| Source quality | ESLint, Stylelint |
+| Static hosting | Netlify (prepared; not deployed) |
+| API hosting | Separate Python host required; not yet selected |
 
-The implementation is a first product slice, not a claim of complete content coverage, official approval or production readiness.
+No TypeScript, Tailwind, UI component framework, CSS-in-JS, Redux, AI-generated human imagery or CI workflow is used.
 
-## What the application contains
+## Product scope
 
-- **Home:** project introduction, institutional entry points and links to original public sources.
-- **The Presidency:** a concise summary based on the Office of the President's published institutional overview.
-- **State House:** a source-attributed summary based on the Uganda Media Centre's public State House profile.
-- **Public records:** a directory of institutional websites and official publications.
-- **About this concept:** explicit project boundaries and identity safeguards.
-- **Accessibility:** implementation target and outstanding verification requirements.
-- **Privacy:** current static-site data footprint and hosting caveats.
+The application contains the supplied route inventory for About Uganda, the State House, the Presidency, Government, National Priorities, Presidential Initiatives, the Media Centre, contact and protocol information, service documents, FAQs, sitemap, search and legal pages.
 
-The application uses original typography and abstract CSS artwork. It does not use State House seals, the Coat of Arms, official portraits or unapproved third-party media.
+Static routes are pre-rendered for direct loading and no-JavaScript first content. Parameterised routes receive pre-rendered demonstration templates. Shared templates support articles, media archives, galleries, historical profiles, bills and initiatives. Cabinet and Assented Bills have accessible data-table templates.
+
+The mock API returns demonstration envelopes with `source`, `lastUpdated` and `isDemo: true`. The people, Cabinet, bills, initiative and media arrays are intentionally empty until authorised, source-verified records are available.
+
+## Non-negotiable safeguards
+
+- Do not invent names, offices, Cabinet records, appointments, dates, laws, statistics, initiatives, PPU publications or quotations.
+- Every future news article, speech, statement and press release must display **By PPU**, its original publication date and authoritative source.
+- Statistics require a current authoritative source and a last-updated date. Unverified or stale figures are omitted.
+- Official portraits, Coat of Arms, State House identity and photographs require exact official files and written permission. No AI-generated images of real people or generic stock portraits.
+- No visitor accounts, real-data contact submissions, protocol requests, payments, bookings or citizen case processing.
+- Demo forms are disabled. API POST routes return HTTP 410 and confirm that nothing is accepted, stored or transmitted.
+- Translations are not represented as complete until human-reviewed in Luganda and Kiswahili.
+- Keep the independent-concept notice and crawl block in place until the content, legal, identity and rights gates are approved.
+
+Read [Safety guardrails](docs/04-governance/SAFETY_GUARDRAILS.md), [Brand and symbols](docs/brand-and-symbols.md), [Legal safeguards](docs/legal-safeguards.md) and [Privacy](PRIVACY.md).
 
 ## Architecture
 
-The current implementation is deliberately static and read-only. The browser renders authored HTML and loads shared CSS and a small navigation script. Institutional summaries link back to their source publishers.
-
 ```mermaid
-flowchart LR
-    V[Visitor] --> P[Static HTML pages]
-    P --> UI[Shared responsive styles]
-    P --> JS[Small navigation script]
-    P --> C[Source-attributed summaries]
-    C --> S[Official source websites]
-    S -->|Original records and services| V
+flowchart TD
+  Visitor[Visitor] --> Pages[Pre-rendered React pages]
+  Pages --> Shell[Shared responsive shell]
+  Shell --> Routes[React Router route templates]
+  Routes --> State[Zustand preferences]
+  Routes --> Locale[i18next language resources]
+  Routes --> Adapter[Demo API adapter]
+  Adapter --> API[FastAPI mock service]
+  API --> Envelope[isDemo + source + lastUpdated]
+  Envelope --> Templates[Verified-only content templates]
+  Templates --> Visitor
 ```
 
-There is no application API, database, user account, authentication, analytics integration, payment flow or citizen-submission workflow. Those are intentionally absent because the current scope does not require them.
+Official source records remain with their publishers. The concept links outward and does not impersonate or proxy government services.
 
-## Content and source policy
+## Repository status
 
-- Institutional claims must be traceable to an authoritative source.
-- Summaries must retain the meaning and context of the original record.
-- Original publication dates must never be guessed or replaced by review dates.
-- Full articles, protected marks and third-party media are not republished without rights clearance.
-- Time-sensitive officeholder, Cabinet, programme, legal and statistical information is excluded until verified and reviewed.
-- External links are visibly treated as links to other publishers.
+| Area | Status |
+|---|---|
+| React/Vite/JSX frontend | Source implemented on `perez`; production build not yet executed |
+| Supplied route catalogue | Route patterns represented; browser verification not yet run |
+| Shared shell and page templates | Implemented in source; visual/keyboard audit pending |
+| Demo API contract | Implemented; 8 API tests passed in a local test harness reconstructed from committed source |
+| Real official content | Blocked on source verification and content-owner review |
+| Official portraits / media / identity | Blocked on written rights and source files |
+| Luganda / Kiswahili | UI labels exist; full route translations require human review |
+| Netlify | Build, pre-render, redirect and header configuration prepared; no deploy preview yet |
+| Legacy 301 redirects | Blocked on complete live WordPress URL export |
+| Accessibility / performance | Engineering patterns present; full axe, manual and Lighthouse audits not run |
 
-Starter source records:
-- [Office of the President — About](https://www.op.go.ug/about)
-- [State House — official website](https://statehouse.go.ug/)
-- [Uganda Media Centre — State House profile](https://www.mediacentre.go.ug/ministry/state-house)
-- [Office of the President — Client Charter](https://op.go.ug/sites/default/files/2026-03/CLIENT%20CHARTER%20FY%202025-2026%20-%20%202029-2030.pdf)
+The code has not been declared production-ready. See [QA report](docs/qa.md), [problems](docs/problems.md) and [backlog](docs/backlog.md).
 
-## Safety, privacy and accessibility
+## Development and release policy
 
-The site must remain clearly independent. It must not simulate an official government portal or invite visitors to submit personal information. No NINs, passwords, citizen records, payments, appointment requests or case details may be collected.
+- `perez` is the development branch.
+- `main` is the production branch and must not be changed until the final release gate passes.
+- No CI pipeline or GitHub Actions workflow is used.
+- Manual test results must identify the exact code revision and method. A check not run is marked **not run**.
+- Every decision belongs in [docs/decisions.md](docs/decisions.md); every defect in [docs/problems.md](docs/problems.md); each deferral in [docs/backlog.md](docs/backlog.md).
 
-The accessibility target is WCAG 2.2 Level AA. This is an engineering target, not a conformance claim. Browser, keyboard, screen-reader, contrast and responsive verification remain release activities.
+## Netlify hosting
 
-Read [Safety guardrails](docs/04-governance/SAFETY_GUARDRAILS.md), [Security and privacy](docs/04-governance/SECURITY_AND_PRIVACY.md) and [Accessibility requirements](docs/03-design/ACCESSIBILITY.md).
+Netlify build configuration uses `npm run build`, publishes `dist/`, pre-renders route HTML, and generates content-security policy hashes for the JSON-LD metadata. The Python API runs separately. See [Netlify hosting preparation](docs/netlify-hosting.md). No production deployment has been made.
 
-## Quality and delivery
+## Key documents
 
-A dependency-free source-level test suite is included. Tests and acceptance checks are run manually against the proposed revision. **There is no GitHub Actions workflow or CI pipeline by design.** No automated check result is implied by a merge.
-
-Before a public release, the project still needs:
-- full source and route inventory;
-- reviewed factual content and approval ownership;
-- approved visual/media assets, if any are introduced;
-- manual accessibility and cross-browser review;
-- security and privacy review of the actual hosting configuration;
-- performance measurement and deployment/rollback ownership.
-
-## Repository map
-
-```text
-.
-├── assets/
-│   ├── css/site.css
-│   └── js/site.js
-├── docs/
-│   ├── 01-project/
-│   ├── 02-architecture/
-│   ├── 03-design/
-│   ├── 04-governance/
-│   ├── 05-quality/
-│   ├── 06-delivery/
-│   └── references/
-├── tests/
-├── index.html
-├── presidency.html
-├── state-house.html
-├── public-records.html
-├── about-concept.html
-├── accessibility.html
-├── privacy.html
-├── package.json
-├── CONTRIBUTING.md
-├── CODE_OF_CONDUCT.md
-├── SECURITY.md
-├── PRIVACY.md
-├── ACCESSIBILITY.md
-├── LICENSE
-└── CHANGELOG.md
-```
-
-The [documentation index](docs/README.md) contains the project record, design rules, issue register and release guidance.
-
-## Project governance
-
-- `perez` is the development and integration branch.
-- `main` is the release branch.
-- Material changes are reviewed through pull requests.
-- No CI pipeline is part of this project's delivery model.
-- Tests that have not been run must be marked **not run**.
-- A merge is not evidence of accessibility, security, legal or production approval.
-
-## Licensing
-
-The repository is not offered under an open-source licence at this stage. See [LICENSE](LICENSE) before copying or distributing project material. No permission to use State House identity, government marks or third-party content is granted.
+- [Route inventory](docs/route-inventory.md)
+- [Information architecture](docs/information-architecture.md)
+- [Design system](docs/design-system.md)
+- [Brand and symbols](docs/brand-and-symbols.md)
+- [Media and asset credits](docs/credits.md)
+- [Mock API contract](docs/mock-api.md)
+- [Redirect migration](docs/redirects.md)
+- [SEO and structured data](docs/seo-and-structured-data.md)
+- [Performance targets](docs/performance.md)
+- [Accessibility](docs/accessibility.md)
+- [Legal safeguards](docs/legal-safeguards.md)
+- [QA report](docs/qa.md)
+- [Netlify hosting](docs/netlify-hosting.md)

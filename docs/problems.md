@@ -1,12 +1,63 @@
-# Problems register
+# Problems and audit log
 
-## APP-001 — Static frontend did not meet specified stack
-- Priority: P0.
-- Root cause: Initial delivery used standalone HTML/CSS/JS rather than React/Vite/JSX.
-- Fix in progress: Replace root app with React 18/Vite JSX, React Router, Zustand, i18next and layered CSS.
-- Re-audit: Core React entry, shell, home page, dynamic route renderer and design system added. Dependency install, runtime tests, browser tests and full route completion remain unverified. Keep open until those checks pass.
+Findings are kept open until the fix is in the branch and the required re-audit evidence exists. A test that could not run is not treated as a pass.
 
-## APP-002 — Missing verified official content export
-- Priority: P1.
-- Root cause: No complete current sitemap, WordPress export, verified biography/Cabinet data or licensed media bundle in repository.
-- Mitigation: Withhold fabricated records and statistics; document source verification as a release dependency.
+## APP-001 — Initial application used the wrong frontend stack
+- **Priority:** P0
+- **Root cause:** The first delivered prototype was static HTML/CSS/JavaScript rather than React/Vite/JSX.
+- **Fix:** Replaced the application with React 18, Vite, JSX, React Router 6, Zustand, i18next and layered CSS. Superseded static page files were removed.
+- **Re-audit:** The required source files are present on `perez`. Full npm build, tests and browser verification remain not run. Keep a P0 release gate open until the application builds and renders.
+
+## APP-002 — Generic route renderer did not satisfy page-specific templates
+- **Priority:** P1
+- **Root cause:** Initial route implementation rendered most routes through a generic placeholder.
+- **Fix:** Added route kinds, shared PageHeader, contact/protocol, legal, Government hub, State House overview, initiative/priority lists, sitemap, search, article/category/gallery/profile/bill/initiative templates and Cabinet/Bills tables.
+- **Re-audit:** Source-level route/template coverage exists. Real fixture data, visual review and direct browser journeys remain not run; official records remain empty pending approval.
+
+## APP-003 — Complete legacy URL/redirect inventory is absent
+- **Priority:** P1
+- **Root cause:** No complete WordPress sitemap, posts/pages/categories/tags/attachments export was supplied.
+- **Fix:** Added the new route catalogue, dynamic placeholder routes and a documented redirect migration process.
+- **Re-audit:** New route patterns are represented. Old-to-new 301 mappings cannot be completed without the export. Open.
+
+## APP-004 — Official identity and photo permissions are absent
+- **Priority:** P1
+- **Root cause:** No exact official Coat of Arms/State House identity files or written PPU/State House media permissions were provided.
+- **Fix:** Use text-only concept masthead and abstract decoration; photos are not substituted with stock or synthetic human images. Hero only renders five rights-approved images.
+- **Re-audit:** No official or AI-generated people imagery in source. Five-image hero remains unavailable until official assets, credits and approvals are provided. Open.
+
+## APP-005 — Source-verified official content package is incomplete
+- **Priority:** P1
+- **Root cause:** Current official biographies, Cabinet list, Administration units, bill index, media archive and initiative data are not present in the repository.
+- **Fix:** Empty verified-only states, source-required templates and API fixture contracts; stale demographic figures omitted.
+- **Re-audit:** No fabricated people, Cabinet, bill, speech or current statistics fixtures. Official content owner review remains open.
+
+## APP-006 — Mock API coverage and safety needed completion
+- **Priority:** P1
+- **Root cause:** Initial FastAPI implementation exposed only a subset of requested endpoints and had inconsistent error contracts.
+- **Fix:** Added collection/detail endpoints, source/lastUpdated/isDemo envelopes, CORS allow-list, security headers, HTTP error and validation envelopes, disabled POST endpoints and process-local rate limiting.
+- **Re-audit:** Eight pytest tests passed in a temporary local test project reconstructed from the committed API source. The limiter is per process; use upstream edge limiting for multi-worker deployment. Open until a real dependency environment runs the committed tests.
+
+## APP-007 — Netlify static deployment configuration was absent
+- **Priority:** P1
+- **Root cause:** No Vite publish config, pre-render, headers or dynamic route output.
+- **Fix:** Added Netlify build/publish config, route pre-render script, 404 output, dynamic placeholders, redirects, security headers, CSP hashes and SEO metadata.
+- **Re-audit:** Source/configuration inspection only. Netlify build logs, deploy preview, response headers and route refresh remain not run. Open.
+
+## APP-008 — Luganda and Kiswahili were only partially translated
+- **Priority:** P1
+- **Root cause:** Initial i18next resources covered only a small set of shell labels.
+- **Fix:** Added explicit translation-pending messages and disabled silent fallback claims.
+- **Re-audit:** UI labels exist. Full translation and native-language review for every route remain open.
+
+## APP-009 — Accessibility, performance and browser acceptance were not run
+- **Priority:** P0
+- **Root cause:** GitHub clone and npm registry access failed from the execution environment; no installed frontend dependency/browser runtime was available.
+- **Fix:** Implemented keyboard-aware navigation/dialogs, focus restoration, skip link, accessibility preferences, reduced-motion, forced-colours, semantic landmarks and accessible table/media templates.
+- **Re-audit:** Source review only. npm build/test/lint, axe, keyboard, screen reader, contrast, Lighthouse, Web Vitals and screenshots remain not run. Keep P0 gate open.
+
+## APP-010 — Official structured data could imply government affiliation
+- **Priority:** P1
+- **Root cause:** The supplied block requested `GovernmentOrganization` schema, but this repository is explicitly an independent concept.
+- **Decision/fix:** Generate only `WebSite` and `WebPage` schema identifying the independent concept. Do not claim to be a GovernmentOrganization or the official State House website.
+- **Re-audit:** Pre-render script hashes the JSON-LD script for CSP. Build output verification remains not run.

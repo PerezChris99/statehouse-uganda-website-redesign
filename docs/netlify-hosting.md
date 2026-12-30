@@ -1,33 +1,60 @@
 # Netlify hosting preparation
 
-## Static frontend
+## Build settings
 
-The repository is configured for Netlify:
 - Build command: `npm run build`
 - Publish directory: `dist`
-- Node: 20.19.0
-- SPA fallback: `public/_redirects`
-- Security headers: `netlify.toml`
-- Static routes are pre-rendered at build time into `dist/<route>/index.html` so their primary content is present in the HTML response before client JavaScript runs.
-- `robots.txt` currently disallows crawling because this is an unapproved independent concept. Remove that restriction only after identity, legal, content and rights review.
+- Node: 22.16.0 (package requires Node 22.12+)
+- Build runs `vite build` then `scripts/prerender.mjs`.
+- Static routes and parameterised placeholder templates are written to `dist/**/index.html`.
+- `dist/404.html` is generated for unknown routes.
+- `public/_redirects` maps dynamic detail URL patterns to their pre-rendered placeholder documents.
+- `public/_headers` contains security headers. The pre-render script adds hashes for the generated JSON-LD to the CSP allow-list.
+- `netlify.toml` defines build/publish/cache/header settings.
 
-## Required Netlify project settings
+## Connect a site for review
 
-Connect the GitHub repository and select branch `perez`. Netlify should detect `netlify.toml`; confirm the build command and publish directory above. Do not deploy from `main` during this development review.
+1. Connect this GitHub repository to Netlify.
+2. Select `perez` as the deploy branch. Do not deploy from or merge to `main` for this review.
+3. Confirm build command `npm run build`, publish directory `dist`, and Node `22.16.0`.
+4. Keep deploy previews protected or unlisted until the concept, content, brand, legal and rights gates are reviewed.
+5. Retain `noindex,nofollow` and robots disallow while approvals remain outstanding.
 
-Set `VITE_MOCK_API_URL` to the HTTPS origin of the separately hosted FastAPI demonstration API, with no trailing slash, once that host exists. Set `MOCK_API_ALLOWED_ORIGINS` on the API host to the exact Netlify site origin and any explicitly approved deploy-preview origins. Do not use a wildcard CORS origin.
+No Netlify site has been linked or deployed in this task.
 
-## API separation
+## FastAPI mock API (separate host)
 
-Netlify hosts the React/Vite static frontend. The FastAPI mock API is a separate service and is not deployed by Netlify's static build. No API proxy or placeholder hostname has been configured. The frontend must not be treated as API-connected until the FastAPI service is hosted and the environment variable and CORS allow-list are configured.
+Netlify hosts the static frontend. The Python API is a separate service and is not deployed by the Netlify static build.
 
-## Before the first public release
+After the API host is selected:
+- Set Netlify `VITE_MOCK_API_URL` to its HTTPS origin, without a trailing slash.
+- Set API `MOCK_API_ALLOWED_ORIGINS` to the exact deployed Netlify origin and explicitly approved preview origins.
+- Update `connect-src` in both `public/_headers` and `netlify.toml` to allow only that exact API origin plus local development if needed. Do not add a wildcard or a broad `https:` source.
+- Keep CORS credentials disabled and allow only required methods/headers.
+- For multi-worker API hosting, configure upstream edge rate limiting. The built-in API limiter is process-local.
+- Confirm each API response includes `source`, `lastUpdated` and `isDemo: true`. Contact and protocol POST endpoints must remain disabled and return HTTP 410.
 
-1. Replace the deployment-preview origin with the final approved concept domain.
-2. Verify every Netlify redirect and response header in the deployed site.
-3. Test direct navigation and refresh on every static route.
-4. Confirm no environment secret is present in `VITE_*` variables.
-5. Keep the concept notice, noindex setting and crawl block until written approvals and content/asset rights are resolved.
-6. Confirm a rollback deployment is available.
+Without the API host, archive/detail views display the explicit mock API unavailable or no verified records state. No placeholder API host is configured.
 
-This is hosting configuration preparation, not a Netlify deployment or a claim that the site has been built successfully.
+## Security and metadata
+
+- HTTPS and security headers are configured.
+- JSON-LD uses WebSite/WebPage only, with hashes added to the CSP by the pre-renderer. It intentionally does not claim `GovernmentOrganization`.
+- Google Fonts are currently requested from Google; see privacy and asset credits.
+- No tracking or advertising scripts are included.
+- Sitemap and canonical metadata are created at build time using Netlify's `URL`/deploy origin.
+- Crawling remains disabled until the project owner approves indexing and all launch gates are met.
+
+## Final deployment verification
+
+After a Netlify deploy preview is available, verify:
+- production build logs and publish output;
+- direct load/refresh of every static route and dynamic placeholder pattern;
+- 404 status for unknown paths;
+- CSP hash validity and all response headers;
+- API CORS and CSP origin matching;
+- route-level metadata, canonical URLs and sitemap;
+- absence of secrets in client bundles;
+- rollback deployment availability.
+
+A prepared `netlify.toml` is not proof of a successful Netlify build or deployment.
