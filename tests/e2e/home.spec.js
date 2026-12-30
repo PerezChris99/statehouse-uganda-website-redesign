@@ -1,0 +1,1 @@
+import{test,expect}from"@playwright/test";test("homepage renders concept experience",async({page})=>{await page.goto("/");await expect(page.getByRole("heading",{name:/presidency of the republic of uganda/i})).toBeVisible();await expect(page.getByText(/not the official state house website/i)).toBeVisible()});
