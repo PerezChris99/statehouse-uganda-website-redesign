@@ -25,6 +25,16 @@ function materializePattern(path) {
   return path.replace(/:[A-Za-z0-9_]+/g, "__dynamic__");
 }
 
+function setMeta(html, attribute, key, value) {
+  const marker = '<meta ' + attribute + '="' + key + '" content="';
+  const start = html.indexOf(marker);
+  if (start < 0) return html;
+  const valueStart = start + marker.length;
+  const valueEnd = html.indexOf('" />', valueStart);
+  if (valueEnd < 0) return html;
+  return html.slice(0, valueStart) + escapeHtml(value) + html.slice(valueEnd);
+}
+
 try {
   await server.ssrLoadModule("/src/i18n.js");
   const [{ App }, { routeInventory }] = await Promise.all([
@@ -39,7 +49,7 @@ try {
     ...routeInventory
   ];
 
-  async function renderRoute(route, { canonical = true } = {}) {
+  async function renderRoute(route) {
     const renderPath = materializePattern(route.path);
     const markup = renderToString(
       React.createElement(
@@ -54,6 +64,8 @@ try {
     const title = route.path === "/"
       ? "State House Uganda — Digital Experience Concept"
       : route.title + " | State House Uganda — Independent Concept";
+    const isDynamic = route.path.includes(":");
+    const pageUrl = origin && !isDynamic ? origin + (route.path === "/" ? "/" : route.path) : "";
 
     let html = template.replace("<!--app-html-->", markup);
     html = html.replace(/<title>[^<]*<\/title>/, "<title>" + escapeHtml(title) + "</title>");
@@ -61,29 +73,13 @@ try {
       /<meta name="description" content="[^"]*"\s*\/>/,
       '<meta name="description" content="' + escapeHtml(description) + '" />'
     );
-
-    const isDynamic = route.path.includes(":");
-    const canonicalPath = route.path === "/" ? "/" : route.path;
-    const pageUrl = origin && canonical && !isDynamic ? origin + canonicalPath : "";
-    const metaValues = {
-      "og:type": "website",
-      "og:site_name": "State House Uganda — Independent Concept",
-      "og:title": title,
-      "og:description": description,
-      "og:url": pageUrl,
-      "twitter:title": title,
-      "twitter:description": description
-    };
-    for (const [property, value] of Object.entries(metaValues)) {
-      const escaped = escapeHtml(value);
-      const propertyPattern = new RegExp('(<meta (?:property|name)="' + property.replace(/[.*+?^${}()|[\\]\\]/g, "\\\\    if (origin && canonical && !route.path.includes(":")) {
-      const canonicalPath = route.path === "/" ? "/" : route.path;
-      html = html.replace("</head>", '<link rel="canonical" href="' + escapeHtml(origin + canonicalPath) + '" /></head>');
-    }
-
-    const relativePath") + '" content=")[^"]*(" \\/>)');
-      html = html.replace(propertyPattern, "$1" + escaped + "$2");
-    }
+    html = setMeta(html, "property", "og:type", "website");
+    html = setMeta(html, "property", "og:site_name", "State House Uganda — Independent Concept");
+    html = setMeta(html, "property", "og:title", title);
+    html = setMeta(html, "property", "og:description", description);
+    html = setMeta(html, "property", "og:url", pageUrl);
+    html = setMeta(html, "name", "twitter:title", title);
+    html = setMeta(html, "name", "twitter:description", description);
 
     if (pageUrl) {
       html = html.replace("</head>", '<link rel="canonical" href="' + escapeHtml(pageUrl) + '" /></head>');
@@ -96,29 +92,35 @@ try {
           "@type": "WebSite",
           "name": "State House Uganda — Independent Digital Experience Concept",
           "description": "An independent, non-commissioned concept prototype. Not the official State House website.",
-          "inLanguage": "en"
+          "inLanguage": "en",
+          ...(origin ? { "url": origin + "/" } : {})
         },
         {
           "@type": "WebPage",
           "name": title,
           "description": description,
           ...(pageUrl ? { "url": pageUrl } : {}),
-          "isPartOf": { "@type": "WebSite", "name": "State House Uganda — Independent Digital Experience Concept" }
+          "isPartOf": {
+            "@type": "WebSite",
+            "name": "State House Uganda — Independent Digital Experience Concept"
+          }
         }
       ]
     }).replace(/</g, "\\u003c");
     const schemaHash = createHash("sha256").update(structuredData).digest("base64");
     schemaHashes.add(schemaHash);
-    html = html.replace("</head>", '<script type="application/ld+json">' + structuredData + '</script></head>');
+    html = html.replace("</head>", '<script type="application/ld+json">' + structuredData + "</script></head>");
 
-    const relativePath = route.path === "/" ? "index.html" : join(materializePattern(route.path).slice(1), "index.html");
+    const relativePath = route.path === "/"
+      ? "index.html"
+      : join(materializePattern(route.path).slice(1), "index.html");
     const target = join(output, relativePath);
     await mkdir(dirname(target), { recursive: true });
     await writeFile(target, html, "utf8");
   }
 
   for (const route of allRoutes) {
-    await renderRoute(route, { canonical: !route.path.includes(":") });
+    await renderRoute(route);
   }
 
   const notFoundMarkup = renderToString(
@@ -160,7 +162,7 @@ try {
     );
   }
 
-  console.log("Pre-rendered " + allRoutes.length + " route pages, dynamic templates and a 404 page.");
+  console.log("Pre-rendered " + allRoutes.length + " routes, dynamic templates, 404 page and SEO metadata.");
 } finally {
   await server.close();
 }
