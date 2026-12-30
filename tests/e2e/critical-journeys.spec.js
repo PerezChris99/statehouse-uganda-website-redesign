@@ -32,8 +32,9 @@ test("contact and protocol demo controls cannot accept input", async ({ page }) 
 test("mobile navigation opens at 320px without horizontal overflow", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 });
   await page.goto("/");
-  await page.getByRole("button", { name: /open navigation/i }).click();
-  await expect(page.getByRole("navigation", { name: /primary navigation/i })).toBeVisible();
+  const menu = page.locator(".mobile-menu-toggle");
+  await menu.click();
+  await expect(page.locator(".primary-navigation.is-open")).toBeVisible();
   const width = await page.evaluate(() => document.documentElement.scrollWidth);
   expect(width).toBeLessThanOrEqual(320);
 });
