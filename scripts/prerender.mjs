@@ -1,8 +1,8 @@
 import { createServer } from "vite";
 import React from "react";
 import { renderToString } from "react-dom/server";
-import { StaticRouter } from "react-router-dom/server";
-import { mkdir, readFile, writeFile, rm } from "node:fs/promises";
+import { StaticRouter } from "react-router-dom/server.mjs";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { createHash } from "node:crypto";
 
