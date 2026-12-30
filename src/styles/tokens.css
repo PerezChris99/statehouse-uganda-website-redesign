@@ -51,7 +51,7 @@
     --sh-paper-muted: #21201d;
     --sh-shadow: 0 18px 50px color-mix(in srgb, #000000 38%, transparent);
   }
-  @media (prefers-contrast: more) { :root:not([data-contrast="normal"]) { --sh-muted: var(--sh-ink); --sh-border: var(--sh-ink); } }
+  @media (prefers-contrast: more) { :root:not([data-contrast="high"]) { --sh-muted: var(--sh-ink); --sh-border: var(--sh-ink); } }
   :root[data-contrast="high"] {
     --sh-muted: var(--sh-ink);
     --sh-border: var(--sh-ink);
