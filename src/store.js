@@ -47,7 +47,8 @@ export const usePrefs = create(persist((set) => ({
   }),
   merge: (persistedState, currentState) => {
     const persisted = persistedState && typeof persistedState === "object" ? persistedState : {};
-    const { theme: legacyTheme, ...safePreferences } = persisted;
+    const safePreferences = { ...persisted };
+    delete safePreferences.theme;
     return {
       ...currentState,
       ...safePreferences,
