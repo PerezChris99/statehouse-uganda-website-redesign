@@ -16,7 +16,7 @@
 | Mock API route contract | Implemented | Read-only fixtures intentionally empty until verified sources are approved. |
 | API pytest checks | Partially checked | Six baseline checks passed in a temporary local harness before the final rate-limit and exception-handler additions; the final expanded suite has not been rerun as a whole. |
 | Disabled contact/protocol flows | Implemented | Form fieldsets disabled; API POST returns 410, accepted/stored/transmitted false. |
-| Netlify build/pre-render files | Preview build attempted; failed | Netlify installed 413 packages and invoked `npm run build`. Vite 8 then reported an invalid route regex in `src/routes.js` and a malformed declaration in `src/styles/tokens.css`. Both source errors have since been corrected on `perez`; the preview has not yet been rerun. |
+| Netlify build/pre-render files | Preview build attempted; failed | Netlify installed 413 packages and invoked `npm run build`. Vite 8 then reported an invalid route regex in `src/routes.js` and a malformed declaration in `src/styles/tokens.css`. Both source errors have since been corrected on `perez`; a new deploy-preview build for the corrected commit has been queued and is pending verification. |
 | CI workflows | Not present | No `.github/workflows` files; intentionally no CI. |
 
 ## Not run / not verified
