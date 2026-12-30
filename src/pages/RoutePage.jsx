@@ -3,7 +3,7 @@ import { Link, useLocation, matchPath } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { PageHeader } from "../components/content/PageHeader.jsx";
 import { routeInventory,staticRoutes } from "../routes.js";
-import { officialFacts,officialSourceRegister,sectionDescriptions,legalContent } from "../content.js";
+import { officialFacts,sectionDescriptions,legalContent } from "../content.js";
 
 function SourceState({status="SOURCE REVIEW REQUIRED"}){
  return <div className="source-state"><strong>{status}</strong><p>Content is not represented as an official record until its source, publication date, review date and rights status are verified.</p><small>Concept page reviewed 30 December 2026 · No claim of official approval.</small></div>;
@@ -36,14 +36,14 @@ function PrioritiesList(){
  return <><PageIntro>Framework names are reproduced from the supplied brief. Each detail page needs the actual official document, applicable dates, responsible institution and current status before publication.</PageIntro><div className="record-list">{names.map(name=><article className="record-card" key={name}><h2>{name}</h2><p>Official summary and status pending source verification.</p><span>Source verification required</span></article>)}</div></>;
 }
 function Sitemap(){
- const groups=useMemo(()=>staticRoutes.reduce((acc,route)=>{(acc[route.section]??=[]).push(route);return acc;},{}),[]);
- return <div className="sitemap-grid">{Object.entries(groups).map(([section,items])=><section key={section}><h2>{section}</h2>{items.map(item=><Link key={item.path} to={item.path}>{item.title}</Link>)}</section>)}</div>;
+ const groups=useMemo(()=>routeInventory.reduce((acc,route)=>{(acc[route.section]??=[]).push(route);return acc;},{}),[]);
+ return <div className="sitemap-grid">{Object.entries(groups).map(([section,items])=><section key={section}><h2>{section}</h2>{items.map(item=><Link key={item.path} to={item.path}>{item.title}{item.path.includes(":")?" (detail template)":""}</Link>)}</section>)}</div>;
 }
 function SearchResults({query}){
  const results=staticRoutes.filter(route=>(route.title+" "+route.path+" "+route.section).toLowerCase().includes(query.toLowerCase()));
  return <><PageIntro>Search is currently limited to the route catalogue. A verified content search index has not been connected.</PageIntro><h2>Results {query&&`for “${query}”`}</h2>{query&&!results.length?<p>No route matches that query.</p>:<div className="record-list">{results.map(route=><Link className="record-card search-result" key={route.path} to={route.path}><h3>{route.title}</h3><span>{route.section} · {route.path}</span></Link>)}</div>}</>;
 }
-function GenericPage({route}){
+function GenericPage({route,search}){
  const description=sectionDescriptions[route.path]||"This route is part of the supplied information architecture. Its content is being held until authoritative records and publication permissions are available.";
  if(route.path==="/the-state-house/overview"||route.path==="/the-state-house")return <StateHouseOverview/>;
  if(route.path==="/presidential-initiatives")return <InitiativeList/>;
@@ -51,7 +51,7 @@ function GenericPage({route}){
  if(route.kind==="contact")return <ContactPage/>;
  if(route.kind==="protocol")return <ContactPage protocol/>;
  if(route.kind==="sitemap")return <Sitemap/>;
- if(route.kind==="search")return <SearchResults query={new URLSearchParams(window.location.search).get("q")||""}/>;
+ if(route.kind==="search")return <SearchResults query={new URLSearchParams(search).get("q")||""}/>;
  if(route.kind==="legal")return <LegalPage route={route}/>;
  if(route.kind==="profile")return <><PageIntro>{description}</PageIntro><EmptyCollection title="Official profile pending verification" detail="A profile will be published only when an authoritative biography, current role record and approved official portrait or a clear text-only alternative are available."/><SourceState/></>;
  if(route.kind==="pastPresident"||route.kind==="bill"||route.kind==="initiative")return <><PageIntro>{description}</PageIntro><EmptyCollection title="Detail record not available" detail="This detail route is reserved for a verified source record. No name, biography, bill date, quotation or outcome is fabricated."/><SourceState/></>;
@@ -79,7 +79,7 @@ export function RoutePage(){
  if(!route)return <><PageHeader section="404 · NOT FOUND" title="Page not found" lead={lead}/><div className="container route-content"><p>Check the address or use the site map to find a page.</p><Link className="button button-primary" to="/sitemap">Open the site map</Link></div></>;
  return <><PageHeader section={section} title={title} lead={lead} breadcrumbs={[section]}/><div className="container route-layout"><article className="route-content">
   {i18n.language!=="en"&&<div className="translation-notice" role="note">{t("translationPending")}</div>}
-  <GenericPage route={route}/>
+  <GenericPage route={route} search={location.search}/>
   <p className="record-meta">Project record last reviewed: 30 December 2026. Official source publication dates are shown only when available from the source record.</p>
  </article><aside className="route-aside"><div><span className="eyebrow">INDEPENDENT CONCEPT</span><h2>Source first. No fabricated records.</h2><p>Official records and services remain with their original publishers.</p><Link to="/legal/disclaimer">Read the disclaimer →</Link></div><div><span className="eyebrow">RELATED ROUTES</span>{staticRoutes.filter((item)=>item.section===section&&item.path!==route.path).slice(0,8).map(item=><Link key={item.path} to={item.path}>{item.title}</Link>)}</div></aside></div></>;
 }

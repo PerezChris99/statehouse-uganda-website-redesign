@@ -19,6 +19,9 @@ export function App() {
   const contrast=usePrefs((state)=>state.contrast);
   const underline=usePrefs((state)=>state.underline);
   useEffect(()=>{
+    usePrefs.persist.rehydrate();
+  },[]);
+  useEffect(()=>{
     document.documentElement.dataset.theme=theme;
     document.documentElement.dataset.contrast=contrast?"high":"normal";
     document.documentElement.dataset.underline=underline?"yes":"no";

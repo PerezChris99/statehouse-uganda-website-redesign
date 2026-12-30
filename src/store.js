@@ -19,6 +19,7 @@ export const usePrefs = create(persist((set) => ({
   setCookieChoice:(cookieChoice,cookiePreferences)=>set({cookieChoice,cookiePreferences})
 }),{
   name:"state-house-concept-preferences",
+  skipHydration:true,
   partialize:(state)=>({
     theme:state.theme,language:state.language,scale:state.scale,
     contrast:state.contrast,underline:state.underline,saved:state.saved,

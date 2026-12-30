@@ -1,2 +1,2 @@
-# Pre-rendered static routes are served as files. Unknown and dynamic content routes fall back to the React application.
- /* /index.html 200
+# Pre-rendered static routes are served as files. Dynamic content routes fall back to the React application.
+/* /index.html 200
