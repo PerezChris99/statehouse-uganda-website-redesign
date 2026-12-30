@@ -1,0 +1,3 @@
+# Legacy URL redirects
+
+The complete WordPress sitemap, posts, pages and category export is not present in this repository. A complete old-to-new redirect map cannot be invented. The current React route inventory is in `src/routes.js`. Before launch, export all legacy URLs, map each to a canonical route, configure host-level 301 redirects and verify every legacy URL. No claim is made that all old URLs are covered.
