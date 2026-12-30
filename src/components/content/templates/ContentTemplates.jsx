@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 
 function Pending({title,detail}){
  return <section className="empty-collection"><span className="empty-collection-index">VERIFICATION REQUIRED</span><h2>{title}</h2><p>{detail}</p><p className="demo-label">Mock data — demonstration only</p></section>;
@@ -53,18 +53,33 @@ function ShareArticle({title}){
  return <button className="share-button" type="button" onClick={share}>Share this publication</button>;
 }
 export function CategoryTemplate({items=[],kind="media"}){
- const[query,setQuery]=useState(""),[year,setYear]=useState("all"),[page,setPage]=useState(1);
+ const[searchParams,setSearchParams]=useSearchParams();
+ const query=searchParams.get("q")||"";
+ const year=searchParams.get("year")||"all";
+ const rawPage=Number(searchParams.get("page")||"1");
+ const page=Number.isInteger(rawPage)&&rawPage>0?rawPage:1;
+ const update=(key,value,resetPage=false)=>{
+  const next=new URLSearchParams(searchParams);
+  if(value&&value!=="all")next.set(key,value);else next.delete(key);
+  if(resetPage)next.delete("page");
+  setSearchParams(next,{replace:true});
+ };
  const years=useMemo(()=>[...new Set(items.map(item=>String(item.publishedAt||"").slice(0,4)).filter(Boolean))].sort().reverse(),[items]);
  const filtered=items.filter(item=>(item.title||"").toLowerCase().includes(query.toLowerCase())&&(year==="all"||String(item.publishedAt||"").startsWith(year)));
  const pageSize=10,totalPages=Math.max(1,Math.ceil(filtered.length/pageSize));
- const paged=filtered.slice((page-1)*pageSize,page*pageSize);
+ const effectivePage=Math.min(page,totalPages);
+ useEffect(()=>{if(page!==effectivePage)update("page",String(effectivePage));},[page,effectivePage]);
+ const paged=filtered.slice((effectivePage-1)*pageSize,effectivePage*pageSize);
+ const previous=new URLSearchParams(searchParams);previous.set("page",String(Math.max(1,effectivePage-1)));
+ const next=new URLSearchParams(searchParams);next.set("page",String(Math.min(totalPages,effectivePage+1)));
+ const formatDate=(value)=>value&&!Number.isNaN(Date.parse(value))?new Intl.DateTimeFormat("en-GB",{dateStyle:"long",timeZone:"Africa/Kampala"}).format(new Date(value)):value;
  return <section className="category-template">
-  <div className="collection-filters"><label>Search this archive<input value={query} onChange={event=>{setQuery(event.target.value);setPage(1);}} placeholder="Search titles"/></label><label>Year<select value={year} onChange={event=>{setYear(event.target.value);setPage(1);}}><option value="all">All years</option>{years.map(value=><option key={value} value={value}>{value}</option>)}</select></label></div>
+  <div className="collection-filters"><label>Search this archive<input value={query} onChange={event=>update("q",event.target.value,true)} placeholder="Search titles"/></label><label>Year<select value={year} onChange={event=>update("year",event.target.value,true)}><option value="all">All years</option>{years.map(value=><option key={value} value={value}>{value}</option>)}</select></label></div>
   {paged.length?paged.map(item=><article className="record-card" key={item.slug||item.title}>
    <h3>{item.path?<Link to={item.path}>{item.title}</Link>:item.slug?<Link to={`/media-centre/${item.type||"news"}/${item.slug}`}>{item.title}</Link>:item.title}</h3>
    <p>{item.excerpt}</p><span>{kind==="media"?"By PPU · ":""}{item.publishedAt}</span>
   </article>):<Pending title="No verified records in this archive" detail="Archive filters are ready, but no source-verified records have been loaded. Media publications also require By PPU attribution and rights metadata."/>}
-  {filtered.length>pageSize&&<nav className="pagination" aria-label="Archive pagination"><button type="button" disabled={page===1} onClick={()=>setPage(value=>value-1)}>Previous</button><span>Page {page} of {totalPages}</span><button type="button" disabled={page===totalPages} onClick={()=>setPage(value=>value+1)}>Next</button></nav>}
+  {filtered.length>pageSize&&<nav className="pagination" aria-label="Archive pagination">{effectivePage>1?<Link rel="prev" to={`?${previous.toString()}`}>Previous</Link>:<span aria-disabled="true">Previous</span>}<span>Page {effectivePage} of {totalPages}</span>{effectivePage<totalPages?<Link rel="next" to={`?${next.toString()}`}>Next</Link>:<span aria-disabled="true">Next</span>}</nav>}
  </section>;
 }
 export function PastPresidentTemplate({record}){
