@@ -1,0 +1,12 @@
+@layer reset {
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 1rem; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body, h1, h2, h3, h4, p, figure, blockquote, dl, dd { margin: 0; }
+  ul[role="list"], ol[role="list"] { list-style: none; }
+  img, picture, svg, video, canvas { display: block; max-width: 100%; }
+  button, input, select, textarea { font: inherit; }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; opacity: .6; }
+  :focus { outline: none; }
+  :focus-visible { outline: 3px solid var(--sh-lake-blue); outline-offset: 3px; }
+}

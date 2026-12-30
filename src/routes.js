@@ -1,1 +1,63 @@
-export const routes=[["/about-uganda","About Uganda"],["/the-state-house","The State House"],["/the-state-house/overview","Overview"],["/the-state-house/history","History"],["/the-state-house/past-presidents","Past Presidents"],["/the-state-house/past-presidents/:slug","Past President detail"],["/the-state-house/administration","Administration"],["/the-president","The President"],["/the-vice-president","The Vice President"],["/the-first-lady","The First Lady"],["/the-government","The Government"],["/the-government/cabinet","Cabinet"],["/the-government/prime-minister","Prime Minister"],["/the-government/constitution","Constitution"],["/the-government/assented-bills","Assented Bills"],["/the-government/assented-bills/:slug","Assented Bill detail"],["/the-government/executive","Executive"],["/the-government/judiciary","Judiciary"],["/the-government/legislature","Legislature"],["/national-priorities","National Priorities"],["/presidential-initiatives","Presidential Initiatives"],["/presidential-initiatives/:slug","Initiative detail"],["/media-centre","Media Centre"],["/media-centre/news","News"],["/media-centre/speeches","Speeches"],["/media-centre/presidential-statements","Presidential Statements"],["/media-centre/press-releases","Press Releases"],["/media-centre/photos","Photos"],["/media-centre/videos","Videos"],["/media-centre/category/:slug","Media category"],["/media-centre/:type/:slug","Media article"],["/contact-us","Contact Us"],["/client-charter","Client Charter"],["/service-delivery-standards","Service Delivery Standards"],["/strategic-development-plan","Strategic Development Plan"],["/state-house-anti-corruption-unit","State House Anti-Corruption Unit"],["/faqs","FAQs"],["/sitemap","Sitemap"],["/search","Search"],["/legal/privacy","Privacy"],["/legal/terms","Terms"],["/legal/cookies","Cookies"],["/legal/accessibility","Accessibility"],["/legal/copyright","Copyright"],["/legal/disclaimer","Disclaimer"],["/legal/data-protection","Data Protection"],["/legal/verify-official-site","Verify official site"]].map(([path,title])=>({path,title}));
+export const routeInventory = [
+  {path:"/about-uganda",title:"About Uganda",section:"About Uganda",kind:"page"},
+  {path:"/the-state-house",title:"The State House",section:"The State House",kind:"page"},
+  {path:"/the-state-house/overview",title:"Overview",section:"The State House",kind:"page"},
+  {path:"/the-state-house/history",title:"History",section:"The State House",kind:"page"},
+  {path:"/the-state-house/past-presidents",title:"Past Presidents",section:"The State House",kind:"collection"},
+  {path:"/the-state-house/past-presidents/:slug",title:"Past President profile",section:"The State House",kind:"pastPresident"},
+  {path:"/the-state-house/administration",title:"Administration",section:"The State House",kind:"page"},
+  {path:"/the-president",title:"The President",section:"The Presidency",kind:"profile"},
+  {path:"/the-vice-president",title:"The Vice President",section:"The Presidency",kind:"profile"},
+  {path:"/the-first-lady",title:"The First Lady",section:"The Presidency",kind:"profile"},
+  {path:"/the-government",title:"The Government",section:"The Government",kind:"page"},
+  {path:"/the-government/cabinet",title:"Cabinet",section:"The Government",kind:"collection"},
+  {path:"/the-government/prime-minister",title:"Prime Minister",section:"The Government",kind:"profile"},
+  {path:"/the-government/constitution",title:"Constitution",section:"The Government",kind:"page"},
+  {path:"/the-government/assented-bills",title:"Assented Bills",section:"The Government",kind:"collection"},
+  {path:"/the-government/assented-bills/:slug",title:"Assented Bill",section:"The Government",kind:"bill"},
+  {path:"/the-government/executive",title:"The Executive",section:"The Government",kind:"page"},
+  {path:"/the-government/judiciary",title:"The Judiciary",section:"The Government",kind:"page"},
+  {path:"/the-government/legislature",title:"The Legislature",section:"The Government",kind:"page"},
+  {path:"/national-priorities",title:"National Priorities",section:"National Priorities",kind:"collection"},
+  {path:"/presidential-initiatives",title:"Presidential Initiatives",section:"Presidential Initiatives",kind:"collection"},
+  {path:"/presidential-initiatives/:slug",title:"Initiative detail",section:"Presidential Initiatives",kind:"initiative"},
+  {path:"/media-centre",title:"Media Centre",section:"Media Centre",kind:"mediaHub"},
+  {path:"/media-centre/news",title:"News",section:"Media Centre",kind:"mediaList"},
+  {path:"/media-centre/speeches",title:"Speeches",section:"Media Centre",kind:"mediaList"},
+  {path:"/media-centre/presidential-statements",title:"Presidential Statements",section:"Media Centre",kind:"mediaList"},
+  {path:"/media-centre/press-releases",title:"Press Releases",section:"Media Centre",kind:"mediaList"},
+  {path:"/media-centre/photos",title:"Photos",section:"Media Centre",kind:"gallery"},
+  {path:"/media-centre/videos",title:"Videos",section:"Media Centre",kind:"gallery"},
+  {path:"/media-centre/category/:slug",title:"Media category",section:"Media Centre",kind:"category"},
+  {path:"/media-centre/:type/:slug",title:"Media article",section:"Media Centre",kind:"article"},
+  {path:"/contact-us",title:"Contact Us",section:"Public Information",kind:"contact"},
+  {path:"/contact-us/protocol",title:"Protocol and visits",section:"Public Information",kind:"protocol"},
+  {path:"/client-charter",title:"Client Charter",section:"Public Information",kind:"document"},
+  {path:"/service-delivery-standards",title:"Service Delivery Standards",section:"Public Information",kind:"document"},
+  {path:"/strategic-development-plan",title:"Strategic Development Plan",section:"Public Information",kind:"document"},
+  {path:"/state-house-anti-corruption-unit",title:"State House Anti-Corruption Unit",section:"Presidential Initiatives",kind:"external"},
+  {path:"/faqs",title:"Frequently Asked Questions",section:"Public Information",kind:"faq"},
+  {path:"/sitemap",title:"Sitemap",section:"Public Information",kind:"sitemap"},
+  {path:"/search",title:"Search",section:"Public Information",kind:"search"},
+  {path:"/legal/privacy",title:"Privacy",section:"Legal Information",kind:"legal"},
+  {path:"/legal/terms",title:"Terms of Use",section:"Legal Information",kind:"legal"},
+  {path:"/legal/cookies",title:"Cookies",section:"Legal Information",kind:"legal"},
+  {path:"/legal/accessibility",title:"Accessibility",section:"Legal Information",kind:"legal"},
+  {path:"/legal/copyright",title:"Copyright",section:"Legal Information",kind:"legal"},
+  {path:"/legal/disclaimer",title:"Disclaimer",section:"Legal Information",kind:"legal"},
+  {path:"/legal/data-protection",title:"Data Protection",section:"Legal Information",kind:"legal"},
+  {path:"/legal/verify-official-site",title:"Verify the Official Website",section:"Legal Information",kind:"legal"}
+];
+
+export function resolveRoute(pathname) {
+  const normalized = (pathname || "/").replace(/\\/+$/, "") || "/";
+  const requested = normalized.split("/").filter(Boolean);
+  return routeInventory.find((route) => {
+    const segments = route.path.split("/").filter(Boolean);
+    return segments.length === requested.length && segments.every((segment, index) =>
+      segment.startsWith(":") || segment === requested[index]
+    );
+  }) || null;
+}
+
+export const staticRoutes = routeInventory.filter((route) => !route.path.includes(":"));

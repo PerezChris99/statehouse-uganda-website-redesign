@@ -2,12 +2,19 @@
 
 | ID | Priority | Item | Re-entry condition |
 |---|---|---|---|
-| BL-001 | P1 | FastAPI mock API and pytest fixture contract | React data adapter is ready |
-| BL-002 | P1 | Full source-verified route content | Official content export obtained |
-| BL-003 | P1 | Complete Luganda and Kiswahili translation review | Native-language reviewers available |
-| BL-004 | P1 | CSS Modules for complex component styles | Components split into stable modules |
-| BL-005 | P1 | Full RTL, axe and Playwright critical journeys | All critical templates implemented |
-| BL-006 | P1 | WordPress redirects | Legacy sitemap and posts export obtained |
-| BL-007 | P1 | Official media and identity rights | Written permission and provenance received |
-| BL-008 | P2 | Search indexing, filters and pagination | Verified media catalogue exists |
-| BL-009 | P2 | Visual regression and performance budgets | All page templates implemented |
+| BL-001 | P1 | Full live WordPress sitemap/posts/pages/categories/tags/attachments export and old-to-new 301 map | Authorised complete export supplied |
+| BL-002 | P1 | Current official biographies, Cabinet list, portfolios, Prime Minister and Administration unit records | Official source and review owner documented |
+| BL-003 | P1 | Past-president archive and historical dates cross-checked against State House archives | Authoritative historical source supplied |
+| BL-004 | P1 | Five authentic hero images, gallery photos and PPU video assets | Written rights, original files, captions, credits and alt text supplied |
+| BL-005 | P1 | Full official article/speech/statement/release corpus | PPU source URLs, dates and reuse terms supplied |
+| BL-006 | P1 | Official initiative summaries, beneficiaries and progress | Current primary source and review date supplied |
+| BL-007 | P1 | Full Luganda and Kiswahili translations | Native-language reviewer signs off every route |
+| BL-008 | P0 | Run npm install, production build, Vitest, RTL, lint, Stylelint and Playwright | npm registry/dependency runtime available |
+| BL-009 | P0 | Complete axe, keyboard, screen-reader, contrast and WCAG 2.2 AA audit | Browser and assistive-technology testing available |
+| BL-010 | P1 | Host FastAPI API and set Netlify API URL/CORS/CSP allow-lists | Python service host selected and deployed |
+| BL-011 | P1 | Verify Netlify deploy preview, direct routes, headers and rollback | Netlify site connected to branch perez |
+| BL-012 | P1 | Legal/content/identity approvals before indexing or public launch | Written approvals documented |
+| BL-013 | P2 | Lighthouse >=95 and LCP/CLS/INP performance report | Netlify preview and verified sample media available |
+| BL-014 | P2 | Screenshot report at 320, 768, 1440 light/dark | Browser and preview environment available |
+| BL-015 | P2 | Search highlighting and richer content-index results | Verified PPU/media records loaded into API fixture index |
+| BL-016 | P2 | Self-host approved Source Serif 4, DM Sans and Noto Sans fonts | Font licence review and host asset policy approved |
