@@ -12,7 +12,7 @@
     --sh-muted: #59685e;
     --sh-border: #d8ded6;
     --sh-control-bg: #ffffff;
-    --sh-control-border: #c8d1c9;
+    --sh-control-border: #829188;
     --sh-inverse: #f8f7f0;
     --sh-inverse-muted: #d4ddd6;
     --sh-on-lake: #ffffff;
@@ -55,12 +55,13 @@
     --sh-muted: #b5c2b8;
     --sh-border: #3a4b40;
     --sh-control-bg: #111d15;
-    --sh-control-border: #46584b;
+    --sh-control-border: #63776a;
     --sh-inverse: #f0f4ef;
     --sh-inverse-muted: #c4d0c7;
     --sh-on-lake: #102017;
     --sh-footer: #090f0b;
     --sh-focus: #fcdc04;
+    --sh-control-border: #f0f5f1;
     --sh-crane-green: #8fd2a8;
     --sh-lake-blue: #91cbe5;
     --sh-success: #8fd2a8;
@@ -76,6 +77,7 @@
     --sh-border: #68776d;
     --sh-lake-blue: #06466b;
     --sh-focus: #003e5f;
+    --sh-control-border: #303c34;
   }
 
   :root[data-theme="dark"][data-contrast="high"] {
