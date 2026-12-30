@@ -66,3 +66,26 @@ def test_security_headers_are_added():
     assert response.headers["x-content-type-options"] == "nosniff"
     assert response.headers["referrer-policy"] == "strict-origin-when-cross-origin"
     assert response.headers["cache-control"] == "no-store"
+
+
+def test_rate_limit_uses_demo_error_envelope_and_retry_after(monkeypatch):
+    import app.main as api_module
+
+    api_module._rate_limit_buckets.clear()
+    monkeypatch.setattr(api_module, "RATE_LIMIT_REQUESTS", 2)
+    first = client.get("/api/v1/site")
+    second = client.get("/api/v1/site")
+    limited = client.get("/api/v1/site")
+    assert first.status_code == 200
+    assert second.status_code == 200
+    assert limited.status_code == 429
+    assert_demo_envelope(limited.json())
+    assert limited.json()["error"]["code"] == "RATE_LIMIT_EXCEEDED"
+    assert int(limited.headers["retry-after"]) >= 1
+    api_module._rate_limit_buckets.clear()
+
+def test_unmatched_api_routes_use_consistent_error_envelope():
+    response = client.get("/api/v1/not-a-real-endpoint")
+    assert response.status_code == 404
+    assert_demo_envelope(response.json())
+    assert response.json()["error"]["code"] == "NOT_FOUND"

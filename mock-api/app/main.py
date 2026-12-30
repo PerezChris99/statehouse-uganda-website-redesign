@@ -1,14 +1,22 @@
 import os
+import math
+import time
+from collections import defaultdict, deque
+from threading import Lock
 from datetime import date
 from typing import Literal
 
-from fastapi import FastAPI, Query, Request
+from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from starlette.middleware.base import BaseHTTPMiddleware
 
-APP_VERSION = "0.2.0"
+APP_VERSION = "0.2.1"
+RATE_LIMIT_REQUESTS = max(1, int(os.getenv("MOCK_API_RATE_LIMIT", "120")))
+RATE_LIMIT_WINDOW_SECONDS = 60
+_rate_limit_lock = Lock()
+_rate_limit_buckets = defaultdict(deque)
 SOURCE = "Demonstration fixture — not an official publication"
 LAST_UPDATED = date(2026, 12, 30).isoformat()
 EMPTY_CONTENT = {
@@ -86,7 +94,44 @@ class SecurityHeadersMiddleware(BaseHTTPMiddleware):
         response.headers["Cache-Control"] = "no-store"
         return response
 
+class DemoRateLimitMiddleware(BaseHTTPMiddleware):
+    """Process-local mock API throttle. Configure an upstream edge limit for multi-worker deployments."""
+    async def dispatch(self, request, call_next):
+        if not request.url.path.startswith("/api/v1/") or request.method == "OPTIONS":
+            return await call_next(request)
+        client_host = request.client.host if request.client else "unknown"
+        now = time.monotonic()
+        retry_after = 0
+        with _rate_limit_lock:
+            bucket = _rate_limit_buckets[client_host]
+            cutoff = now - RATE_LIMIT_WINDOW_SECONDS
+            while bucket and bucket[0] <= cutoff:
+                bucket.popleft()
+            if len(bucket) >= RATE_LIMIT_REQUESTS:
+                retry_after = max(1, math.ceil(RATE_LIMIT_WINDOW_SECONDS - (now - bucket[0])))
+                remaining = 0
+            else:
+                bucket.append(now)
+                remaining = max(0, RATE_LIMIT_REQUESTS - len(bucket))
+        if retry_after:
+            response = JSONResponse(
+                status_code=429,
+                content=envelope(None, error={
+                    "code": "RATE_LIMIT_EXCEEDED",
+                    "message": "The demonstration API request limit has been reached. Please retry later.",
+                }),
+            )
+            response.headers["Retry-After"] = str(retry_after)
+            response.headers["X-RateLimit-Limit"] = str(RATE_LIMIT_REQUESTS)
+            response.headers["X-RateLimit-Remaining"] = "0"
+            return response
+        response = await call_next(request)
+        response.headers["X-RateLimit-Limit"] = str(RATE_LIMIT_REQUESTS)
+        response.headers["X-RateLimit-Remaining"] = str(remaining)
+        return response
+
 app.add_middleware(SecurityHeadersMiddleware)
+app.add_middleware(DemoRateLimitMiddleware)
 
 @app.exception_handler(RequestValidationError)
 async def validation_error(request: Request, exc: RequestValidationError):
@@ -97,6 +142,16 @@ async def validation_error(request: Request, exc: RequestValidationError):
             "message": "The request parameters are invalid for this demonstration endpoint.",
             "fields": [str(error.get("loc", [])) for error in exc.errors()],
         }),
+    )
+
+@app.exception_handler(HTTPException)
+async def http_error(request: Request, exc: HTTPException):
+    code = "NOT_FOUND" if exc.status_code == 404 else "HTTP_ERROR"
+    message = "The requested demonstration resource does not exist." if exc.status_code == 404 else "The demonstration API could not complete this request."
+    return JSONResponse(
+        status_code=exc.status_code,
+        headers=exc.headers,
+        content=envelope(None, error={"code": code, "message": message}),
     )
 
 @app.get("/api/v1/health")
