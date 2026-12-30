@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { Search, Menu, X, ChevronDown, Sun, Moon } from "lucide-react";
+import { Search, Menu, X, ChevronDown } from "lucide-react";
 import { navigation, officialFacts, socialChannels } from "../../content.js";
 import { usePrefs } from "../../store.js";
 import { CookieConsent } from "./consent/CookieConsent.jsx";
@@ -65,18 +65,6 @@ function Header() {
   const activeMenuTrigger=useRef(null);
   const searchTrigger=useRef(null);
   const {t}=useTranslation();
-  const theme=usePrefs((state)=>state.theme);
-  const setTheme=usePrefs((state)=>state.setTheme);
-  const [systemDark,setSystemDark]=useState(false);
-  useEffect(()=>{
-    const media=window.matchMedia("(prefers-color-scheme: dark)");
-    const update=()=>setSystemDark(media.matches);
-    update();
-    media.addEventListener?.("change",update);
-    return ()=>media.removeEventListener?.("change",update);
-  },[]);
-  const resolvedTheme=theme==="system"?(systemDark?"dark":"light"):theme;
-
   const closeSearch=()=>{setSearchOpen(false);searchTrigger.current?.focus();};
 
   const closeMenus=({restoreFocus=false}={})=>{
@@ -111,7 +99,6 @@ function Header() {
         <span className="wordmark-subtitle">The Presidency</span>
       </Link>
       <div className="masthead-actions">
-        <button className="icon-button theme-toggle" type="button" onClick={()=>setTheme(resolvedTheme==="dark"?"light":"dark")} aria-label="Switch between light and dark colour themes" title="Switch between light and dark colour themes"><Sun className="theme-icon-next-light" aria-hidden="true"/><Moon className="theme-icon-next-dark" aria-hidden="true"/></button>
         <Link className="masthead-contact" to="/contact-us">{t("contact")}</Link>
         <button ref={menuTrigger} className="icon-button mobile-menu-toggle" type="button" aria-expanded={mobileOpen} aria-controls="primary-navigation" aria-label={mobileOpen?t("closeMenu"):t("openMenu")} onClick={()=>{setMobileOpen((value)=>!value);setActiveMenu(null);}}>{mobileOpen?<X/>:<Menu/>}</button>
       </div>
@@ -145,7 +132,7 @@ function Footer() {
       <section className="footer-intro"><span className="footer-kicker">INDEPENDENT DIGITAL EXPERIENCE CONCEPT</span><h2>State House</h2><p>This is a demonstration concept only. It is not the official State House website and does not provide government services.</p></section>
       <section className="footer-column"><h3>Institutions</h3><Link to="/the-state-house/overview">The State House</Link><Link to="/the-president">The President</Link><Link to="/the-vice-president">The Vice President</Link><Link to="/the-first-lady">The First Lady</Link><Link to="/the-government">The Government</Link></section>
       <section className="footer-column"><h3>Public information</h3><Link to="/national-priorities">National Priorities</Link><Link to="/presidential-initiatives">Presidential Initiatives</Link><Link to="/media-centre">Media Centre</Link><Link to="/client-charter">Client Charter</Link><Link to="/service-delivery-standards">Service Delivery Standards</Link></section>
-      <section className="footer-column footer-contact"><h3>Official contact details</h3>{officialFacts.map((fact)=><p key={fact.label}><strong>{fact.label}:</strong> {fact.href?<a href={fact.href}>{fact.value}</a>:fact.value}</p>)}<h3 className="social-heading">Social channels listed by State House</h3><p>{socialChannels.join(" · ")}</p></section>
+      <section className="footer-column footer-contact"><h3>Official contact details</h3>{officialFacts.map((fact)=><p key={fact.label}><strong>{fact.label}:</strong> {fact.href?<a href={fact.href}>{fact.value}</a>:fact.value}</p>)}<h3 className="social-heading">Official references</h3><a href="https://www.vicepresident.go.ug/national-symbols/" target="_blank" rel="noopener noreferrer">National symbols of Uganda</a><a href="https://www.mediacentre.go.ug/gallery" target="_blank" rel="noopener noreferrer">Uganda Media Centre photo archive</a><h3 className="social-heading">Social channels listed by State House</h3><p>{socialChannels.join(" · ")}</p></section>
     </div>
     <div className="footer-legal"><div className="container footer-legal-inner"><span>Independent concept · Demonstration only</span><nav aria-label="Legal links"><Link to="/legal/privacy">Privacy</Link><Link to="/legal/terms">Terms</Link><Link to="/legal/cookies">Cookies</Link><Link to="/legal/accessibility">Accessibility</Link><Link to="/legal/verify-official-site">Verify official site</Link><Link to="/sitemap">Sitemap</Link></nav></div></div>
   </footer>;
