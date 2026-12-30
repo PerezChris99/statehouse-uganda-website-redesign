@@ -14,8 +14,18 @@ export default defineConfig({
   build: {
     target: "es2020",
     sourcemap: true,
-    rollupOptions: {
-      output: { manualChunks: { vendor: ["react", "react-dom", "react-router-dom"] } }
+    // Vite 8 uses Rolldown; Rollup's object-form manualChunks is unsupported.
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [
+            {
+              name: "vendor",
+              test: /[\\/]node_modules[\\/](?:react|react-dom|react-router-dom)[\\/]/
+            }
+          ]
+        }
+      }
     }
   }
 });
