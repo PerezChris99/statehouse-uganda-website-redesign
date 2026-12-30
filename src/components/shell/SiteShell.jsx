@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { Search, Menu, X, ChevronDown, Moon, Sun } from "lucide-react";
+import { Search, Menu, X, ChevronDown, Sun } from "lucide-react";
 import { navigation, officialFacts, socialChannels } from "../../content.js";
 import { usePrefs } from "../../store.js";
 import { CookieConsent } from "./consent/CookieConsent.jsx";
@@ -111,7 +111,7 @@ function Header() {
         <span className="wordmark-subtitle">The Presidency</span>
       </Link>
       <div className="masthead-actions">
-        <button className="icon-button theme-toggle" type="button" onClick={()=>setTheme(resolvedTheme==="dark"?"light":"dark")} aria-label={resolvedTheme==="light"?"Switch to dark mode":"Switch to light mode"} title={resolvedTheme==="light"?"Switch to dark mode":"Switch to light mode"} aria-pressed={resolvedTheme==="dark"}>{resolvedTheme==="light"?<Moon aria-hidden="true"/>:<Sun aria-hidden="true"/>}</button>
+        <button className="icon-button theme-toggle" type="button" onClick={()=>setTheme(resolvedTheme==="dark"?"light":"dark")} aria-label="Toggle light and dark colour theme" title="Toggle light and dark colour theme"><Sun aria-hidden="true"/></button>
         <Link className="masthead-contact" to="/contact-us">{t("contact")}</Link>
         <button ref={menuTrigger} className="icon-button mobile-menu-toggle" type="button" aria-expanded={mobileOpen} aria-controls="primary-navigation" aria-label={mobileOpen?t("closeMenu"):t("openMenu")} onClick={()=>{setMobileOpen((value)=>!value);setActiveMenu(null);}}>{mobileOpen?<X/>:<Menu/>}</button>
       </div>
