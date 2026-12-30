@@ -26,7 +26,7 @@ function materializePattern(path) {
 
 try {
   await server.ssrLoadModule("/src/i18n.js");
-  const [{ App }, { routeInventory, staticRoutes }] = await Promise.all([
+  const [{ App }, { routeInventory }] = await Promise.all([
     server.ssrLoadModule("/src/App.jsx"),
     server.ssrLoadModule("/src/routes.js")
   ]);
@@ -34,7 +34,7 @@ try {
   const origin = (process.env.URL || process.env.DEPLOY_PRIME_URL || "").replace(/\/$/, "");
   const allRoutes = [
     { path: "/", title: "Home", section: "Home", kind: "home" },
-    ...staticRoutes
+    ...routeInventory
   ];
 
   async function renderRoute(route, { canonical = true } = {}) {

@@ -50,9 +50,13 @@ export const routeInventory = [
 ];
 
 export function resolveRoute(pathname) {
+  const normalized = (pathname || "/").replace(/\\/+$/, "") || "/";
+  const requested = normalized.split("/").filter(Boolean);
   return routeInventory.find((route) => {
-    const pattern = "^" + route.path.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\\:([A-Za-z0-9_]+)/g, "[^/]+") + "/?$";
-    return new RegExp(pattern).test(pathname);
+    const segments = route.path.split("/").filter(Boolean);
+    return segments.length === requested.length && segments.every((segment, index) =>
+      segment.startsWith(":") || segment === requested[index]
+    );
   }) || null;
 }
 
