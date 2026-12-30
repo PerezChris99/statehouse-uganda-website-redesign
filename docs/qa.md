@@ -3,13 +3,13 @@
 - **Report date:** 30 December 2026
 - **Branch:** `perez`
 - **Test approach:** source review and targeted test additions; no CI pipeline.
-- **Deployment evidence:** Netlify deploy preview for the previously merged PR #9 is ready (deploy ID `6b352a5e4a39b6a8449f50dc`). It is tied to the earlier commit `9da9b150612b428d118b0166bd7ded492ea0bdd3`, not the current light-only/photo changes. A new preview must verify this pass before any release decision.
+- **Deployment evidence:** PR #11 Netlify deploy preview is ready (deploy ID `6b3540c14ad7cd1f9abd8d4d`, commit `f0e443a3a13ecc4f8211a455164a95bffc00c7de`). Netlify reports no build error, 54 generated pages/assets uploaded, five redirect rules processed and six header rules processed. This confirms the static build/deploy-preview stage, not interactive browser QA or production readiness.
 
 ## Implemented in the current light-only/photo pass
 
 | Area | Status | Evidence / limitation |
 |---|---|---|
-| Light-only rendering | Source updated | Removed theme state, selector, masthead toggle and bootstrap theme resolution. The document forces `color-scheme: light`. Needs browser verification. |
+| Light-only rendering | Source updated; preview deployed | Removed theme state, selector, masthead toggle and bootstrap theme resolution. The document forces `color-scheme: light`; preview build is ready. OS dark preference and browser interaction still need manual verification. |
 | Whitesmoke / yellow / black palette | Source updated | Semantic values defined in `src/styles/tokens.css`; utility bar, navigation and footer are black; yellow reserved for actions/highlights. |
 | Real documentary photography | Source updated | One community photo of State House Nakasero and three Uganda context photographs appear on the homepage with photographer, source and CC BY-SA 4.0 links. |
 | National Flag / Coat of Arms | Deliberately withheld | No use until the required Ministerial authority and legal review are documented. See [brand and symbols](brand-and-symbols.md). |
@@ -27,7 +27,7 @@
 
 | Check | Status | Reason |
 |---|---|---|
-| Full `npm run build` | Not run for latest commit | Requires a fresh deploy preview or local dependency environment. |
+| Latest Netlify build and prerender | Passed in deploy preview | PR #11 deploy `6b3540c14ad7cd1f9abd8d4d` reached `ready` for commit `f0e443a3a13ecc4f8211a455164a95bffc00c7de`; this is deploy evidence, not a local command transcript. |
 | `npm test` / Vitest / RTL | Not run | Current tests have not run. |
 | `npm run lint` / Stylelint | Not run | No current lint output. |
 | Playwright critical journeys | Not run | Must run against the new preview. |
@@ -37,7 +37,7 @@
 | Responsive overlap checks | Not run | Actual 320px, tablet and desktop browser checks remain required. |
 | Remote image load/CSP verification | Not run | Image URLs and CSP are source-checked; live browser requests still need checking. |
 | Lighthouse / LCP / CLS / INP | Not run | No latest preview score for the light-only/photo pass. |
-| Netlify route refresh, headers and rollback | Not verified for latest commit | The ready preview predates the current changes. |
+| Netlify generated routes, redirect/header processing | Build processing passed | Netlify reports 54 generated pages/assets, five redirect rules and six header rules. Manual path refresh, actual response-header inspection and rollback testing remain not run. |
 | Legacy URL redirects | Blocked | Complete live WordPress sitemap/posts/pages/categories export not supplied. |
 | Official brand, National Flag and Coat of Arms | Blocked | Ministerial authority and rights-holder documentation not supplied. |
 | Official event photography | Blocked | Written State House/PPU reuse permission not supplied. |
@@ -47,9 +47,8 @@
 
 **Open P0/P1 items remain.** Do not label the site complete or production-ready yet.
 
-1. Run the full frontend install/build/test/lint and Playwright suite.
-2. Verify image loads, attribution, CSP and responsive crops on the latest Netlify preview.
-3. Obtain the complete WordPress URL export and produce/test 301 mappings.
+1. Run the full frontend test/lint and Playwright suite; inspect route refreshes, image loads, attribution, CSP and responsive crops in the latest Netlify preview.
+2. Obtain the complete WordPress URL export and produce/test 301 mappings.
 4. Obtain official current biographies, Cabinet list, institutional structure, bills, verified initiative records and source-owner review.
 5. Obtain Ministerial authority for National Flag/Armorial Ensign use if the business/professional presentation requires them, plus exact official identity files and legal review.
 6. Obtain written use permissions and original files for State House/PPU event photography and official portraits.
