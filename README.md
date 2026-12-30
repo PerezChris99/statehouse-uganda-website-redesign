@@ -12,11 +12,11 @@ An independent, non-commissioned digital experience concept for navigating publi
 | Routing | React Router 6 |
 | Interface state | Zustand |
 | Localisation | i18next + react-i18next (English, Luganda, Kiswahili resources) |
-| Styling | Hand-authored CSS, CSS Modules, custom properties, cascade layers, container queries and responsive layout |
+| Styling | Hand-authored CSS, CSS Modules, custom properties, cascade layers and responsive layout |
 | Demo API | FastAPI / Python 3.11 under `mock-api/` |
 | Frontend verification | Vitest, React Testing Library, Playwright, axe-core |
 | Source quality | ESLint, Stylelint |
-| Static hosting | Netlify (prepared; not deployed) |
+| Static hosting | Netlify |
 | API hosting | Separate Python host required; not yet selected |
 
 No TypeScript, Tailwind, UI component framework, CSS-in-JS, Redux, AI-generated human imagery or CI workflow is used.
@@ -29,12 +29,21 @@ Static routes are pre-rendered for direct loading and no-JavaScript first conten
 
 The mock API returns demonstration envelopes with `source`, `lastUpdated` and `isDemo: true`. The people, Cabinet, bills, initiative and media arrays are intentionally empty until authorised, source-verified records are available.
 
+## Interface and imagery
+
+- The site is light-only, using a whitesmoke canvas, white surfaces, black text and navigation, and yellow highlights.
+- The homepage uses a CC BY-SA 4.0 community photograph of State House Nakasero, identified as third-party photography and not official State House/PPU media.
+- Kampala and Queen Elizabeth National Park photographs are also attributed to their creators and linked to source/licence pages.
+- The National Flag and Coat of Arms are intentionally omitted pending the authority and legal review required for a business/professional use that could imply official authorization.
+
+See [design system](docs/design-system.md), [brand and symbols](docs/brand-and-symbols.md), and [photo credits](docs/credits.md).
+
 ## Non-negotiable safeguards
 
 - Do not invent names, offices, Cabinet records, appointments, dates, laws, statistics, initiatives, PPU publications or quotations.
 - Every future news article, speech, statement and press release must display **By PPU**, its original publication date and authoritative source.
 - Statistics require a current authoritative source and a last-updated date. Unverified or stale figures are omitted.
-- Official portraits, Coat of Arms, State House identity and photographs require exact official files and written permission. No AI-generated images of real people or generic stock portraits.
+- Official portraits, Coat of Arms, State House identity, National Flag and official photographs require exact source files and the appropriate written authorization. No AI-generated images of real people or generic stock portraits.
 - No visitor accounts, real-data contact submissions, protocol requests, payments, bookings or citizen case processing.
 - Demo forms are disabled. API POST routes return HTTP 410 and confirm that nothing is accepted, stored or transmitted.
 - Translations are not represented as complete until human-reviewed in Luganda and Kiswahili.
@@ -49,7 +58,7 @@ flowchart TD
   Visitor[Visitor] --> Pages[Pre-rendered React pages]
   Pages --> Shell[Shared responsive shell]
   Shell --> Routes[React Router route templates]
-  Routes --> State[Zustand preferences]
+  Routes --> State[Zustand display preferences]
   Routes --> Locale[i18next language resources]
   Routes --> Adapter[Demo API adapter]
   Adapter --> API[FastAPI mock service]
@@ -64,14 +73,16 @@ Official source records remain with their publishers. The concept links outward 
 
 | Area | Status |
 |---|---|
-| React/Vite/JSX frontend | Source implemented on `perez`; production build not yet executed |
+| React/Vite/JSX frontend | Implemented on `perez`; fresh build/test run pending |
 | Supplied route catalogue | Route patterns represented; browser verification not yet run |
-| Shared shell and page templates | Implemented in source; visual/keyboard audit pending |
-| Demo API contract | Implemented; 8 API contract has been exercised with local temporary test harnesses; the final combined test run is not confirmed against a checkout |
+| Shared shell and page templates | Implemented; visual/keyboard audit pending |
+| Demo API contract | Implemented; final combined test run not confirmed |
 | Real official content | Blocked on source verification and content-owner review |
-| Official portraits / media / identity | Blocked on written rights and source files |
+| Official identity / National Flag / Coat of Arms | Blocked on necessary authority and rights review |
+| Official event photos and portraits | Blocked on written rights-holder permission |
+| CC BY-SA 4.0 documentary photos | Added with attribution and source records; browser/CSP verification pending |
 | Luganda / Kiswahili | UI labels exist; full route translations require human review |
-| Netlify | Build, pre-render, redirect and header configuration prepared; no deploy preview yet |
+| Netlify | Preview deployment required for latest commit; production remains gated |
 | Legacy 301 redirects | Blocked on complete live WordPress URL export |
 | Accessibility / performance | Engineering patterns present; full axe, manual and Lighthouse audits not run |
 
@@ -80,14 +91,14 @@ The code has not been declared production-ready. See [QA report](docs/qa.md), [p
 ## Development and release policy
 
 - `perez` is the development branch.
-- `main` is the production branch and must not be changed until the final release gate passes.
+- `main` is the production branch and is changed only through an approved release.
 - No CI pipeline or GitHub Actions workflow is used.
 - Manual test results must identify the exact code revision and method. A check not run is marked **not run**.
 - Every decision belongs in [docs/decisions.md](docs/decisions.md); every defect in [docs/problems.md](docs/problems.md); each deferral in [docs/backlog.md](docs/backlog.md).
 
 ## Netlify hosting
 
-Netlify build configuration uses `npm run build`, publishes `dist/`, pre-renders route HTML, and generates content-security policy hashes for the JSON-LD metadata. The Python API runs separately. See [Netlify hosting preparation](docs/netlify-hosting.md). No production deployment has been made.
+Netlify build configuration uses `npm run build`, publishes `dist/`, pre-renders route HTML, and generates content-security policy hashes for JSON-LD metadata. The Python API runs separately. See [Netlify hosting preparation](docs/netlify-hosting.md). No production deployment is made as part of this change.
 
 ## Key documents
 
