@@ -15,7 +15,8 @@ All colour values are defined in `src/styles/tokens.css`; components should cons
 | `--sh-paper-muted` | `#EEEFE8` | `#1D2B22` | Alternate sections |
 | `--sh-ink` | `#19271F` | `#EDF3ED` | Primary text |
 | `--sh-muted` | `#59685E` | `#B5C2B8` | Secondary text |
-| `--sh-border` | `#D8DED6` | `#3A4B40` | Dividers and control borders |
+| `--sh-border` | `#D8DED6` | `#3A4B40` | Dividers and card borders |
+| `--sh-control-border` | `#829188` | `#63776A` | Visible form-field boundaries |
 | `--sh-lake-blue` | `#145D78` | `#91CBE5` | Links and primary controls |
 | `--sh-charcoal` | `#17241C` | `#101A14` | Utility and primary navigation |
 | `--sh-dark-surface` | `#13231A` | `#0A130E` | Hero and directory bands |
