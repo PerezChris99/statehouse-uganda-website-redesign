@@ -1,124 +1,135 @@
-# State House Uganda — Digital Experience Concept
+# Presidency & State House — Uganda
+### Independent public-information website concept
 
-An independent website redesign concept for organising public information about the State House and the Presidency of the Republic of Uganda.
+An independent redesign concept exploring a clearer, more accessible way to navigate public information about the Presidency and State House of Uganda.
 
-> **This repository is not the official State House website.** It is an independent proposal, not commissioned by, affiliated with, or endorsed by State House, the Presidency, or the Government of Uganda.
+> **This is an independent concept, not the official State House website.** It is not commissioned, operated, affiliated with, approved or endorsed by State House, the Presidency or the Government of Uganda.
 
-## Project overview
+## Project status
 
-The project explores how a public-facing institutional website can make official information easier to find, understand and verify. The intended experience brings institutional information, public communications, national priorities, programme information and service guidance into a coherent, accessible information architecture.
+The first static frontend implementation is now present. It provides a responsive, multi-page public-information experience with source-linked institutional summaries and project notices.
 
-The concept must preserve the distinction between an official government record and an independent presentation of that record. It must never imply that this concept is an authorised government channel or service.
-
-## Current status
-
-| Item | Status |
+| Area | Current state |
 |---|---|
-| Project phase | Documentation and requirements baseline |
-| Application implementation | Not present in this repository |
-| Deployment | None recorded |
-| Automated checks | Not configured |
-| Release approval | Not granted |
+| Public-facing frontend | Initial static implementation present |
+| Content | Small, source-attributed starter set |
+| Runtime architecture | Static HTML, CSS and vanilla JavaScript |
+| API / database / authentication | Not required or implemented |
+| Forms / citizen-data processing | Not included |
+| Automated test suite | Source-level tests included; run manually |
+| CI pipeline | Intentionally not configured |
+| Deployment | Not selected or approved |
+| Production approval | Not granted |
 
-The diagrams below describe the intended information flow. They do not claim that an application, API or content platform has been implemented.
+The implementation is a first product slice, not a claim of complete content coverage, official approval or production readiness.
 
-## Design objectives
+## What the application contains
 
-- Establish a clear and predictable information architecture.
-- Show authoritative source, publication date and review date for factual content.
-- Support keyboard, screen-reader, zoom and small-screen use.
-- Use restrained institutional design without misusing protected identity assets.
-- Separate the concept presentation from official sources and services.
-- Minimise personal-data processing and avoid collecting sensitive information without an approved legal and operational basis.
+- **Home:** project introduction, institutional entry points and links to original public sources.
+- **The Presidency:** a concise summary based on the Office of the President's published institutional overview.
+- **State House:** a source-attributed summary based on the Uganda Media Centre's public State House profile.
+- **Public records:** a directory of institutional websites and official publications.
+- **About this concept:** explicit project boundaries and identity safeguards.
+- **Accessibility:** implementation target and outstanding verification requirements.
+- **Privacy:** current static-site data footprint and hosting caveats.
 
-## Intended information architecture
+The application uses original typography and abstract CSS artwork. It does not use State House seals, the Coat of Arms, official portraits or unapproved third-party media.
 
-| Area | Intended content |
-|---|---|
-| State House | Institutional overview, history, administration and public information |
-| Presidency | Office information and verified public records |
-| Government | Cabinet, constitutional institutions and public records |
-| National priorities | Policy and development references with dated sources |
-| Initiatives | Programme descriptions, responsible offices and verified updates |
-| Media centre | News, speeches, statements, press releases and approved media |
-| Public information | Contact guidance, publications, FAQs and legal notices |
+## Architecture
 
-The final route inventory must be reconciled with the official site's complete URL catalogue. No completeness claim is made until that source inventory is available.
-
-## Information flow
-
-The proposed experience keeps the visitor interface separate from the authoritative source of record.
+The current implementation is deliberately static and read-only. The browser renders authored HTML and loads shared CSS and a small navigation script. Institutional summaries link back to their source publishers.
 
 ```mermaid
 flowchart LR
-    V[Visitor] --> UI[Responsive website]
-    UI --> NAV[Information architecture]
-    NAV --> CONTENT[Approved content catalogue]
-    CONTENT --> META[Source, publication date and review date]
-    META --> PAGE[Published concept page]
-    PAGE -->|Reference or official service| OFFICIAL[Official government source]
-    PAGE -->|No approved service integration| INFO[Information only]
+    V[Visitor] --> P[Static HTML pages]
+    P --> UI[Shared responsive styles]
+    P --> JS[Small navigation script]
+    P --> C[Source-attributed summaries]
+    C --> S[Official source websites]
+    S -->|Original records and services| V
 ```
 
-The concept may link to official sources. It must not represent itself as a government system, proxy an official transaction or silently replace an authoritative record.
+There is no application API, database, user account, authentication, analytics integration, payment flow or citizen-submission workflow. Those are intentionally absent because the current scope does not require them.
 
-## Content approval workflow
+## Content and source policy
 
-```mermaid
-flowchart TD
-    A[Proposed content] --> B{Authoritative source available?}
-    B -- No --> H[Hold content and record the gap]
-    B -- Yes --> C[Verify wording, owner and date]
-    C --> D[Editorial and legal review]
-    D --> E{Approved for publication?}
-    E -- No --> H
-    E -- Yes --> F[Publish with provenance]
-    F --> G[Schedule review and correction path]
-```
+- Institutional claims must be traceable to an authoritative source.
+- Summaries must retain the meaning and context of the original record.
+- Original publication dates must never be guessed or replaced by review dates.
+- Full articles, protected marks and third-party media are not republished without rights clearance.
+- Time-sensitive officeholder, Cabinet, programme, legal and statistical information is excluded until verified and reviewed.
+- External links are visibly treated as links to other publishers.
 
-## Non-negotiable safeguards
+Starter source records:
+- [Office of the President — About](https://www.op.go.ug/about)
+- [State House — official website](https://statehouse.go.ug/)
+- [Uganda Media Centre — State House profile](https://www.mediacentre.go.ug/ministry/state-house)
+- [Office of the President — Client Charter](https://op.go.ug/sites/default/files/2026-03/CLIENT%20CHARTER%20FY%202025-2026%20-%20%202029-2030.pdf)
 
-1. **Institutional distinction:** no false affiliation, endorsement, official domain, official service claim or misleading identity.
-2. **Source integrity:** no invented officeholders, appointments, statistics, quotations, legal status, programme outcomes or public notices.
-3. **Rights management:** no Coat of Arms, official logo, portrait, photograph, video or font without documented permission.
-4. **Privacy:** no collection of NINs, credentials, citizen records or sensitive data in a concept demonstration.
-5. **Accessibility:** accessibility is a release requirement, not a visual enhancement.
-6. **Security:** no secrets in source control; validate untrusted input; minimise data; review dependencies and security-sensitive changes.
-7. **Honest release claims:** build, test, accessibility, security and deployment results require evidence.
+## Safety, privacy and accessibility
 
-Full requirements are in [Safety guardrails](docs/04-governance/SAFETY_GUARDRAILS.md).
+The site must remain clearly independent. It must not simulate an official government portal or invite visitors to submit personal information. No NINs, passwords, citizen records, payments, appointment requests or case details may be collected.
+
+The accessibility target is WCAG 2.2 Level AA. This is an engineering target, not a conformance claim. Browser, keyboard, screen-reader, contrast and responsive verification remain release activities.
+
+Read [Safety guardrails](docs/04-governance/SAFETY_GUARDRAILS.md), [Security and privacy](docs/04-governance/SECURITY_AND_PRIVACY.md) and [Accessibility requirements](docs/03-design/ACCESSIBILITY.md).
+
+## Quality and delivery
+
+A dependency-free source-level test suite is included. Tests and acceptance checks are run manually against the proposed revision. **There is no GitHub Actions workflow or CI pipeline by design.** No automated check result is implied by a merge.
+
+Before a public release, the project still needs:
+- full source and route inventory;
+- reviewed factual content and approval ownership;
+- approved visual/media assets, if any are introduced;
+- manual accessibility and cross-browser review;
+- security and privacy review of the actual hosting configuration;
+- performance measurement and deployment/rollback ownership.
 
 ## Repository map
 
 ```text
 .
-├── .github/                 Issue and pull-request templates
+├── assets/
+│   ├── css/site.css
+│   └── js/site.js
 ├── docs/
-│   ├── 01-project/          Brief, scope and information architecture
-│   ├── 02-architecture/     Logical architecture and content model
-│   ├── 03-design/           Accessibility requirements
-│   ├── 04-governance/       Safety, privacy, security and content policy
-│   ├── 05-quality/          QA strategy and issue register
-│   ├── 06-delivery/         Decisions and release rules
-│   └── references/          Sources and terminology
-├── CHANGELOG.md
-├── CODE_OF_CONDUCT.md
+│   ├── 01-project/
+│   ├── 02-architecture/
+│   ├── 03-design/
+│   ├── 04-governance/
+│   ├── 05-quality/
+│   ├── 06-delivery/
+│   └── references/
+├── tests/
+├── index.html
+├── presidency.html
+├── state-house.html
+├── public-records.html
+├── about-concept.html
+├── accessibility.html
+├── privacy.html
+├── package.json
 ├── CONTRIBUTING.md
-├── LICENSE
+├── CODE_OF_CONDUCT.md
 ├── SECURITY.md
-└── SUPPORT.md
+├── PRIVACY.md
+├── ACCESSIBILITY.md
+├── LICENSE
+└── CHANGELOG.md
 ```
 
-Start with the [documentation index](docs/README.md), which is the project record for requirements and decisions.
+The [documentation index](docs/README.md) contains the project record, design rules, issue register and release guidance.
 
 ## Project governance
 
 - `perez` is the development and integration branch.
 - `main` is the release branch.
-- Normal changes are reviewed through pull requests.
-- A documentation update does not count as implementation, testing, security approval or release approval.
-- The project cannot be described as production-ready until the release gates in [Release management](docs/06-delivery/RELEASE_MANAGEMENT.md) are satisfied.
+- Material changes are reviewed through pull requests.
+- No CI pipeline is part of this project's delivery model.
+- Tests that have not been run must be marked **not run**.
+- A merge is not evidence of accessibility, security, legal or production approval.
 
 ## Licensing
 
-The repository is not offered under an open-source licence at this stage. See [LICENSE](LICENSE) before copying, distributing or reusing material. Permission to use State House identity, government marks or third-party content is not granted.
+The repository is not offered under an open-source licence at this stage. See [LICENSE](LICENSE) before copying or distributing project material. No permission to use State House identity, government marks or third-party content is granted.
