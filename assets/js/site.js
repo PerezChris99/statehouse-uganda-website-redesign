@@ -7,23 +7,28 @@
   const navigation = document.getElementById("primary-nav");
 
   if (toggle && navigation) {
-    const closeNavigation = () => {
-      toggle.setAttribute("aria-expanded", "false");
-      navigation.classList.remove("is-open");
+    const setNavigationOpen = (open) => {
+      toggle.setAttribute("aria-expanded", String(open));
+      navigation.classList.toggle("is-open", open);
+      const indicator = toggle.querySelector("[aria-hidden='true']");
+      if (indicator) indicator.textContent = open ? "−" : "＋";
     };
+
+    const closeNavigation = () => setNavigationOpen(false);
 
     toggle.addEventListener("click", () => {
       const isOpen = toggle.getAttribute("aria-expanded") === "true";
-      toggle.setAttribute("aria-expanded", String(!isOpen));
-      navigation.classList.toggle("is-open", !isOpen);
+      setNavigationOpen(!isOpen);
     });
 
     navigation.addEventListener("click", (event) => {
-      if (event.target instanceof HTMLAnchorElement) closeNavigation();
+      if (event.target instanceof Element && event.target.closest("a")) {
+        closeNavigation();
+      }
     });
 
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") {
+      if (event.key === "Escape" && navigation.classList.contains("is-open")) {
         closeNavigation();
         toggle.focus();
       }
