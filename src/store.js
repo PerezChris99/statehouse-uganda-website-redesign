@@ -12,7 +12,7 @@ export const usePrefs = create(persist((set) => ({
   cookiePreferences:{necessary:true,analytics:false,marketing:false},
   setTheme:(theme)=>set({theme}),
   setLanguage:(language)=>set({language}),
-  setScale:(scale)=>set({scale:Math.min(1.25,Math.max(0.9,scale))}),
+  setScale:(scale)=>set({scale:Number(Math.min(1.25,Math.max(0.9,scale)).toFixed(2))}),
   toggleContrast:()=>set((state)=>({contrast:!state.contrast})),
   toggleUnderline:()=>set((state)=>({underline:!state.underline})),
   toggleSaved:(item)=>set((state)=>({saved:state.saved.some((saved)=>saved.path===item.path)?state.saved.filter((saved)=>saved.path!==item.path):[...state.saved,item]})),

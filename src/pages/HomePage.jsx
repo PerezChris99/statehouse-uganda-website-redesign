@@ -39,6 +39,6 @@ export function HomePage(){
    <div><span className="eyebrow">PUBLIC INFORMATION</span><h2>Contact and office hours</h2><p>These details are provided from the supplied project specification and should be checked against the current official Client Charter before public use.</p></div>
    <dl className="home-contact-facts">{officialFacts.map(fact=><div key={fact.label}><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}<div><dt>Social channels listed</dt><dd>{socialChannels.join(" · ")}</dd></div></dl>
   </section>
-  <section className="section-muted section-space"><div className="container concept-bottom"><span className="eyebrow">INDEPENDENT BY DESIGN</span><h2>Public records stay with their publishers.</h2><p>This concept links to official sources; it does not replace government channels, publish unverified claims or request personal data.</p><Link className="text-link" to="/legal/disclaimer">Read the project safeguards <ArrowRight size={16}/></Link></div></section>
+  <section className="section-muted section-space"><div className="container concept-bottom"><span className="eyebrow">INDEPENDENT BY DESIGN</span><h2>Public records stay with their publishers.</h2><p>This concept links to official sources; it does not replace government channels, publish unverified claims or request personal data.</p><Link className="text-link" to="/legal/disclaimer">Read the project safeguards <ArrowRight size={16}/></Link><p className="record-meta">Concept content last reviewed: 30 December 2026.</p></div></section>
  </div>;
 }

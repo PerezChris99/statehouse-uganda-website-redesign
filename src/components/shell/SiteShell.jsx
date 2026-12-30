@@ -34,8 +34,15 @@ function SearchDialog({open,onClose}) {
     if(open){inputRef.current?.focus();}
   },[open]);
   if(!open)return null;
+  const trapFocus=(event)=>{
+    if(event.key!=="Tab")return;
+    const nodes=event.currentTarget.querySelectorAll('button:not([disabled]),input:not([disabled]),a[href],[tabindex]:not([tabindex="-1"])');
+    const first=nodes[0],last=nodes[nodes.length-1];
+    if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus();}
+    else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus();}
+  };
   return <div className="search-overlay" role="presentation" onMouseDown={(event)=>{if(event.target===event.currentTarget)onClose();}}>
-    <section className="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-dialog-title">
+    <section className="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-dialog-title" onKeyDown={trapFocus}>
       <button className="icon-button search-dialog-close" type="button" onClick={onClose} aria-label={t("close")}><X/></button>
       <span className="eyebrow">PUBLIC INFORMATION DIRECTORY</span>
       <h2 id="search-dialog-title">{t("search")}</h2>
@@ -55,6 +62,7 @@ function Header() {
   const [activeMenu,setActiveMenu]=useState(null);
   const [searchOpen,setSearchOpen]=useState(false);
   const menuTrigger=useRef(null);
+  const activeMenuTrigger=useRef(null);
   const searchTrigger=useRef(null);
   const {t}=useTranslation();
   const theme=usePrefs((state)=>state.theme);
@@ -63,9 +71,11 @@ function Header() {
   const closeSearch=()=>{setSearchOpen(false);searchTrigger.current?.focus();};
 
   const closeMenus=({restoreFocus=false}={})=>{
+    const target=activeMenuTrigger.current||menuTrigger.current;
+    activeMenuTrigger.current=null;
     setActiveMenu(null);
     setMobileOpen(false);
-    if(restoreFocus)menuTrigger.current?.focus();
+    if(restoreFocus)target?.focus();
   };
 
   useEffect(()=>{
@@ -103,7 +113,7 @@ function Header() {
         {navigation.map((item)=>(
           <div className="navigation-item" key={item.to}>
             {item.children ? <>
-              <button className="navigation-trigger" type="button" aria-expanded={activeMenu===item.label} aria-controls={`menu-${item.to.replaceAll("/","-").replaceAll(":","")}`} onClick={()=>setActiveMenu((current)=>current===item.label?null:item.label)}>
+              <button className="navigation-trigger" type="button" aria-expanded={activeMenu===item.label} aria-controls={`menu-${item.to.replaceAll("/","-").replaceAll(":","")}`} onClick={(event)=>{activeMenuTrigger.current=event.currentTarget;setActiveMenu((current)=>current===item.label?null:item.label);}}>
                 {item.label}<ChevronDown size={14} aria-hidden="true"/>
               </button>
               <div id={`menu-${item.to.replaceAll("/","-").replaceAll(":","")}`} className={`mega-menu ${activeMenu===item.label?"is-open":""}`} hidden={activeMenu!==item.label}>

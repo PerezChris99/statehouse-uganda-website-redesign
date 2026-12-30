@@ -25,6 +25,14 @@
     --sh-shadow: 0 18px 50px color-mix(in srgb, var(--sh-ink) 12%, transparent);
     --sh-scale: 1;
   }
+  :root[data-text-scale="0.9"] { --sh-scale: .9; }
+  :root[data-text-scale="0.95"] { --sh-scale: .95; }
+  :root[data-text-scale="1"] { --sh-scale: 1; }
+  :root[data-text-scale="1.05"] { --sh-scale: 1.05; }
+  :root[data-text-scale="1.1"] { --sh-scale: 1.1; }
+  :root[data-text-scale="1.15"] { --sh-scale: 1.15; }
+  :root[data-text-scale="1.2"] { --sh-scale: 1.2; }
+  :root[data-text-scale="1.25"] { --sh-scale: 1.25; }
   :root[data-theme="dark"] {
     color-scheme: dark;
     --sh-ink: #f7f3ea;
