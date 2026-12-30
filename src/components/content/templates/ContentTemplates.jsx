@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
+import tableStyles from "./DataTable.module.css";
 
 function Pending({title,detail}){
  return <section className="empty-collection"><span className="empty-collection-index">VERIFICATION REQUIRED</span><h2>{title}</h2><p>{detail}</p><p className="demo-label">Mock data — demonstration only</p></section>;
@@ -91,7 +92,7 @@ export function CategoryTemplate({items=[],kind="media"}){
  const next=new URLSearchParams(searchParams);next.set("page",String(Math.min(totalPages,effectivePage+1)));
  const formatDate=(value)=>value&&!Number.isNaN(Date.parse(value))?new Intl.DateTimeFormat("en-GB",{dateStyle:"long",timeZone:"Africa/Kampala"}).format(new Date(value)):value;
  return <section className="category-template">
-  <div className="collection-filters"><label>Search this archive<input value={query} onChange={event=>update("q",event.target.value,true)} placeholder="Search titles"/></label><label>Year<select value={year} onChange={event=>update("year",event.target.value,true)}><option value="all">All years</option>{years.map(value=><option key={value} value={value}>{value}</option>)}</select></label></div>
+  <div className={tableStyles.filters}><label>Search this archive<input value={query} onChange={event=>update("q",event.target.value,true)} placeholder="Search titles"/></label><label>Year<select value={year} onChange={event=>update("year",event.target.value,true)}><option value="all">All years</option>{years.map(value=><option key={value} value={value}>{value}</option>)}</select></label></div>
   {paged.length?paged.map(item=><article className="record-card" key={item.slug||item.title}>
    <h3>{item.path?<Link to={item.path}>{item.title}</Link>:item.slug?<Link to={kind==="pastPresidents"?`/the-state-house/past-presidents/${item.slug}`:`/media-centre/${item.type||"news"}/${item.slug}`}>{item.title}</Link>:item.title}</h3>
    <p>{item.excerpt}</p><span>{kind==="media"?"By PPU · ":""}{formatDate(item.publishedAt)}</span>
@@ -130,7 +131,7 @@ function DownloadCsv({rows,filename}){
   anchor.href=url;anchor.download=filename;anchor.click();
   URL.revokeObjectURL(url);
  };
- return <button type="button" className="share-button" disabled={!rows.length} onClick={download}>Download CSV</button>;
+ return <button type="button" className={tableStyles.download} disabled={!rows.length} onClick={download}>Download CSV</button>;
 }
 
 export function CabinetTable({items=[]}){
@@ -140,13 +141,13 @@ export function CabinetTable({items=[]}){
  const portfolios=[...new Set(verified.map(item=>item.portfolio))].sort();
  const filtered=verified.filter(item=>(item.name+" "+item.portfolio).toLowerCase().includes(query.toLowerCase())&&(portfolio==="all"||item.portfolio===portfolio));
  if(!verified.length)return <Pending title="Cabinet directory pending verification" detail="No minister, portfolio or appointment is displayed until an authoritative current Cabinet list is verified and dated." />;
- return <section className="verified-table-section">
+ return <section className={tableStyles.section}>
   <div className="collection-filters">
    <label>Search Cabinet<input value={query} onChange={event=>setQuery(event.target.value)} placeholder="Search names or portfolios"/></label>
    <label>Portfolio<select value={portfolio} onChange={event=>setPortfolio(event.target.value)}><option value="all">All portfolios</option>{portfolios.map(value=><option key={value}>{value}</option>)}</select></label>
   </div>
   <DownloadCsv rows={filtered.map(({name,portfolio,role,sourceUrl})=>({name,portfolio,role,sourceUrl}))} filename="verified-cabinet.csv"/>
-  <div className="table-scroll"><table className="data-table"><caption>Verified Cabinet records. Last updated dates and official source links are shown for each record.</caption><thead><tr><th scope="col">Name</th><th scope="col">Portfolio</th><th scope="col">Role</th><th scope="col">Source</th></tr></thead><tbody>{filtered.map(item=><tr key={item.id||item.name}><th scope="row">{item.name}</th><td>{item.portfolio}</td><td>{item.role||"Minister"}</td><td><a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">Official record ↗</a><small>{item.lastUpdated||"Review date not supplied"}</small></td></tr>)}</tbody></table></div>
+  <div className={tableStyles.scroll}><table className={tableStyles.table}><caption>Verified Cabinet records. Last updated dates and official source links are shown for each record.</caption><thead><tr><th scope="col">Name</th><th scope="col">Portfolio</th><th scope="col">Role</th><th scope="col">Source</th></tr></thead><tbody>{filtered.map(item=><tr key={item.id||item.name}><th scope="row">{item.name}</th><td>{item.portfolio}</td><td>{item.role||"Minister"}</td><td><a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">Official record ↗</a><small>{item.lastUpdated||"Review date not supplied"}</small></td></tr>)}</tbody></table></div>
   {!filtered.length&&<p>No Cabinet records match those filters.</p>}
  </section>;
 }
