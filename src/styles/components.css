@@ -539,26 +539,26 @@
       padding-block: clamp(3.3rem, 9vw, 5rem);
     }
     .hero-monogram {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
+      display: flex;
       width: min(250px, 100%);
       align-items: center;
-      justify-items: center;
-      gap: .75rem;
+      justify-content: flex-start;
+      gap: .9rem;
       margin-top: .5rem;
       text-align: left;
     }
     .monogram-rule {
-      width: 100%;
+      display: none;
     }
     .monogram-letters {
       width: 76px;
+      flex: 0 0 76px;
       outline-offset: 4px;
       font-size: 2.1rem;
     }
     .monogram-caption {
-      grid-column: 1 / -1;
       font-size: .58rem;
+      text-align: left;
     }
     .cookie-banner {
       right: .7rem;
