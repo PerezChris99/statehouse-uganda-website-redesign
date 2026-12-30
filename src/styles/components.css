@@ -342,6 +342,10 @@
     color: var(--sh-ink);
     transition: background-color .18s ease, border-color .18s ease, transform .18s ease;
   }
+  .theme-toggle .theme-icon-next-light { display: none; }
+  .theme-toggle .theme-icon-next-dark { display: block; }
+  :root[data-theme="dark"] .theme-toggle .theme-icon-next-light { display: block; }
+  :root[data-theme="dark"] .theme-toggle .theme-icon-next-dark { display: none; }
   .theme-toggle:hover {
     transform: translateY(-1px);
     border-color: var(--sh-lake-blue);
