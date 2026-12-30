@@ -45,12 +45,23 @@ export function ArticleTemplate({article}){
  </article>;
 }
 function ShareArticle({title}){
+ const [manualUrl,setManualUrl]=useState("");
+ const [message,setMessage]=useState("");
  const share=async()=>{
   const data={title,text:title,url:window.location.href};
-  try{if(navigator.share)await navigator.share(data);else if(navigator.clipboard)await navigator.clipboard.writeText(data.url);}
-  catch(error){if(error.name!=="AbortError"&&navigator.clipboard)await navigator.clipboard.writeText(data.url);}
+  try{
+   if(navigator.share){await navigator.share(data);setMessage("Share sheet opened.");}
+   else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(data.url);setMessage("Link copied.");}
+   else{setManualUrl(data.url);setMessage("Copy the link below.");}
+  }catch(error){
+   if(error.name==="AbortError")return;
+   if(navigator.clipboard?.writeText){
+    try{await navigator.clipboard.writeText(data.url);setMessage("Link copied.");}
+    catch{setManualUrl(data.url);setMessage("Copy the link below.");}
+   }else{setManualUrl(data.url);setMessage("Copy the link below.");}
+  }
  };
- return <button className="share-button" type="button" onClick={share}>Share this publication</button>;
+ return <div className="article-share"><button className="share-button" type="button" onClick={share}>Share this publication</button>{message&&<p role="status">{message}</p>}{manualUrl&&<label>Copy this link<input readOnly value={manualUrl} onFocus={event=>event.target.select()}/></label>}</div>;
 }
 export function CategoryTemplate({items=[],kind="media"}){
  const[searchParams,setSearchParams]=useSearchParams();
@@ -68,7 +79,13 @@ export function CategoryTemplate({items=[],kind="media"}){
  const filtered=items.filter(item=>(item.title||"").toLowerCase().includes(query.toLowerCase())&&(year==="all"||String(item.publishedAt||"").startsWith(year)));
  const pageSize=10,totalPages=Math.max(1,Math.ceil(filtered.length/pageSize));
  const effectivePage=Math.min(page,totalPages);
- useEffect(()=>{if(page!==effectivePage)update("page",String(effectivePage));},[page,effectivePage]);
+ useEffect(()=>{
+  if(page!==effectivePage){
+   const adjusted=new URLSearchParams(searchParams);
+   adjusted.set("page",String(effectivePage));
+   setSearchParams(adjusted,{replace:true});
+  }
+ },[page,effectivePage,searchParams,setSearchParams]);
  const paged=filtered.slice((effectivePage-1)*pageSize,effectivePage*pageSize);
  const previous=new URLSearchParams(searchParams);previous.set("page",String(Math.max(1,effectivePage-1)));
  const next=new URLSearchParams(searchParams);next.set("page",String(Math.min(totalPages,effectivePage+1)));
@@ -77,7 +94,7 @@ export function CategoryTemplate({items=[],kind="media"}){
   <div className="collection-filters"><label>Search this archive<input value={query} onChange={event=>update("q",event.target.value,true)} placeholder="Search titles"/></label><label>Year<select value={year} onChange={event=>update("year",event.target.value,true)}><option value="all">All years</option>{years.map(value=><option key={value} value={value}>{value}</option>)}</select></label></div>
   {paged.length?paged.map(item=><article className="record-card" key={item.slug||item.title}>
    <h3>{item.path?<Link to={item.path}>{item.title}</Link>:item.slug?<Link to={`/media-centre/${item.type||"news"}/${item.slug}`}>{item.title}</Link>:item.title}</h3>
-   <p>{item.excerpt}</p><span>{kind==="media"?"By PPU · ":""}{item.publishedAt}</span>
+   <p>{item.excerpt}</p><span>{kind==="media"?"By PPU · ":""}{formatDate(item.publishedAt)}</span>
   </article>):<Pending title="No verified records in this archive" detail="Archive filters are ready, but no source-verified records have been loaded. Media publications also require By PPU attribution and rights metadata."/>}
   {filtered.length>pageSize&&<nav className="pagination" aria-label="Archive pagination">{effectivePage>1?<Link rel="prev" to={`?${previous.toString()}`}>Previous</Link>:<span aria-disabled="true">Previous</span>}<span>Page {effectivePage} of {totalPages}</span>{effectivePage<totalPages?<Link rel="next" to={`?${next.toString()}`}>Next</Link>:<span aria-disabled="true">Next</span>}</nav>}
  </section>;
@@ -95,9 +112,12 @@ export function InitiativeTemplate({record}){
  return <article className="record-detail"><h2>{record.title}</h2><p>{record.purpose}</p><p>{record.beneficiaries}</p><p>{record.progress}</p><a href={record.sourceUrl} target="_blank" rel="noopener noreferrer">Official initiative source ↗</a></article>;
 }
 export function GalleryTemplate({items=[],type="photo"}){
- const approved=items.filter(item=>item.rightsStatus==="approved"&&item.alt&&item.caption&&item.credit&&item.url);
- if(!approved.length)return <Pending title={type==="video"?"No cleared videos are available":"No cleared photographs are available"} detail="A gallery item needs an authentic official source, explicit reuse permission, descriptive alternative text, caption and credit. Videos also require captions or transcripts."/>;
- return <div className="gallery-grid">{approved.map(item=><figure key={item.id||item.url}><img src={item.url} alt={item.alt} loading="lazy"/><figcaption>{item.caption} · Credit: {item.credit}</figcaption></figure>)}</div>;
+ const approved=items.filter(item=>item.rightsStatus==="approved"&&item.alt&&item.caption&&item.credit&&item.url&&(type!=="video"||(item.captionsUrl||item.transcriptUrl)));
+ if(!approved.length)return <Pending title={type==="video"?"No cleared videos are available":"No cleared photographs are available"} detail="A gallery item needs an authentic official source, explicit reuse permission, descriptive alternative text, caption and credit. Videos also require captions or a transcript."/>;
+ return <div className="gallery-grid">{approved.map(item=><figure key={item.id||item.url}>
+  {type==="video"?<><video controls preload="none" aria-label={item.alt}><source src={item.url}/>{item.captionsUrl&&<track kind="captions" src={item.captionsUrl} srcLang={item.captionLanguage||"en"} label="Captions" default/>}Your browser does not support embedded video.</video>{item.transcriptUrl&&<a href={item.transcriptUrl} target="_blank" rel="noopener noreferrer">Read video transcript ↗</a>}</>:<img src={item.url} alt={item.alt} loading="lazy"/>}
+  <figcaption>{item.caption} · Credit: {item.credit}</figcaption>
+ </figure>)}</div>;
 }
 export function CollectionTemplate({items=[],kind="record"}){
  if(!items.length)return <Pending title="Verified records pending" detail="No records are published until the source, review date, current status and any reuse rights have been confirmed."/>;
