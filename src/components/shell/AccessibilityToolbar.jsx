@@ -4,8 +4,6 @@ import { usePrefs } from "../../store.js";
 
 export function AccessibilityToolbar() {
   const [open, setOpen] = useState(false);
-  const theme = usePrefs((state) => state.theme);
-  const setTheme = usePrefs((state) => state.setTheme);
   const scale = usePrefs((state) => state.scale);
   const setScale = usePrefs((state) => state.setScale);
   const contrast = usePrefs((state) => state.contrast);
@@ -28,43 +26,34 @@ export function AccessibilityToolbar() {
       </button>
 
       <section
-          id="accessibility-panel"
-          hidden={!open}
-          className="accessibility-panel"
-          aria-labelledby="accessibility-panel-title"
-        >
-          <div className="panel-heading">
-            <h2 id="accessibility-panel-title">Display preferences</h2>
-            <button
-              className="icon-button"
-              type="button"
-              onClick={() => setOpen(false)}
-              aria-label="Close accessibility preferences"
-            >
-              <X aria-hidden="true" />
-            </button>
-          </div>
+        id="accessibility-panel"
+        hidden={!open}
+        className="accessibility-panel"
+        aria-labelledby="accessibility-panel-title"
+      >
+        <div className="panel-heading">
+          <h2 id="accessibility-panel-title">Display preferences</h2>
+          <button
+            className="icon-button"
+            type="button"
+            onClick={() => setOpen(false)}
+            aria-label="Close accessibility preferences"
+          >
+            <X aria-hidden="true" />
+          </button>
+        </div>
 
-          <label className="preference-select">
-            Colour theme
-            <select value={theme} onChange={(event) => setTheme(event.target.value)}>
-              <option value="system">Use device setting</option>
-              <option value="light">Light</option>
-              <option value="dark">Dark</option>
-            </select>
-          </label>
+        <div className="preference-row" aria-label="Text size controls">
+          <span>Text size</span>
+          <button type="button" onClick={() => setScale(scale - 0.05)} disabled={scale <= 0.9} aria-label="Decrease text size">A−</button>
+          <button type="button" onClick={() => setScale(1)} disabled={scale === 1} aria-label="Reset text size">A</button>
+          <button type="button" onClick={() => setScale(scale + 0.05)} disabled={scale >= 1.25} aria-label="Increase text size">A+</button>
+        </div>
 
-          <div className="preference-row" aria-label="Text size controls">
-            <span>Text size</span>
-            <button type="button" onClick={() => setScale(scale - 0.05)} disabled={scale <= 0.9} aria-label="Decrease text size">A−</button>
-            <button type="button" onClick={() => setScale(1)} disabled={scale === 1} aria-label="Reset text size">A</button>
-            <button type="button" onClick={() => setScale(scale + 0.05)} disabled={scale >= 1.25} aria-label="Increase text size">A+</button>
-          </div>
+        <label><input type="checkbox" checked={contrast} onChange={toggleContrast} /> High contrast</label>
+        <label><input type="checkbox" checked={underline} onChange={toggleUnderline} /> Underline links</label>
 
-          <label><input type="checkbox" checked={contrast} onChange={toggleContrast} /> High contrast</label>
-          <label><input type="checkbox" checked={underline} onChange={toggleUnderline} /> Underline links</label>
-
-          <button className="preference-reset" type="button" onClick={reset}>Reset display settings</button>
+        <button className="preference-reset" type="button" onClick={reset}>Reset display settings</button>
       </section>
     </div>
   );
