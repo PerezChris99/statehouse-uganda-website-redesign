@@ -5,6 +5,7 @@ import { PageHeader } from "../components/content/PageHeader.jsx";
 import { DemoCollection } from "../components/content/templates/DemoCollection.jsx";
 import { DemoDetail } from "../components/content/templates/DemoDetail.jsx";
 import { routeInventory,staticRoutes } from "../routes.js";
+import { useDemoResource } from "../hooks/useDemoResource.js";
 import { officialFacts,sectionDescriptions,legalContent } from "../content.js";
 
 function SourceState({status="SOURCE REVIEW REQUIRED"}){
@@ -23,7 +24,19 @@ function ContactPage({protocol=false}){
  return <><PageIntro>{protocol?"This page explains the boundary of the concept. Official visits and appointments are managed by the responsible State House offices; this site cannot request or schedule them.":"Official contact details supplied for reference. This demonstration does not receive messages or forward requests to State House."}</PageIntro>
   <section className="content-section"><h2>{protocol?"Protocol information":"Official contact details"}</h2><dl className="facts-list">{officialFacts.map(f=><div key={f.label}><dt>{f.label}</dt><dd>{f.href?<a href={f.href}>{f.value}</a>:f.value}</dd></div>)}</dl></section>
   <section className="content-section"><h2>Official social channels</h2><p>The supplied brief identifies X, Instagram, YouTube, TikTok and Flickr. Account URLs are not reproduced until verified against the official website.</p><p>{["X","Instagram","YouTube","TikTok","Flickr"].join(" · ")}</p></section>
-  <div className="safety-callout"><strong>Demonstration only — no request is submitted.</strong><p>This page contains no contact form, protocol form, appointment request or data submission endpoint. Use the verified official website for real enquiries.</p><a href="https://statehouse.go.ug/" target="_blank" rel="noopener noreferrer">Visit the official State House domain ↗</a></div>
+  <section className="content-section demo-form-section"><h2>{protocol?"Protocol request — demonstration layout":"Contact form — demonstration layout"}</h2><div className="safety-callout"><strong>Demonstration only — inputs are disabled.</strong><p>This mock layout accepts no real personal data, sends nothing and stores nothing. Use the official State House channel for actual requests.</p></div>
+   <form className="demo-form" aria-describedby="demo-form-note">
+    <fieldset disabled>
+     <label>{protocol?"Visitor name":"Name"}<input placeholder="Disabled demonstration field"/></label>
+     <label>Email address<input type="email" placeholder="Disabled demonstration field"/></label>
+     {protocol&&<label>Proposed visit date<input type="date"/></label>}
+     <label>{protocol?"Purpose of visit":"Message"}<textarea rows="4" placeholder="Disabled demonstration field"/></label>
+     <button className="button button-primary" type="button" disabled>{protocol?"Submit protocol request":"Send message"}</button>
+    </fieldset>
+    <p id="demo-form-note">All controls are disabled. No submission endpoint is connected.</p>
+   </form>
+  </section>
+  <div className="safety-callout"><strong>Official channel</strong><p>For real enquiries, verify the destination on the official State House domain before sharing any information.</p><a href="https://statehouse.go.ug/" target="_blank" rel="noopener noreferrer">Visit the official State House domain ↗</a></div>
  </>;
 }
 function StateHouseOverview(){
@@ -50,6 +63,7 @@ function GenericPage({route,search,params}){
  const slug=params?.slug;
  const type=params?.type;
  if(route.path==="/the-state-house/overview"||route.path==="/the-state-house")return <StateHouseOverview/>;
+ if(route.path==="/the-government")return <GovernmentHub/>;
  if(route.path==="/presidential-initiatives")return <InitiativeList/>;
  if(route.path==="/national-priorities")return <PrioritiesList/>;
  if(route.kind==="contact")return <ContactPage/>;
@@ -57,14 +71,17 @@ function GenericPage({route,search,params}){
  if(route.kind==="sitemap")return <Sitemap/>;
  if(route.kind==="search")return <SearchResults query={new URLSearchParams(search).get("q")||""}/>;
  if(route.kind==="legal")return <LegalPage route={route}/>;
- if(route.kind==="profile")return <><PageIntro>{description}</PageIntro><EmptyCollection title="Official profile pending verification" detail="A profile will be published only when an authoritative biography, current role record and approved official portrait or a clear text-only alternative are available."/><DemoCollection endpoint="/api/v1/presidents" kind="record"/><SourceState/></>;
+ if(route.kind==="profile"){
+  const presidentialProfile=["/the-president","/the-vice-president","/the-first-lady"].includes(route.path);
+  return <><PageIntro>{description}</PageIntro><EmptyCollection title="Official profile pending verification" detail="A profile will be published only when an authoritative biography, current role record and approved official portrait or a clear text-only alternative are available."/>{presidentialProfile&&<DemoCollection endpoint="/api/v1/presidents" kind="record"/>}<SourceState/></>;
+ }
  if(route.kind==="pastPresident")return <><PageIntro>{description}</PageIntro><DemoDetail endpoint={`/api/v1/past-presidents/${encodeURIComponent(slug||"")}`} kind="pastPresident"/></>;
  if(route.kind==="bill")return <><PageIntro>{description}</PageIntro><DemoDetail endpoint={`/api/v1/assented-bills/${encodeURIComponent(slug||"")}`} kind="bill"/></>;
  if(route.kind==="initiative")return <><PageIntro>{description}</PageIntro><DemoDetail endpoint={`/api/v1/initiatives/${encodeURIComponent(slug||"")}`} kind="initiative"/></>;
  if(route.kind==="article")return <><PageIntro>Media detail pages are rendered only from source-verified Presidential Press Unit records.</PageIntro><DemoDetail endpoint={`/api/v1/posts/${encodeURIComponent(slug||"")}`} kind="article"/></>;
  if(route.kind==="gallery")return <><PageIntro>{description}</PageIntro><DemoCollection endpoint={`/api/v1/media?type=${route.path.endsWith("/videos")?"video":"photo"}`} kind={route.path.endsWith("/videos")?"video":"photo"}/></>;
  if(route.kind==="mediaHub"||route.kind==="mediaList"||route.kind==="category"){
-  const endpoint=route.kind==="category"?`/api/v1/posts?category=${encodeURIComponent(slug||"")}`: `/api/v1/posts?type=${encodeURIComponent(route.path.split("/").pop()==="media-centre"?"all":route.path.split("/").at(-1))}`;
+  const endpoint=route.kind==="category"?`/api/v1/posts?category=${encodeURIComponent(slug||"")}`: `/api/v1/posts?type=${encodeURIComponent(route.path.split("/").pop()==="media-centre"?"all":route.path.split("/").pop())}`;
   return <><PageIntro>{description}</PageIntro><div className="media-category-links"><Link to="/media-centre/news">News</Link><Link to="/media-centre/speeches">Speeches</Link><Link to="/media-centre/presidential-statements">Presidential Statements</Link><Link to="/media-centre/press-releases">Press Releases</Link><Link to="/media-centre/photos">Photos</Link><Link to="/media-centre/videos">Videos</Link></div><DemoCollection endpoint={endpoint} kind="media"/><div className="media-requirements"><h2>Publication requirements</h2><ul><li>By PPU attribution for news, speeches, statements and releases.</li><li>Original publication date and authoritative source URL.</li><li>Authentic media with caption, photographer credit and permission record.</li><li>Transcripts or captions for video and accessible alternatives.</li></ul></div></>;
  }
  if(route.kind==="collection"){
