@@ -5,7 +5,7 @@
   .utility-bar { min-height: 42px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .45rem var(--sh-gutter); background: var(--sh-charcoal); color: var(--sh-paper); font-size: .74rem; }
   .utility-bar p { max-width: none; color: var(--sh-paper); }
   .utility-actions { display: flex; align-items: center; gap: 1.2rem; white-space: nowrap; }
-  .utility-actions a { color: var(--sh-paper); }
+  .utility-actions a { color: var(--sh-paper); }\n  .utility-actions a:focus-visible { outline-color: var(--sh-flag-yellow); }
   .utility-actions select { max-width: 130px; border: 0; background: transparent; color: var(--sh-paper); }
   .utility-actions option { color: var(--sh-black); }
   .masthead { min-height: 106px; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }

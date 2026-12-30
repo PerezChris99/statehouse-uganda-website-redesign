@@ -20,7 +20,7 @@ function UtilityBar() {
         <option value="en">English</option><option value="lg">Luganda</option><option value="sw">Kiswahili</option>
       </select>
       <a href="tel:+256414231900">+256 414 231 900</a>
-      <Link to="/contact-us">{t("contact")}</Link>
+      <Link to="/contact-us">{t("contact")}</Link><Link to="/state-house-anti-corruption-unit">Report corruption</Link>
     </div>
   </div>;
 }

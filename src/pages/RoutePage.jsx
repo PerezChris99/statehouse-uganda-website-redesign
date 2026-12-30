@@ -43,8 +43,15 @@ function StateHouseOverview(){
  return <><PageIntro>The State House Service Delivery Standards 2025/26–2029/30 identify Articles 98, 99 and 108 of the Constitution as provisions for the Presidency and describe the support mandate as follows.</PageIntro><section className="content-section"><h2>Mandate</h2><p>To cater for the security, welfare and facilitation of H.E. the President, H.E. the Vice President and their immediate families, through logistical support that enables the President to uphold the Constitution, promote the welfare of citizens and protect the territorial integrity of Uganda.</p></section><section className="content-section"><h2>Vision</h2><blockquote className="institutional-quote">“An effective and efficient Presidency responsive to the needs of the people.”</blockquote></section><section className="content-section"><h2>Mission</h2><blockquote className="institutional-quote">“To provide support, at all times, to the Presidency in order to facilitate effective and efficient performance of its Constitutional and administrative responsibilities.”</blockquote></section><section className="content-section"><h2>Documented core value</h2><p>Impartiality.</p></section><SourceState status="SOURCE METADATA TO BE CONFIRMED AGAINST THE OFFICIAL SDS DOCUMENT"/></>;
 }
 function InitiativeList(){
- const names=["Presidential Initiative on Skilling the Girl/Boy Child (PISGBC)","Presidential Industrial Skilling Hubs","Parish Development Model (PDM)","State House Investors Protection Unit (SHIPU)","State House Local Content Unit","State House Anti-Corruption Unit (SH-ACU)"];
- return <><PageIntro>Initiative names below are included from the supplied project brief. Descriptions, beneficiaries, progress figures and programme outcomes are not populated without source records.</PageIntro><div className="record-list">{names.map((name)=><article className="record-card" key={name}><h2>{name}</h2><p>Purpose, responsible office, current status and outcome information pending authoritative verification.</p><span>Source verification required</span></article>)}</div><h2>Source-verified initiative records</h2><DemoCollection endpoint="/api/v1/initiatives" kind="record"/></>;
+ const items=[
+  ["Presidential Initiative on Skilling the Girl/Boy Child (PISGBC)","pisgbc"],
+  ["Presidential Industrial Skilling Hubs","presidential-industrial-skilling-hubs"],
+  ["Parish Development Model (PDM)","parish-development-model"],
+  ["State House Investors Protection Unit (SHIPU)","shipu"],
+  ["State House Local Content Unit","local-content-unit"],
+  ["State House Anti-Corruption Unit (SH-ACU)","sh-acu"]
+ ];
+ return <><PageIntro>Initiative names below are included from the supplied project brief. Descriptions, beneficiaries, progress figures and programme outcomes are not populated without source records.</PageIntro><div className="record-list">{items.map(([name,slug])=><article className="record-card" key={slug}><h2><Link to={`/presidential-initiatives/${slug}`}>{name}</Link></h2><p>Purpose, responsible office, current status and outcome information pending authoritative verification.</p><span>Source verification required</span></article>)}</div><h2>Source-verified initiative records</h2><DemoCollection endpoint="/api/v1/initiatives" kind="record"/></>;
 }
 function PrioritiesList(){
  const names=["National Development Plan IV (NDP IV)","Uganda Vision 2040","Tenfold Growth Strategy","NRM Manifesto 2026–2031"];
