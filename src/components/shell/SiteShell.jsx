@@ -67,6 +67,15 @@ function Header() {
   const {t}=useTranslation();
   const theme=usePrefs((state)=>state.theme);
   const setTheme=usePrefs((state)=>state.setTheme);
+  const [systemDark,setSystemDark]=useState(false);
+  useEffect(()=>{
+    const media=window.matchMedia("(prefers-color-scheme: dark)");
+    const update=()=>setSystemDark(media.matches);
+    update();
+    media.addEventListener?.("change",update);
+    return ()=>media.removeEventListener?.("change",update);
+  },[]);
+  const resolvedTheme=theme==="system"?(systemDark?"dark":"light"):theme;
 
   const closeSearch=()=>{setSearchOpen(false);searchTrigger.current?.focus();};
 
@@ -102,7 +111,7 @@ function Header() {
         <span className="wordmark-subtitle">The Presidency</span>
       </Link>
       <div className="masthead-actions">
-        <button className="icon-button" type="button" onClick={()=>setTheme(theme==="light"?"dark":"light")} aria-label={theme==="light"?"Switch to dark theme":"Switch to light theme"}>{theme==="light"?<Moon/>:<Sun/>}</button>
+        <button className="icon-button" type="button" onClick={()=>setTheme(resolvedTheme==="dark"?"light":"dark")} aria-label={resolvedTheme==="light"?"Switch to dark theme":"Switch to light theme"}>{resolvedTheme==="light"?<Moon/>:<Sun/>}</button>
         <Link className="masthead-contact" to="/contact-us">{t("contact")}</Link>
         <button ref={menuTrigger} className="icon-button mobile-menu-toggle" type="button" aria-expanded={mobileOpen} aria-controls="primary-navigation" aria-label={mobileOpen?t("closeMenu"):t("openMenu")} onClick={()=>{setMobileOpen((value)=>!value);setActiveMenu(null);}}>{mobileOpen?<X/>:<Menu/>}</button>
       </div>

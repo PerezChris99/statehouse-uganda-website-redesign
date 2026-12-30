@@ -2,7 +2,7 @@ import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
 export const usePrefs = create(persist((set) => ({
-  theme:"light",
+  theme:"system",
   language:"en",
   scale:1,
   contrast:false,

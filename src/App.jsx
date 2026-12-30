@@ -8,7 +8,7 @@ import { usePrefs } from "./store.js";
 function RouteEffects() {
   const location=useLocation();
   useEffect(()=>{
-    window.scrollTo({top:0,behavior:"instant"});
+    window.scrollTo(0,0);
   },[location.pathname]);
   return null;
 }
@@ -22,11 +22,17 @@ export function App() {
     usePrefs.persist.rehydrate();
   },[]);
   useEffect(()=>{
-    document.documentElement.dataset.theme=theme;
+    const media=window.matchMedia("(prefers-color-scheme: dark)");
+    const applyTheme=()=>{document.documentElement.dataset.theme=theme==="system"?(media.matches?"dark":"light"):theme;};
+    applyTheme();
+    media.addEventListener?.("change",applyTheme);
+    return ()=>media.removeEventListener?.("change",applyTheme);
+  },[theme]);
+  useEffect(()=>{
     document.documentElement.dataset.contrast=contrast?"high":"normal";
     document.documentElement.dataset.underline=underline?"yes":"no";
     document.documentElement.dataset.textScale=String(scale);
-  },[theme,scale,contrast,underline]);
+  },[scale,contrast,underline]);
   return <SiteShell>
     <RouteEffects/>
     <Routes>
