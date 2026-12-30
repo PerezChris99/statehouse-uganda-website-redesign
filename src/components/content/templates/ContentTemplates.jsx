@@ -1,10 +1,22 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 
 function Pending({title,detail}){
  return <section className="empty-collection"><span className="empty-collection-index">VERIFICATION REQUIRED</span><h2>{title}</h2><p>{detail}</p><p className="demo-label">Mock data — demonstration only</p></section>;
 }
 export function ArticleTemplate({article}){
+ const [readingProgress,setReadingProgress]=useState(0);
+ useEffect(()=>{
+  if(!article)return undefined;
+  const update=()=>{
+   const max=document.documentElement.scrollHeight-window.innerHeight;
+   setReadingProgress(max<=0?100:Math.min(100,Math.max(0,(window.scrollY/max)*100)));
+  };
+  update();
+  window.addEventListener("scroll",update,{passive:true});
+  window.addEventListener("resize",update);
+  return ()=>{window.removeEventListener("scroll",update);window.removeEventListener("resize",update);};
+ },[article]);
  if(!article)return <Pending title="No verified publication at this URL" detail="A publication requires its original headline, By PPU attribution, publication date, source URL, publication permission and media credits."/>;
  const valid=article.byline==="By PPU"&&article.publishedAt&&article.sourceUrl;
  if(!valid)return <Pending title="Publication withheld pending provenance" detail="This record is missing mandatory By PPU attribution, original publication date or authoritative source URL."/>;
@@ -14,10 +26,10 @@ export function ArticleTemplate({article}){
  const attachments=Array.isArray(article.attachments)?article.attachments:[];
  const sections=Array.isArray(article.body)?article.body:[];
  return <article className="article-template">
-  <div className="article-reading-progress" aria-hidden="true"/>
+  <progress className="article-reading-progress" max="100" value={readingProgress} aria-label="Article reading progress">{readingProgress}%</progress>
   <span className="eyebrow">{article.category||"PRESIDENTIAL PRESS UNIT"}</span>
   <h2>{article.title}</h2>
-  <div className="article-byline"><span>By PPU</span><time dateTime={article.publishedAt}>{article.publishedAt}</time></div>
+  <div className="article-byline"><span>By PPU</span><time dateTime={article.publishedAt}>{Number.isNaN(Date.parse(article.publishedAt))?article.publishedAt:new Intl.DateTimeFormat("en-GB",{dateStyle:"long",timeZone:"Africa/Kampala"}).format(new Date(article.publishedAt))}</time></div>
   <nav className="article-toc" aria-label="Article contents"><strong>On this page</strong><ol>{sections.filter(item=>item.type==="heading").map((item,index)=><li key={index}><a href={`#article-heading-${index}`}>{item.text}</a></li>)}</ol></nav>
   {approvedFigure&&<figure><img src={figure.url} alt={figure.alt} loading="lazy"/><figcaption>{figure.caption} · Credit: {figure.credit}</figcaption></figure>}
   {sections.map((block,index)=>{
@@ -48,7 +60,10 @@ export function CategoryTemplate({items=[],kind="media"}){
  const paged=filtered.slice((page-1)*pageSize,page*pageSize);
  return <section className="category-template">
   <div className="collection-filters"><label>Search this archive<input value={query} onChange={event=>{setQuery(event.target.value);setPage(1);}} placeholder="Search titles"/></label><label>Year<select value={year} onChange={event=>{setYear(event.target.value);setPage(1);}}><option value="all">All years</option>{years.map(value=><option key={value} value={value}>{value}</option>)}</select></label></div>
-  {paged.length?paged.map(item=><article className="record-card" key={item.slug||item.title}><h3>{item.title}</h3><p>{item.excerpt}</p><span>{kind==="media"?"By PPU · ":""}{item.publishedAt}</span></article>):<Pending title="No verified records in this archive" detail="Archive filters are ready, but no source-verified records have been loaded. Media publications also require By PPU attribution and rights metadata."/>}
+  {paged.length?paged.map(item=><article className="record-card" key={item.slug||item.title}>
+   <h3>{item.path?<Link to={item.path}>{item.title}</Link>:item.slug?<Link to={`/media-centre/${item.type||"news"}/${item.slug}`}>{item.title}</Link>:item.title}</h3>
+   <p>{item.excerpt}</p><span>{kind==="media"?"By PPU · ":""}{item.publishedAt}</span>
+  </article>):<Pending title="No verified records in this archive" detail="Archive filters are ready, but no source-verified records have been loaded. Media publications also require By PPU attribution and rights metadata."/>}
   {filtered.length>pageSize&&<nav className="pagination" aria-label="Archive pagination"><button type="button" disabled={page===1} onClick={()=>setPage(value=>value-1)}>Previous</button><span>Page {page} of {totalPages}</span><button type="button" disabled={page===totalPages} onClick={()=>setPage(value=>value+1)}>Next</button></nav>}
  </section>;
 }
