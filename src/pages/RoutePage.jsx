@@ -50,9 +50,19 @@ function PrioritiesList(){
  const names=["National Development Plan IV (NDP IV)","Uganda Vision 2040","Tenfold Growth Strategy","NRM Manifesto 2026–2031"];
  return <><PageIntro>Framework names are reproduced from the supplied brief. Each detail page needs the actual official document, applicable dates, responsible institution and current status before publication.</PageIntro><div className="record-list">{names.map(name=><article className="record-card" key={name}><h2>{name}</h2><p>Official summary and status pending source verification.</p><span>Source verification required</span></article>)}</div><h2>Source-verified records</h2><DemoCollection endpoint="/api/v1/national-priorities" kind="record"/></>;
 }
+function GovernmentHub(){
+ const links=[
+  ["Cabinet","/the-government/cabinet"],["Prime Minister","/the-government/prime-minister"],
+  ["Constitution","/the-government/constitution"],["Assented Bills","/the-government/assented-bills"],
+  ["Executive","/the-government/executive"],["Judiciary","/the-government/judiciary"],
+  ["Legislature","/the-government/legislature"]
+ ];
+ return <><PageIntro>Explore the constitutional institutions and public records identified in this concept route inventory. Officeholder and legislative records are shown only after authoritative verification.</PageIntro><div className="feature-grid">{links.map(([label,to],index)=><Link className="feature-card" to={to} key={to}><span className="feature-number">0{index+1}</span><h3>{label}</h3><p>Institutional overview and verified public information.</p><span className="card-link">Explore section →</span></Link>)}</div></>;
+}
+
 function Sitemap(){
  const groups=useMemo(()=>routeInventory.reduce((acc,route)=>{(acc[route.section]??=[]).push(route);return acc;},{}),[]);
- return <div className="sitemap-grid">{Object.entries(groups).map(([section,items])=><section key={section}><h2>{section}</h2>{items.map(item=>item.path.includes(":")?<p key={item.path}>{item.title} — detail URL pattern</p>:<Link key={item.path} to={item.path}>{item.title}</Link>)}</section>)}</div>;
+ return <div className="sitemap-grid">{Object.entries(groups).map(([section,items])=><section key={section}><h2>{section}</h2>{items.map(item=>item.path.includes(":")?<p key={item.path}>{item.title} — dynamic detail route</p>:<Link key={item.path} to={item.path}>{item.title}</Link>)}</section>)}</div>;
 }
 function SearchResults({query}){
  const results=staticRoutes.filter(route=>(route.title+" "+route.path+" "+route.section).toLowerCase().includes(query.toLowerCase()));
@@ -61,7 +71,6 @@ function SearchResults({query}){
 function GenericPage({route,search,params}){
  const description=sectionDescriptions[route.path]||"This route is part of the supplied information architecture. Its content is being held until authoritative records and publication permissions are available.";
  const slug=params?.slug;
- const type=params?.type;
  if(route.path==="/the-state-house/overview"||route.path==="/the-state-house")return <StateHouseOverview/>;
  if(route.path==="/the-government")return <GovernmentHub/>;
  if(route.path==="/presidential-initiatives")return <InitiativeList/>;
