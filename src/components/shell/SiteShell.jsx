@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Search, Menu, X, ChevronDown, Moon, Sun } from "lucide-react";
@@ -25,25 +25,13 @@ function UtilityBar() {
   </div>;
 }
 
-function MegaMenu({item,open,onClose}) {
-  const id=useId();
-  if(!item.children)return null;
-  return <div className={`mega-menu ${open?"is-open":""}`} id={id} hidden={!open}>
-    <div className="mega-menu-heading"><span>{item.label}</span><Link to={item.to} onClick={onClose}>View overview <span aria-hidden="true">→</span></Link></div>
-    <div className="mega-menu-links">{item.children.map(([label,to])=><Link key={to} to={to} onClick={onClose}>{label}</Link>)}</div>
-    <p className="mega-menu-note">Explore related institutional information. Official records remain with their original publishers.</p>
-  </div>;
-}
-
 function SearchDialog({open,onClose}) {
   const [query,setQuery]=useState("");
   const inputRef=useRef(null);
-  const triggerRef=useRef(null);
   const navigate=useNavigate();
   const {t}=useTranslation();
   useEffect(()=>{
     if(open){inputRef.current?.focus();}
-    else {triggerRef.current?.focus();}
   },[open]);
   if(!open)return null;
   return <div className="search-overlay" role="presentation" onMouseDown={(event)=>{if(event.target===event.currentTarget)onClose();}}>
@@ -72,6 +60,8 @@ function Header() {
   const theme=usePrefs((state)=>state.theme);
   const setTheme=usePrefs((state)=>state.setTheme);
 
+  const closeSearch=()=>{setSearchOpen(false);searchTrigger.current?.focus();};
+
   const closeMenus=({restoreFocus=false}={})=>{
     setActiveMenu(null);
     setMobileOpen(false);
@@ -81,7 +71,7 @@ function Header() {
   useEffect(()=>{
     const onKeyDown=(event)=>{
       if(event.key==="Escape"){
-        if(searchOpen){setSearchOpen(false);searchTrigger.current?.focus();}
+        if(searchOpen){closeSearch();}
         if(activeMenu!==null||mobileOpen)closeMenus({restoreFocus:true});
       }
     };
@@ -126,7 +116,7 @@ function Header() {
         <button ref={searchTrigger} className="navigation-search" type="button" onClick={()=>setSearchOpen(true)} aria-label={t("search")}><Search size={18}/></button>
       </div>
     </nav>
-    <SearchDialog open={searchOpen} onClose={()=>setSearchOpen(false)}/>
+    <SearchDialog open={searchOpen} onClose={closeSearch}/>
   </header>;
 }
 
