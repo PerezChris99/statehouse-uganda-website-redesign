@@ -39,7 +39,7 @@ function PrioritiesList(){
 }
 function Sitemap(){
  const groups=useMemo(()=>routeInventory.reduce((acc,route)=>{(acc[route.section]??=[]).push(route);return acc;},{}),[]);
- return <div className="sitemap-grid">{Object.entries(groups).map(([section,items])=><section key={section}><h2>{section}</h2>{items.map(item=><Link key={item.path} to={item.path}>{item.title}{item.path.includes(":")?" (detail template)":""}</Link>)}</section>)}</div>;
+ return <div className="sitemap-grid">{Object.entries(groups).map(([section,items])=><section key={section}><h2>{section}</h2>{items.map(item=>item.path.includes(":")?<p key={item.path}>{item.title} — detail URL pattern</p>:<Link key={item.path} to={item.path}>{item.title}</Link>)}</section>)}</div>;
 }
 function SearchResults({query}){
  const results=staticRoutes.filter(route=>(route.title+" "+route.path+" "+route.section).toLowerCase().includes(query.toLowerCase()));
@@ -64,7 +64,7 @@ function GenericPage({route,search,params}){
  if(route.kind==="article")return <><PageIntro>Media detail pages are rendered only from source-verified Presidential Press Unit records.</PageIntro><DemoDetail endpoint={`/api/v1/posts/${encodeURIComponent(slug||"")}`} kind="article"/></>;
  if(route.kind==="gallery")return <><PageIntro>{description}</PageIntro><DemoCollection endpoint={`/api/v1/media?type=${route.path.endsWith("/videos")?"video":"photo"}`} kind={route.path.endsWith("/videos")?"video":"photo"}/></>;
  if(route.kind==="mediaHub"||route.kind==="mediaList"||route.kind==="category"){
-  const endpoint=route.kind==="category"?`/api/v1/posts?category=${encodeURIComponent(slug||"")}`: `/api/v1/posts?type=${encodeURIComponent(route.path.split("/").at(-1)==="media-centre"?"all":route.path.split("/").at(-1))}`;
+  const endpoint=route.kind==="category"?`/api/v1/posts?category=${encodeURIComponent(slug||"")}`: `/api/v1/posts?type=${encodeURIComponent(route.path.split("/").pop()==="media-centre"?"all":route.path.split("/").at(-1))}`;
   return <><PageIntro>{description}</PageIntro><div className="media-category-links"><Link to="/media-centre/news">News</Link><Link to="/media-centre/speeches">Speeches</Link><Link to="/media-centre/presidential-statements">Presidential Statements</Link><Link to="/media-centre/press-releases">Press Releases</Link><Link to="/media-centre/photos">Photos</Link><Link to="/media-centre/videos">Videos</Link></div><DemoCollection endpoint={endpoint} kind="media"/><div className="media-requirements"><h2>Publication requirements</h2><ul><li>By PPU attribution for news, speeches, statements and releases.</li><li>Original publication date and authoritative source URL.</li><li>Authentic media with caption, photographer credit and permission record.</li><li>Transcripts or captions for video and accessible alternatives.</li></ul></div></>;
  }
  if(route.kind==="collection"){

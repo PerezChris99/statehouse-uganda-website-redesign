@@ -2,7 +2,8 @@ import os
 from datetime import date
 from typing import Literal
 
-from fastapi import FastAPI, Query
+from fastapi import FastAPI, Query, Request
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from starlette.middleware.base import BaseHTTPMiddleware
@@ -86,6 +87,17 @@ class SecurityHeadersMiddleware(BaseHTTPMiddleware):
         return response
 
 app.add_middleware(SecurityHeadersMiddleware)
+
+@app.exception_handler(RequestValidationError)
+async def validation_error(request: Request, exc: RequestValidationError):
+    return JSONResponse(
+        status_code=422,
+        content=envelope(None, error={
+            "code": "INVALID_REQUEST",
+            "message": "The request parameters are invalid for this demonstration endpoint.",
+            "fields": [str(error.get("loc", [])) for error in exc.errors()],
+        }),
+    )
 
 @app.get("/api/v1/health")
 def health():

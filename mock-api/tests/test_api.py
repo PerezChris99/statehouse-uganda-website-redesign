@@ -55,6 +55,12 @@ def test_contact_and_protocol_submissions_are_never_accepted_or_stored():
         assert response.json()["data"]["stored"] is False
         assert response.json()["data"]["transmitted"] is False
 
+def test_invalid_query_still_uses_demo_envelope():
+    response = client.get("/api/v1/posts?page=0")
+    assert response.status_code == 422
+    assert_demo_envelope(response.json())
+    assert response.json()["error"]["code"] == "INVALID_REQUEST"
+
 def test_security_headers_are_added():
     response = client.get("/api/v1/site")
     assert response.headers["x-content-type-options"] == "nosniff"

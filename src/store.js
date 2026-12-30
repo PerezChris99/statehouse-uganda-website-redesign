@@ -9,6 +9,7 @@ export const usePrefs = create(persist((set) => ({
   underline:false,
   saved:[],
   cookieChoice:null,
+  cookieChoiceAt:null,
   cookiePreferences:{necessary:true,analytics:false,marketing:false},
   setTheme:(theme)=>set({theme}),
   setLanguage:(language)=>set({language}),
@@ -16,13 +17,14 @@ export const usePrefs = create(persist((set) => ({
   toggleContrast:()=>set((state)=>({contrast:!state.contrast})),
   toggleUnderline:()=>set((state)=>({underline:!state.underline})),
   toggleSaved:(item)=>set((state)=>({saved:state.saved.some((saved)=>saved.path===item.path)?state.saved.filter((saved)=>saved.path!==item.path):[...state.saved,item]})),
-  setCookieChoice:(cookieChoice,cookiePreferences)=>set({cookieChoice,cookiePreferences})
+  setCookieChoice:(cookieChoice,cookiePreferences)=>set({cookieChoice,cookiePreferences,cookieChoiceAt:Date.now()}),
+  clearCookieChoice:()=>set({cookieChoice:null,cookieChoiceAt:null,cookiePreferences:{necessary:true,analytics:false,marketing:false}})
 }),{
   name:"state-house-concept-preferences",
   skipHydration:true,
   partialize:(state)=>({
     theme:state.theme,language:state.language,scale:state.scale,
     contrast:state.contrast,underline:state.underline,saved:state.saved,
-    cookieChoice:state.cookieChoice,cookiePreferences:state.cookiePreferences
+    cookieChoice:state.cookieChoice,cookieChoiceAt:state.cookieChoiceAt,cookiePreferences:state.cookiePreferences
   })
 }));

@@ -156,7 +156,9 @@
   .cookie-banner p { margin-top: .2rem; font-size: .78rem; }
   .cookie-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
   .cookie-actions button { min-height: 42px; padding: .55rem .8rem; border: 1px solid var(--sh-lake-blue); background: var(--sh-paper); color: var(--sh-lake-blue); font-size: .77rem; font-weight: 750; }
-  .cookie-actions button:first-child { background: var(--sh-lake-blue); color: #ffffff; }
+  .cookie-actions button { background: var(--sh-paper); color: var(--sh-lake-blue); }
+  .cookie-actions button:hover { background: color-mix(in srgb, var(--sh-lake-blue) 10%, var(--sh-paper)); }
+  .cookie-actions button:focus-visible { outline: 3px solid var(--sh-flag-yellow); outline-offset: 3px; }
   .consent-dialog { display: grid; gap: .8rem; }
   .concept-notice-dialog .button { margin-top: 1.2rem; }
   .consent-backdrop { z-index: 160; }
