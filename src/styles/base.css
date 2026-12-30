@@ -1,0 +1,16 @@
+@layer base {
+  html { font-size: calc(16px * var(--sh-scale, 1)); }
+  body { min-width: 320px; background: var(--sh-ivory); color: var(--sh-ink); font: 400 1rem/1.65 var(--sh-body); text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, h4 { color: var(--sh-ink); font-family: var(--sh-display); font-weight: 600; line-height: 1.12; letter-spacing: -.018em; }
+  h1 { font-size: clamp(2.6rem, 5.5vw, 5rem); }
+  h2 { font-size: clamp(1.9rem, 3.5vw, 3.1rem); }
+  h3 { font-size: 1.4rem; }
+  p { max-width: 74ch; color: var(--sh-muted); }
+  a { color: var(--sh-lake-blue); text-decoration: none; text-underline-offset: 4px; }
+  a:hover { text-decoration: underline; }
+  button { color: inherit; }
+  ::selection { background: var(--sh-flag-yellow); color: #111111; }
+  :root[data-underline="yes"] a { text-decoration: underline; text-underline-offset: 3px; }
+  input, select, textarea { color: var(--sh-ink); }
+  [hidden] { display: none !important; }
+}
