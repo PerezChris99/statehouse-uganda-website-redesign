@@ -1,0 +1,3 @@
+# Mock API contract
+
+FastAPI fixture API lives under `mock-api/app`. Responses are explicitly marked `isDemo: true` and include `source` and `lastUpdated`. The initial endpoints cover site metadata, navigation, posts, search, presidents, Cabinet, initiatives and assented bills. Person/media datasets remain empty until authoritative source material and reuse rights are verified. Contact and protocol POST endpoints always reject the request and confirm that nothing is stored. CORS is restricted to the local Vite development origins; production origins must be explicitly configured if a separate demo API is deployed.

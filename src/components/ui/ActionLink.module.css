@@ -1,0 +1,1 @@
+.primary,.secondary{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:.7rem 1.1rem;font-size:.86rem;font-weight:700;border:1px solid transparent}.primary{background:var(--yellow);color:#111}.secondary{border-color:var(--border);color:var(--ink)}.primary:focus-visible,.secondary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}

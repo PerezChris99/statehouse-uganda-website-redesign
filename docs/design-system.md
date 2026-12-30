@@ -1,0 +1,3 @@
+# Design system
+
+Ceremonial modernism: restrained institutional typography, ivory paper, black ink, flag yellow and red accents, crane green for government information and lake blue for links. The design uses a 12-column responsive intent with a 1280px content ceiling, generous gutters, full-bleed hero and information bands, serif editorial headings and sans-serif interface text. CSS uses cascade layers, custom properties, clamp-based type, responsive grid/flex layouts, container-query foundations, colour mixing and reduced-motion overrides. No synthetic portraits or unlicensed stock photography are used. The Coat of Arms and official identity are not reproduced until approved source files and written permissions are supplied.

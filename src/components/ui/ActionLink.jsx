@@ -1,0 +1,1 @@
+import{Link}from"react-router-dom";import styles from"./ActionLink.module.css";export function ActionLink({to,children,variant="primary"}){return <Link className={styles[variant]} to={to}>{children}</Link>}

@@ -1,0 +1,3 @@
+# Accessibility implementation target
+
+Target: WCAG 2.2 AA and applicable NITA-U government website guidance. The application includes a skip link, semantic header/navigation/main/footer landmarks, visible keyboard focus, responsive navigation, language selector, adjustable text scale, high-contrast preference, link underline preference, reduced-motion CSS and forced-colours support. This is not a conformance claim. Manual keyboard and screen-reader review, axe-core page audits, contrast measurement and complete form validation tests remain required.
