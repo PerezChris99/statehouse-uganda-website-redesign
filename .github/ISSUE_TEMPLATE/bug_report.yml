@@ -1,0 +1,52 @@
+name: Bug report
+description: Report a reproducible defect in this repository.
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: "Do not include passwords, access tokens, NINs, citizen records or other sensitive data. Report security vulnerabilities privately using SECURITY.md."
+  - type: input
+    id: location
+    attributes:
+      label: Affected route or file
+      placeholder: "Route, file path or commit"
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: Observed behaviour
+      description: What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. Open… 2. Select… 3. Observe…"
+    validations:
+      required: true
+  - type: dropdown
+    id: impact
+    attributes:
+      label: Impact
+      options:
+        - Blocks core use
+        - Incorrect public information
+        - Accessibility barrier
+        - Visual or responsive defect
+        - Minor defect
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Safe evidence
+      description: Add redacted screenshots or console output. Do not attach personal data.

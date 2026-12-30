@@ -1,0 +1,38 @@
+name: Feature request
+description: Propose a change to the concept or its supporting documentation.
+title: "[Feature]: "
+labels: ["enhancement", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: "Check project scope and safety guardrails before proposing features. This is not an official government service."
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What user or editorial problem should this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed outcome
+      description: Describe the intended behaviour or result.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: List observable conditions for completion.
+    validations:
+      required: true
+  - type: checkboxes
+    id: considerations
+    attributes:
+      label: Review considerations
+      options:
+        - label: I considered accessibility.
+        - label: I considered privacy and security.
+        - label: I considered official content provenance and reuse rights.
+        - label: I checked that this does not imply official affiliation or endorsement.
