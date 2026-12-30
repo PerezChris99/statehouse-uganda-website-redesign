@@ -2,23 +2,31 @@
 
 ## Design character
 
-Ceremonial modernism: composed, formal, readable and restrained. No neon, glossy startup gradients, parallax spectacle, bouncing transitions or campaign-style language. The Presidency is an institution, not a brand campaign.
+Ceremonial modernism: composed, formal, readable and restrained. The interface uses editorial typography, architectural spacing and a measured Ugandan colour accent. It avoids campaign-style language, glossy startup effects and unapproved official imagery.
 
-## Colour tokens
+## Colour system
 
-Light theme tokens are defined only in `src/styles/tokens.css`:
-- Ink: `#111111`
-- Charcoal: `#1E1E1E`
-- Ivory: `#F7F3EA`
-- Paper: `#FFFFFF`
-- Muted: `#5B5B5B`
-- Border: `#D9D2C3`
-- National yellow: `#FCDC04`
-- National red: `#D90000`
-- Crane green: `#1B6B3A`
-- Lake blue: `#0B5D8A`
+All colour values are defined in `src/styles/tokens.css`; components should consume semantic tokens rather than hard-code surface or text colours.
 
-Dark theme and high-contrast variants are also declared there. National yellow is a highlight with dark text, never small yellow text on white. Red is used sparingly for institutional rules and urgent status. Official symbols are never recoloured.
+| Token | Light theme | Dark theme | Purpose |
+|---|---|---|---|
+| `--sh-ivory` | `#F7F6F1` | `#0E1711` | Page canvas |
+| `--sh-paper` | `#FFFFFF` | `#17231B` | Cards, dialogs and raised surfaces |
+| `--sh-paper-muted` | `#EEEFE8` | `#1D2B22` | Alternate sections |
+| `--sh-ink` | `#19271F` | `#EDF3ED` | Primary text |
+| `--sh-muted` | `#59685E` | `#B5C2B8` | Secondary text |
+| `--sh-border` | `#D8DED6` | `#3A4B40` | Dividers and control borders |
+| `--sh-lake-blue` | `#145D78` | `#91CBE5` | Links and primary controls |
+| `--sh-charcoal` | `#17241C` | `#101A14` | Utility and primary navigation |
+| `--sh-dark-surface` | `#13231A` | `#0A130E` | Hero and directory bands |
+| `--sh-footer` | `#101A14` | `#090F0B` | Footer |
+| `--sh-flag-yellow` | `#FCDC04` | `#FCDC04` | National highlight, with dark text |
+
+The dark theme changes both foreground and background tokens, not just the page background. Inverse text and button foreground tokens are separate so navigation, hero, footer and primary controls remain legible in either theme. High-contrast overrides are defined independently.
+
+The theme preference supports **System**, **Light** and **Dark**. It is persisted locally, validated when restored, applied before the page stylesheet to avoid a light-theme flash, and can be changed from the masthead or the display preferences panel. If browser storage is unavailable, the system preference is used.
+
+Official symbols are never recoloured. No generated or unlicensed portrait is used. The hero uses abstract CSS geometry until an approved image package and written reuse permissions are supplied.
 
 ## Typography
 
@@ -36,6 +44,8 @@ Dark theme and high-contrast variants are also declared there. National yellow i
 - Two-column content pages with a related-information aside.
 - Data tables scroll horizontally inside a labelled wrapper on narrow viewports.
 - Layout uses CSS Grid, Flexbox and container-query rules.
+- Mobile navigation wraps into a vertical menu; controls and cookie consent reserve space for safe-area insets and each other.
+- The demonstration ribbon stays in document flow instead of covering page content.
 
 ## CSS architecture
 
@@ -45,7 +55,9 @@ Dark theme and high-contrast variants are also declared there. National yellow i
 
 - Hero crossfade: 7,000ms per image, 900ms opacity transition and scale from 1 to 1.03; it only runs when exactly five rights-approved images exist.
 - Pause when off-screen or tab-hidden.
-- Reduced-motion users receive a static hero frame.
+- Without approved photographs, a CSS-only abstract treatment provides visual depth without implying an official emblem or depicting a public figure.
+- Reduced-motion users receive a static hero treatment.
+- Card entrance and hover motion is subtle and disabled for reduced-motion users.
 - Scroll reveal uses CSS scroll-driven animation where supported.
 - Article reading progress is a simple progress indicator.
 - No carousel dots, counter, pause button or arrows.
@@ -54,4 +66,6 @@ Dark theme and high-contrast variants are also declared there. National yellow i
 
 - 320px minimum supported viewport.
 - Visible focus, semantic landmarks, keyboard menus, reduced-motion, forced-colours and high-contrast preferences.
-- WCAG 2.2 AA is a target, not a conformance claim; manual checks are pending.
+- Text-size changes, theme selection and reset controls remain keyboard operable.
+- The cookie banner reserves space for the fixed accessibility launcher on narrow screens; the demonstration ribbon is not fixed.
+- WCAG 2.2 AA is a target, not a conformance claim; contrast measurements, browser checks and manual assistive-technology review remain pending.
