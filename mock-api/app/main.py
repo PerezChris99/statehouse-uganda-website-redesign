@@ -6,7 +6,8 @@ from threading import Lock
 from datetime import date
 from typing import Literal
 
-from fastapi import FastAPI, HTTPException, Query, Request
+from fastapi import FastAPI, Query, Request
+from starlette.exceptions import HTTPException as StarletteHTTPException
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
@@ -155,7 +156,7 @@ async def validation_error(request: Request, exc: RequestValidationError):
     )
 
 @app.exception_handler(HTTPException)
-async def http_error(request: Request, exc: HTTPException):
+async def http_error(request: Request, exc: StarletteHTTPException):
     code = "NOT_FOUND" if exc.status_code == 404 else "HTTP_ERROR"
     message = "The requested demonstration resource does not exist." if exc.status_code == 404 else "The demonstration API could not complete this request."
     return JSONResponse(
