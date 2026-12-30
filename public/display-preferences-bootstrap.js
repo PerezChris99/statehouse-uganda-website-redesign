@@ -7,7 +7,7 @@
     const parsed = stored ? JSON.parse(stored) : null;
     savedState = parsed?.state && typeof parsed.state === "object" ? parsed.state : {};
   } catch {
-    // Default light theme and default display preferences remain in effect.
+    // The light-only display and default preferences remain in effect.
   }
 
   const savedScale = Number(savedState.scale);
