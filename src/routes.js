@@ -50,7 +50,7 @@ export const routeInventory = [
 ];
 
 export function resolveRoute(pathname) {
-  const normalized = (pathname || "/").replace(/\\/+$/, "") || "/";
+  const normalized = (pathname || "/").replace(/\/+$/, "") || "/";
   const requested = normalized.split("/").filter(Boolean);
   return routeInventory.find((route) => {
     const segments = route.path.split("/").filter(Boolean);
