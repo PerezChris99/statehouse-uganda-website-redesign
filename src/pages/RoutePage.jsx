@@ -65,8 +65,19 @@ function Sitemap(){
  return <div className="sitemap-grid">{Object.entries(groups).map(([section,items])=><section key={section}><h2>{section}</h2>{items.map(item=>item.path.includes(":")?<p key={item.path}>{item.title} — dynamic detail route</p>:<Link key={item.path} to={item.path}>{item.title}</Link>)}</section>)}</div>;
 }
 function SearchResults({query}){
- const results=staticRoutes.filter(route=>(route.title+" "+route.path+" "+route.section).toLowerCase().includes(query.toLowerCase()));
- return <><PageIntro>Search is currently limited to the route catalogue. A verified content search index has not been connected.</PageIntro><h2>Results {query&&`for “${query}”`}</h2>{query&&!results.length?<p>No route matches that query.</p>:<div className="record-list">{results.map(route=><Link className="record-card search-result" key={route.path} to={route.path}><h3>{route.title}</h3><span>{route.section} · {route.path}</span></Link>)}</div>}</>;
+ const {status,payload,error}=useDemoResource(query?`/api/v1/search?q=${encodeURIComponent(query)}`:null);
+ const routes=staticRoutes.filter(route=>(route.title+" "+route.path+" "+route.section).toLowerCase().includes(query.toLowerCase()));
+ const contentResults=payload?.data?.results||[];
+ return <>
+  <PageIntro>Search matches the local route directory and, when configured, the demonstration content index. API results are marked as mock data and are never treated as official records.</PageIntro>
+  <h2>Page results {query&&`for “${query}”`}</h2>
+  {routes.length?<div className="record-list">{routes.map(route=><Link className="record-card search-result" key={route.path} to={route.path}><h3>{route.title}</h3><span>{route.section} · {route.path}</span></Link>)}</div>:<p>No page routes match this query.</p>}
+  <h2>Content results</h2>
+  {status==="loading"&&<p role="status">Searching the demonstration content index…</p>}
+  {status==="error"&&<p role="status">The mock content search service is not connected. Page results above remain available. {error?.message}</p>}
+  {status==="success"&&payload?.isDemo===true&&contentResults.length===0&&<p>No source-verified content records are loaded for this demonstration.</p>}
+  {contentResults.length>0&&<div className="record-list">{contentResults.map(item=>item.path?<Link className="record-card search-result" key={item.id||item.path} to={item.path}><h3>{item.title}</h3><p>{item.excerpt}</p><span>{item.type} · {item.publishedAt}</span></Link>:<article className="record-card" key={item.id||item.title}><h3>{item.title}</h3><p>{item.excerpt}</p><span>Mock data — demonstration only</span></article>)}</div>}
+ </>;
 }
 function GenericPage({route,search,params}){
  const description=sectionDescriptions[route.path]||"This route is part of the supplied information architecture. Its content is being held until authoritative records and publication permissions are available.";
