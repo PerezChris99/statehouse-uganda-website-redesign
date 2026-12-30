@@ -13,3 +13,7 @@
 .download{justify-self:start;min-height:42px;padding:.55rem .85rem;border:1px solid var(--sh-lake-blue);background:var(--sh-paper);color:var(--sh-lake-blue);font-size:.78rem;font-weight:750}
 .download:disabled{opacity:.5;cursor:not-allowed}
 @media(max-width:600px){.filters{grid-template-columns:1fr}.table{min-width:640px}}
+
+.cabinet-photo{display:grid;gap:.2rem;margin:0;max-width:96px}
+.cabinet-photo img{width:72px;height:88px;object-fit:cover;border:1px solid var(--sh-border)}
+.cabinet-photo figcaption{font-size:.65rem;color:var(--sh-muted)}

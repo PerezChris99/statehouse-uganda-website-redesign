@@ -2,6 +2,12 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import tableStyles from "./DataTable.module.css";
 
+function isHttpsUrl(value){
+ try{return new URL(value).protocol==="https:";}catch{return false;}
+}
+function isSafeAssetUrl(value){
+ return typeof value==="string"&&(value.startsWith("/")||isHttpsUrl(value));
+}
 function Pending({title,detail}){
  return <section className="empty-collection"><span className="empty-collection-index">VERIFICATION REQUIRED</span><h2>{title}</h2><p>{detail}</p><p className="demo-label">Mock data — demonstration only</p></section>;
 }
@@ -19,10 +25,10 @@ export function ArticleTemplate({article}){
   return ()=>{window.removeEventListener("scroll",update);window.removeEventListener("resize",update);};
  },[article]);
  if(!article)return <Pending title="No verified publication at this URL" detail="A publication requires its original headline, By PPU attribution, publication date, source URL, publication permission and media credits."/>;
- const valid=article.byline==="By PPU"&&article.publishedAt&&article.sourceUrl;
+ const valid=article.byline==="By PPU"&&article.publishedAt&&article.lastUpdated&&isHttpsUrl(article.sourceUrl);
  if(!valid)return <Pending title="Publication withheld pending provenance" detail="This record is missing mandatory By PPU attribution, original publication date or authoritative source URL."/>;
  const figure=article.heroImage;
- const approvedFigure=figure&&figure.rightsStatus==="approved"&&figure.alt&&figure.credit&&figure.caption&&figure.url;
+ const approvedFigure=figure&&figure.rightsStatus==="approved"&&figure.alt&&figure.credit&&figure.caption&&figure.sourceUrl&&isHttpsUrl(figure.sourceUrl)&&isSafeAssetUrl(figure.url);
  const related=Array.isArray(article.related)?article.related:[];
  const attachments=Array.isArray(article.attachments)?article.attachments:[];
  const sections=Array.isArray(article.body)?article.body:[];
@@ -32,7 +38,7 @@ export function ArticleTemplate({article}){
   <h2>{article.title}</h2>
   <div className="article-byline"><span>By PPU</span><time dateTime={article.publishedAt}>{Number.isNaN(Date.parse(article.publishedAt))?article.publishedAt:new Intl.DateTimeFormat("en-GB",{dateStyle:"long",timeZone:"Africa/Kampala"}).format(new Date(article.publishedAt))}</time></div>
   <nav className="article-toc" aria-label="Article contents"><strong>On this page</strong><ol>{sections.filter(item=>item.type==="heading").map((item,index)=><li key={index}><a href={`#article-heading-${index}`}>{item.text}</a></li>)}</ol></nav>
-  {approvedFigure&&<figure><img src={figure.url} alt={figure.alt} loading="lazy"/><figcaption>{figure.caption} · Credit: {figure.credit}</figcaption></figure>}
+  {approvedFigure&&<figure><img src={figure.url} alt={figure.alt} loading="lazy"/><figcaption>{figure.caption} · Credit: {figure.credit} · <a href={figure.sourceUrl} target="_blank" rel="noopener noreferrer">Original media source ↗</a></figcaption></figure>}
   {sections.map((block,index)=>{
    if(block.type==="heading")return <h3 id={`article-heading-${sections.slice(0,index+1).filter(item=>item.type==="heading").length-1}`} key={index}>{block.text}</h3>;
    if(block.type==="quote")return <blockquote key={index}>{block.text}</blockquote>;
@@ -101,23 +107,23 @@ export function CategoryTemplate({items=[],kind="media"}){
  </section>;
 }
 export function PastPresidentTemplate({record}){
- if(!record||record.verified!==true||!record.sourceUrl)return <Pending title="Historical profile pending verification" detail="A profile requires an approved biography, verified dates, an authoritative source and an approved portrait or text-only presentation."/>;
+ if(!record||record.verified!==true||!isHttpsUrl(record.sourceUrl)||!record.lastUpdated)return <Pending title="Historical profile pending verification" detail="A profile requires an approved biography, verified dates, an authoritative source and an approved portrait or text-only presentation."/>;
  return <article className="record-detail"><h2>{record.name}</h2><p>{record.biography}</p><p className="record-meta"><a href={record.sourceUrl} target="_blank" rel="noopener noreferrer">Official biography source ↗</a></p></article>;
 }
 export function BillTemplate({record}){
- if(!record||record.verified!==true||!record.sourceUrl)return <Pending title="Assented Bill record pending" detail="A bill detail requires the official title, date assented, parliamentary or Gazette reference and source-backed attachment."/>;
+ if(!record||record.verified!==true||!isHttpsUrl(record.sourceUrl)||!record.lastUpdated)return <Pending title="Assented Bill record pending" detail="A bill detail requires the official title, date assented, parliamentary or Gazette reference and source-backed attachment."/>;
  return <article className="record-detail"><h2>{record.title}</h2><p>{record.summary}</p><dl><div><dt>Date assented</dt><dd>{record.dateAssented}</dd></div><div><dt>Status</dt><dd>{record.status}</dd></div></dl><a href={record.sourceUrl} target="_blank" rel="noopener noreferrer">Official bill record ↗</a></article>;
 }
 export function InitiativeTemplate({record}){
- if(!record||record.verified!==true||!record.sourceUrl)return <Pending title="Initiative detail pending verification" detail="Purpose, responsible office, beneficiaries, progress and outcomes are withheld until supported by authoritative sources and a review date."/>;
+ if(!record||record.verified!==true||!isHttpsUrl(record.sourceUrl)||!record.lastUpdated)return <Pending title="Initiative detail pending verification" detail="Purpose, responsible office, beneficiaries, progress and outcomes are withheld until supported by authoritative sources and a review date."/>;
  return <article className="record-detail"><h2>{record.title}</h2><p>{record.purpose}</p><p>{record.beneficiaries}</p><p>{record.progress}</p><a href={record.sourceUrl} target="_blank" rel="noopener noreferrer">Official initiative source ↗</a></article>;
 }
 export function GalleryTemplate({items=[],type="photo"}){
- const approved=items.filter(item=>item.rightsStatus==="approved"&&item.alt&&item.caption&&item.credit&&item.url&&(type!=="video"||(item.captionsUrl||item.transcriptUrl)));
+ const approved=items.filter(item=>item.rightsStatus==="approved"&&item.alt&&item.caption&&item.credit&&item.sourceUrl&&isHttpsUrl(item.sourceUrl)&&isSafeAssetUrl(item.url)&&(type!=="video"||(item.captionsUrl||item.transcriptUrl)));
  if(!approved.length)return <Pending title={type==="video"?"No cleared videos are available":"No cleared photographs are available"} detail="A gallery item needs an authentic official source, explicit reuse permission, descriptive alternative text, caption and credit. Videos also require captions or a transcript."/>;
  return <div className="gallery-grid">{approved.map(item=><figure key={item.id||item.url}>
   {type==="video"?<><video controls preload="none" aria-label={item.alt}><source src={item.url}/>{item.captionsUrl&&<track kind="captions" src={item.captionsUrl} srcLang={item.captionLanguage||"en"} label="Captions" default/>}Your browser does not support embedded video.</video>{item.transcriptUrl&&<a href={item.transcriptUrl} target="_blank" rel="noopener noreferrer">Read video transcript ↗</a>}</>:<img src={item.url} alt={item.alt} loading="lazy"/>}
-  <figcaption>{item.caption} · Credit: {item.credit}</figcaption>
+  <figcaption>{item.caption} · Credit: {item.credit} · <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">Original media source ↗</a></figcaption>
  </figure>)}</div>;
 }
 function DownloadCsv({rows,filename}){
@@ -137,7 +143,7 @@ function DownloadCsv({rows,filename}){
 export function CabinetTable({items=[]}){
  const [query,setQuery]=useState("");
  const [portfolio,setPortfolio]=useState("all");
- const verified=items.filter(item=>item.verified===true&&item.sourceUrl&&item.name&&item.portfolio);
+ const verified=items.filter(item=>item.verified===true&&isHttpsUrl(item.sourceUrl)&&item.lastUpdated&&item.name&&item.portfolio);
  const portfolios=[...new Set(verified.map(item=>item.portfolio))].sort();
  const filtered=verified.filter(item=>(item.name+" "+item.portfolio).toLowerCase().includes(query.toLowerCase())&&(portfolio==="all"||item.portfolio===portfolio));
  if(!verified.length)return <Pending title="Cabinet directory pending verification" detail="No minister, portfolio or appointment is displayed until an authoritative current Cabinet list is verified and dated." />;
@@ -147,17 +153,17 @@ export function CabinetTable({items=[]}){
    <label>Portfolio<select value={portfolio} onChange={event=>setPortfolio(event.target.value)}><option value="all">All portfolios</option>{portfolios.map(value=><option key={value}>{value}</option>)}</select></label>
   </div>
   <DownloadCsv rows={filtered.map(({name,portfolio,role,sourceUrl})=>({name,portfolio,role,sourceUrl}))} filename="verified-cabinet.csv"/>
-  <div className={tableStyles.scroll}><table className={tableStyles.table}><caption>Verified Cabinet records. Last updated dates and official source links are shown for each record.</caption><thead><tr><th scope="col">Name</th><th scope="col">Portfolio</th><th scope="col">Role</th><th scope="col">Source</th></tr></thead><tbody>{filtered.map(item=><tr key={item.id||item.name}><th scope="row">{item.name}</th><td>{item.portfolio}</td><td>{item.role||"Minister"}</td><td><a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">Official record ↗</a><small>{item.lastUpdated||"Review date not supplied"}</small></td></tr>)}</tbody></table></div>
+  <div className={tableStyles.scroll}><table className={tableStyles.table}><caption>Verified Cabinet records. Last updated dates and official source links are shown for each record.</caption><thead><tr><th scope="col">Official photograph</th><th scope="col">Name</th><th scope="col">Portfolio</th><th scope="col">Role</th><th scope="col">Source</th></tr></thead><tbody>{filtered.map(item=><tr key={item.id||item.name}><td>{item.photoUrl&&item.photoRightsStatus==="approved"&&item.photoAlt&&item.photoCredit&&isSafeAssetUrl(item.photoUrl)?<figure className="cabinet-photo"><img src={item.photoUrl} alt={item.photoAlt} loading="lazy"/><figcaption>{item.photoCredit}</figcaption></figure>:"Official photograph pending"}</td><th scope="row">{item.name}</th><td>{item.portfolio}</td><td>{item.role||"Minister"}</td><td><a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">Official record ↗</a><small>{item.lastUpdated}</small></td></tr>)}</tbody></table></div>
   {!filtered.length&&<p>No Cabinet records match those filters.</p>}
  </section>;
 }
 
 export function AssentedBillsTable({items=[]}){
- const verified=items.filter(item=>item.verified===true&&item.sourceUrl&&item.title&&item.dateAssented);
+ const verified=items.filter(item=>item.verified===true&&isHttpsUrl(item.sourceUrl)&&item.lastUpdated&&item.title&&item.dateAssented);
  if(!verified.length)return <Pending title="Assented Bills index pending verification" detail="No Bill title, date assented or status is published until an authoritative Parliament or Gazette source is available." />;
  return <section className="verified-table-section">
   <DownloadCsv rows={verified.map(({title,dateAssented,status,sourceUrl})=>({title,dateAssented,status,sourceUrl}))} filename="verified-assented-bills.csv"/>
-  <div className="table-scroll"><table className="data-table"><caption>Verified Bills assented to. Each record links to its original source.</caption><thead><tr><th scope="col">Bill</th><th scope="col">Date assented</th><th scope="col">Status</th><th scope="col">Source</th></tr></thead><tbody>{verified.map(item=><tr key={item.id||item.slug||item.title}><th scope="row">{item.slug?<Link to={`/the-government/assented-bills/${item.slug}`}>{item.title}</Link>:item.title}</th><td>{item.dateAssented}</td><td>{item.status||"Assented"}</td><td><a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">Official record ↗</a></td></tr>)}</tbody></table></div>
+  <div className="table-scroll"><table className="data-table"><caption>Verified Bills assented to. Each record links to its original source.</caption><thead><tr><th scope="col">Bill</th><th scope="col">Date assented</th><th scope="col">Status</th><th scope="col">Last updated</th><th scope="col">Source</th></tr></thead><tbody>{verified.map(item=><tr key={item.id||item.slug||item.title}><th scope="row">{item.slug?<Link to={`/the-government/assented-bills/${item.slug}`}>{item.title}</Link>:item.title}</th><td>{item.dateAssented}</td><td>{item.status||"Assented"}</td><td>{item.lastUpdated}</td><td><a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">Official record ↗</a></td></tr>)}</tbody></table></div>
  </section>;
 }
 
@@ -165,6 +171,6 @@ export function CollectionTemplate({items=[],kind="record"}){
  if(kind==="cabinet")return <CabinetTable items={items}/>;
  if(kind==="bills")return <AssentedBillsTable items={items}/>;
  if(!items.length)return <Pending title="Verified records pending" detail="No records are published until the source, review date, current status and any reuse rights have been confirmed."/>;
- const verified=kind==="media"?items.filter(item=>item.byline==="By PPU"&&item.publishedAt&&item.sourceUrl):items.filter(item=>item.verified===true&&item.sourceUrl);
+ const verified=kind==="media"?items.filter(item=>item.byline==="By PPU"&&item.publishedAt&&item.lastUpdated&&isHttpsUrl(item.sourceUrl)):items.filter(item=>item.verified===true&&item.lastUpdated&&isHttpsUrl(item.sourceUrl));
  return <CategoryTemplate items={verified} kind={kind}/>;
 }
