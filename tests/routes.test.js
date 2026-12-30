@@ -54,6 +54,12 @@ describe("complete route inventory", () => {
     expect(resolveRoute("/not-a-real-route")).toBeNull();
   });
 
+  it("normalizes trailing slashes before resolving routes", () => {
+    expect(resolveRoute("/the-president/")).toMatchObject({ kind: "profile" });
+    expect(resolveRoute("/the-government/assented-bills/bill-1/")).toMatchObject({ kind: "bill" });
+    expect(resolveRoute("/media-centre/news/")).toMatchObject({ kind: "mediaList" });
+  });
+
   it("does not include parameterized routes in the static prerender list", () => {
     expect(staticRoutes.every((route) => !route.path.includes(":"))).toBe(true);
     expect(routeInventory.length).toBeGreaterThan(40);
