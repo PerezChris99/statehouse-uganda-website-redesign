@@ -4,6 +4,7 @@ import { renderToString } from "react-dom/server";
 import { StaticRouter } from "react-router-dom/server";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
+import { createHash } from "node:crypto";
 
 const root = process.cwd();
 const output = join(root, "dist");
@@ -32,6 +33,7 @@ try {
   ]);
 
   const origin = (process.env.URL || process.env.DEPLOY_PRIME_URL || "").replace(/\/$/, "");
+  const schemaHashes = new Set();
   const allRoutes = [
     { path: "/", title: "Home", section: "Home", kind: "home" },
     ...routeInventory
@@ -60,10 +62,54 @@ try {
       '<meta name="description" content="' + escapeHtml(description) + '" />'
     );
 
-    if (origin && canonical && !route.path.includes(":")) {
+    const isDynamic = route.path.includes(":");
+    const canonicalPath = route.path === "/" ? "/" : route.path;
+    const pageUrl = origin && canonical && !isDynamic ? origin + canonicalPath : "";
+    const metaValues = {
+      "og:type": "website",
+      "og:site_name": "State House Uganda — Independent Concept",
+      "og:title": title,
+      "og:description": description,
+      "og:url": pageUrl,
+      "twitter:title": title,
+      "twitter:description": description
+    };
+    for (const [property, value] of Object.entries(metaValues)) {
+      const escaped = escapeHtml(value);
+      const propertyPattern = new RegExp('(<meta (?:property|name)="' + property.replace(/[.*+?^${}()|[\\]\\]/g, "\\\\    if (origin && canonical && !route.path.includes(":")) {
       const canonicalPath = route.path === "/" ? "/" : route.path;
       html = html.replace("</head>", '<link rel="canonical" href="' + escapeHtml(origin + canonicalPath) + '" /></head>');
     }
+
+    const relativePath") + '" content=")[^"]*(" \\/>)');
+      html = html.replace(propertyPattern, "$1" + escaped + "$2");
+    }
+
+    if (pageUrl) {
+      html = html.replace("</head>", '<link rel="canonical" href="' + escapeHtml(pageUrl) + '" /></head>');
+    }
+
+    const structuredData = JSON.stringify({
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "name": "State House Uganda — Independent Digital Experience Concept",
+          "description": "An independent, non-commissioned concept prototype. Not the official State House website.",
+          "inLanguage": "en"
+        },
+        {
+          "@type": "WebPage",
+          "name": title,
+          "description": description,
+          ...(pageUrl ? { "url": pageUrl } : {}),
+          "isPartOf": { "@type": "WebSite", "name": "State House Uganda — Independent Digital Experience Concept" }
+        }
+      ]
+    }).replace(/</g, "\\u003c");
+    const schemaHash = createHash("sha256").update(structuredData).digest("base64");
+    schemaHashes.add(schemaHash);
+    html = html.replace("</head>", '<script type="application/ld+json">' + structuredData + '</script></head>');
 
     const relativePath = route.path === "/" ? "index.html" : join(materializePattern(route.path).slice(1), "index.html");
     const target = join(output, relativePath);
@@ -86,6 +132,15 @@ try {
     .replace("<!--app-html-->", notFoundMarkup)
     .replace(/<title>[^<]*<\/title>/, "<title>Page not found | State House Uganda — Independent Concept</title>");
   await writeFile(join(output, "404.html"), notFoundHtml, "utf8");
+
+  const headersPath = join(output, "_headers");
+  const headersText = await readFile(headersPath, "utf8");
+  const hashSources = [...schemaHashes].map((hash) => "'sha256-" + hash + "'").join(" ");
+  const updatedHeaders = headersText.replace(
+    /script-src 'self'/,
+    "script-src 'self' " + hashSources
+  );
+  await writeFile(headersPath, updatedHeaders, "utf8");
 
   if (origin) {
     const urls = allRoutes
