@@ -166,7 +166,7 @@
   .footer-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr 1.35fr; gap: 2rem; padding-block: 3.5rem; }
   .site-footer { background: var(--sh-black); color: var(--sh-offwhite); }
   .site-footer h2 { margin: .7rem 0; color: var(--sh-offwhite); font: 600 2.35rem/1.1 var(--sh-display); }
-  .site-footer h3 { margin: 0 0 .85rem; color: var(--sh-flag-yellow); font: 700 .9rem var(--sh-body); }
+  .site-footer h3 { margin: 0 0 .85rem; color: var(--sh-flag-yellow); font: 700 .9rem var(--sh-body, sans-serif); }
   .site-footer p { margin: .5rem 0; color: color-mix(in srgb, var(--sh-white) 73%, transparent); font-size: .78rem; }
   .site-footer a { display: block; width: fit-content; margin: .45rem 0; color: var(--sh-offwhite); font-size: .8rem; }
   .footer-kicker { color: var(--sh-flag-yellow); font-size: .64rem; letter-spacing: .15em; }
