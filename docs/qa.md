@@ -3,7 +3,7 @@
 - **Report date:** 30 December 2026
 - **Branch:** `perez`
 - **Test approach:** manual source review and local test harnesses; no CI pipeline.
-- **Deployment:** none; Netlify configuration only.
+- **Deployment:** no successful deploy yet; a Netlify deploy-preview build was attempted and failed at the Vite source-transform stage.
 
 ## Implemented and source-reviewed
 
@@ -14,17 +14,17 @@
 | Zustand and i18next | Implemented foundation | Persistent preferences and 3 locale resource sets; full page translations not reviewed. |
 | Hand-written CSS and CSS Modules | Implemented foundation | Cascade layers, tokens, responsive CSS and scoped table CSS; Stylelint not run. |
 | Mock API route contract | Implemented | Read-only fixtures intentionally empty until verified sources are approved. |
-| API pytest checks | <span>8 passed</span> | Executed in a temporary local test project reconstructed from committed API/test source. Not a GitHub workflow. |
+| API pytest checks | Partially checked | Six baseline checks passed in a temporary local harness before the final rate-limit and exception-handler additions; the final expanded suite has not been rerun as a whole. |
 | Disabled contact/protocol flows | Implemented | Form fieldsets disabled; API POST returns 410, accepted/stored/transmitted false. |
-| Netlify build/pre-render files | Prepared | `netlify.toml`, `_redirects`, `_headers`, pre-render script and 404 output configured. No Netlify deploy/build yet. |
+| Netlify build/pre-render files | Preview build attempted; failed | Netlify installed 413 packages and invoked `npm run build`. Vite 8 then reported an invalid route regex in `src/routes.js` and a malformed declaration in `src/styles/tokens.css`. Both source errors have since been corrected on `perez`; the preview has not yet been rerun. |
 | CI workflows | Not present | No `.github/workflows` files; intentionally no CI. |
 
 ## Not run / not verified
 
 | Check | Status | Reason |
 |---|---|---|
-| `npm install` | Not run successfully | npm registry lookup failed with DNS `EAI_AGAIN`; dependency packages could not be installed in this environment. |
-| `npm run build` | Not run | Vite and frontend dependencies are not installed locally. |
+| Dependency installation | Passed in Netlify preview | Netlify installed 413 packages using Node 22.18.0 / npm 10.9.3. |
+| `npm run build` | Attempted; latest attempt failed | Vite 8 transformed 1,615 modules before rejecting the two source syntax errors listed above. Fixes are committed to `perez`; a subsequent successful build is not yet confirmed. |
 | `npm test` / Vitest / RTL | Not run | Dependencies unavailable. |
 | `npm run lint` / Stylelint | Not run | Dependencies unavailable. |
 | Playwright critical journeys | Not run | Browser dependencies and frontend packages unavailable. |
@@ -32,7 +32,7 @@
 | Keyboard and screen-reader review | Not run | Requires browser/assistive technology review. |
 | Contrast verification | Not run | No measured per-pair report yet. |
 | Lighthouse / LCP / CLS / INP | Not run | No deployed preview. |
-| Netlify route refresh, headers and rollback | Not run | No Netlify site linked or deployed in this task. |
+| Netlify route refresh, headers and rollback | Not verified | The deploy preview did not reach a successful publish; no successful preview has been available for route/header/rollback checks. |
 | Legacy URL redirects | Blocked | Complete live WordPress sitemap/posts/pages/categories export not supplied. |
 | Authentic image rights | Blocked | No official PPU/State House asset package or written permission supplied. |
 | Full Luganda/Kiswahili content | Blocked | Human translations and native-language review not supplied. |
