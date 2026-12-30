@@ -29,7 +29,7 @@ Netlify hosts the static frontend. The Python API is a separate service and is n
 After the API host is selected:
 - Set Netlify `VITE_MOCK_API_URL` to its HTTPS origin, without a trailing slash.
 - Set API `MOCK_API_ALLOWED_ORIGINS` to the exact deployed Netlify origin and explicitly approved preview origins.
-- Update `connect-src` in both `public/_headers` and `netlify.toml` to allow only that exact API origin plus local development if needed. Do not add a wildcard or a broad `https:` source.
+- Update `connect-src` in `public/_headers` (the CSP source of truth) to allow only that exact API origin plus local development if needed. The pre-render step adds CSP hashes for JSON-LD. `netlify.toml` contains the other response headers but intentionally does not define a duplicate CSP. Do not add a wildcard or a broad `https:` source.
 - Keep CORS credentials disabled and allow only required methods/headers.
 - For multi-worker API hosting, configure upstream edge rate limiting. The built-in API limiter is process-local.
 - Confirm each API response includes `source`, `lastUpdated` and `isDemo: true`. Contact and protocol POST endpoints must remain disabled and return HTTP 410.

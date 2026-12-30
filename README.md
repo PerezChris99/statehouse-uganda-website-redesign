@@ -67,7 +67,7 @@ Official source records remain with their publishers. The concept links outward 
 | React/Vite/JSX frontend | Source implemented on `perez`; production build not yet executed |
 | Supplied route catalogue | Route patterns represented; browser verification not yet run |
 | Shared shell and page templates | Implemented in source; visual/keyboard audit pending |
-| Demo API contract | Implemented; 8 API tests passed in a local test harness reconstructed from committed source |
+| Demo API contract | Implemented; 8 API contract has been exercised with local temporary test harnesses; the final combined test run is not confirmed against a checkout |
 | Real official content | Blocked on source verification and content-owner review |
 | Official portraits / media / identity | Blocked on written rights and source files |
 | Luganda / Kiswahili | UI labels exist; full route translations require human review |
