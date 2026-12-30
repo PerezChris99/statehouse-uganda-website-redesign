@@ -6,7 +6,13 @@ Every public route identifies this as an independent demonstration. Do not claim
 
 ## National identity and intellectual property
 
-Do not use the Coat of Arms, State House identity or official portraits without exact rights-holder files and written permission. Do not crop, recolour or redraw official symbols. PPU text, photographs and videos remain subject to their respective reuse rights.
+Section 4 of Uganda's National Flag and Armorial Ensigns Act restricts use of the National Flag or Armorial Ensigns in connection with a business, trade, calling or profession, without Ministerial authority, where the use is calculated to lead people to believe the user is duly authorised to use those symbols in that connection. Because this is a professional, government-style concept, the National Flag and Coat of Arms are not displayed. Do not add them to the masthead, favicon, hero, footer or promotional assets unless the relevant Ministerial authority and legal review have been obtained.
+
+Reference: https://ulii.org/en/akn/ug/act/ord/1962/64/eng%402023-12-31
+
+The State House Nakasero building photograph currently shown is a community-contributed CC BY-SA 4.0 photo, not an official State House or Presidential Press Unit communication. The photographer and source are credited beside the image. The photo does not imply endorsement or authorization. See [asset credits](credits.md).
+
+Do not use official State House/PPU photography, portraits, the State House identity or third-party media without checking exact ownership, copyright/licence scope, permission and contextual accuracy. Do not crop, recolour or redraw official symbols. PPU text, photographs and videos remain subject to their respective reuse rights.
 
 ## Privacy and data protection
 
