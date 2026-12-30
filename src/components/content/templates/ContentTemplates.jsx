@@ -93,7 +93,7 @@ export function CategoryTemplate({items=[],kind="media"}){
  return <section className="category-template">
   <div className="collection-filters"><label>Search this archive<input value={query} onChange={event=>update("q",event.target.value,true)} placeholder="Search titles"/></label><label>Year<select value={year} onChange={event=>update("year",event.target.value,true)}><option value="all">All years</option>{years.map(value=><option key={value} value={value}>{value}</option>)}</select></label></div>
   {paged.length?paged.map(item=><article className="record-card" key={item.slug||item.title}>
-   <h3>{item.path?<Link to={item.path}>{item.title}</Link>:item.slug?<Link to={`/media-centre/${item.type||"news"}/${item.slug}`}>{item.title}</Link>:item.title}</h3>
+   <h3>{item.path?<Link to={item.path}>{item.title}</Link>:item.slug?<Link to={kind==="pastPresidents"?`/the-state-house/past-presidents/${item.slug}`:`/media-centre/${item.type||"news"}/${item.slug}`}>{item.title}</Link>:item.title}</h3>
    <p>{item.excerpt}</p><span>{kind==="media"?"By PPU · ":""}{formatDate(item.publishedAt)}</span>
   </article>):<Pending title="No verified records in this archive" detail="Archive filters are ready, but no source-verified records have been loaded. Media publications also require By PPU attribution and rights metadata."/>}
   {filtered.length>pageSize&&<nav className="pagination" aria-label="Archive pagination">{effectivePage>1?<Link rel="prev" to={`?${previous.toString()}`}>Previous</Link>:<span aria-disabled="true">Previous</span>}<span>Page {effectivePage} of {totalPages}</span>{effectivePage<totalPages?<Link rel="next" to={`?${next.toString()}`}>Next</Link>:<span aria-disabled="true">Next</span>}</nav>}
@@ -119,7 +119,50 @@ export function GalleryTemplate({items=[],type="photo"}){
   <figcaption>{item.caption} · Credit: {item.credit}</figcaption>
  </figure>)}</div>;
 }
+function DownloadCsv({rows,filename}){
+ const download=()=>{
+  if(!rows.length)return;
+  const fields=Object.keys(rows[0]);
+  const quote=(value)=>'"'+String(value??"").replaceAll('"','""')+'"';
+  const csv=[fields.map(quote).join(","),...rows.map(row=>fields.map(field=>quote(row[field])).join(","))].join("\\r\\n");
+  const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+  const anchor=document.createElement("a");
+  anchor.href=url;anchor.download=filename;anchor.click();
+  URL.revokeObjectURL(url);
+ };
+ return <button type="button" className="share-button" disabled={!rows.length} onClick={download}>Download CSV</button>;
+}
+
+export function CabinetTable({items=[]}){
+ const [query,setQuery]=useState("");
+ const [portfolio,setPortfolio]=useState("all");
+ const verified=items.filter(item=>item.verified===true&&item.sourceUrl&&item.name&&item.portfolio);
+ const portfolios=[...new Set(verified.map(item=>item.portfolio))].sort();
+ const filtered=verified.filter(item=>(item.name+" "+item.portfolio).toLowerCase().includes(query.toLowerCase())&&(portfolio==="all"||item.portfolio===portfolio));
+ if(!verified.length)return <Pending title="Cabinet directory pending verification" detail="No minister, portfolio or appointment is displayed until an authoritative current Cabinet list is verified and dated." />;
+ return <section className="verified-table-section">
+  <div className="collection-filters">
+   <label>Search Cabinet<input value={query} onChange={event=>setQuery(event.target.value)} placeholder="Search names or portfolios"/></label>
+   <label>Portfolio<select value={portfolio} onChange={event=>setPortfolio(event.target.value)}><option value="all">All portfolios</option>{portfolios.map(value=><option key={value}>{value}</option>)}</select></label>
+  </div>
+  <DownloadCsv rows={filtered.map(({name,portfolio,role,sourceUrl})=>({name,portfolio,role,sourceUrl}))} filename="verified-cabinet.csv"/>
+  <div className="table-scroll"><table className="data-table"><caption>Verified Cabinet records. Last updated dates and official source links are shown for each record.</caption><thead><tr><th scope="col">Name</th><th scope="col">Portfolio</th><th scope="col">Role</th><th scope="col">Source</th></tr></thead><tbody>{filtered.map(item=><tr key={item.id||item.name}><th scope="row">{item.name}</th><td>{item.portfolio}</td><td>{item.role||"Minister"}</td><td><a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">Official record ↗</a><small>{item.lastUpdated||"Review date not supplied"}</small></td></tr>)}</tbody></table></div>
+  {!filtered.length&&<p>No Cabinet records match those filters.</p>}
+ </section>;
+}
+
+export function AssentedBillsTable({items=[]}){
+ const verified=items.filter(item=>item.verified===true&&item.sourceUrl&&item.title&&item.dateAssented);
+ if(!verified.length)return <Pending title="Assented Bills index pending verification" detail="No Bill title, date assented or status is published until an authoritative Parliament or Gazette source is available." />;
+ return <section className="verified-table-section">
+  <DownloadCsv rows={verified.map(({title,dateAssented,status,sourceUrl})=>({title,dateAssented,status,sourceUrl}))} filename="verified-assented-bills.csv"/>
+  <div className="table-scroll"><table className="data-table"><caption>Verified Bills assented to. Each record links to its original source.</caption><thead><tr><th scope="col">Bill</th><th scope="col">Date assented</th><th scope="col">Status</th><th scope="col">Source</th></tr></thead><tbody>{verified.map(item=><tr key={item.id||item.slug||item.title}><th scope="row">{item.slug?<Link to={`/the-government/assented-bills/${item.slug}`}>{item.title}</Link>:item.title}</th><td>{item.dateAssented}</td><td>{item.status||"Assented"}</td><td><a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">Official record ↗</a></td></tr>)}</tbody></table></div>
+ </section>;
+}
+
 export function CollectionTemplate({items=[],kind="record"}){
+ if(kind==="cabinet")return <CabinetTable items={items}/>;
+ if(kind==="bills")return <AssentedBillsTable items={items}/>;
  if(!items.length)return <Pending title="Verified records pending" detail="No records are published until the source, review date, current status and any reuse rights have been confirmed."/>;
  const verified=kind==="media"?items.filter(item=>item.byline==="By PPU"&&item.publishedAt&&item.sourceUrl):items.filter(item=>item.verified===true&&item.sourceUrl);
  return <CategoryTemplate items={verified} kind={kind}/>;
