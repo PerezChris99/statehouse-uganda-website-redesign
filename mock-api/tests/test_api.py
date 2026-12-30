@@ -1,19 +1,62 @@
 from fastapi.testclient import TestClient
+
 from app.main import app
 
 client = TestClient(app)
 
-def test_site_endpoint_is_marked_as_demo():
-    response = client.get("/api/v1/site")
-    assert response.status_code == 200
-    assert response.json()["isDemo"] is True
-
-def test_posts_are_empty_until_verified_sources_exist():
-    payload = client.get("/api/v1/posts").json()
+def assert_demo_envelope(payload):
     assert payload["isDemo"] is True
-    assert payload["data"]["items"] == []
+    assert payload["source"]
+    assert payload["lastUpdated"] == "2026-12-30"
 
-def test_contact_does_not_accept_or_store_data():
-    payload = client.post("/api/v1/contact").json()
-    assert payload["accepted"] is False
-    assert payload["stored"] is False
+def test_site_and_navigation_are_demo_enveloped():
+    for path in ("/api/v1/site", "/api/v1/navigation", "/api/v1/health"):
+        response = client.get(path)
+        assert response.status_code == 200
+        assert_demo_envelope(response.json())
+
+def test_required_collection_endpoints_are_present_and_empty():
+    paths = (
+        "/api/v1/posts",
+        "/api/v1/presidents",
+        "/api/v1/past-presidents",
+        "/api/v1/cabinet",
+        "/api/v1/assented-bills",
+        "/api/v1/initiatives",
+        "/api/v1/national-priorities",
+        "/api/v1/media?type=photo",
+        "/api/v1/media?type=video",
+        "/api/v1/search?q=Cabinet",
+    )
+    for path in paths:
+        response = client.get(path)
+        assert response.status_code == 200, path
+        assert_demo_envelope(response.json())
+
+def test_detail_endpoints_return_consistent_demo_404s():
+    paths = (
+        "/api/v1/posts/example",
+        "/api/v1/past-presidents/example",
+        "/api/v1/assented-bills/example",
+        "/api/v1/initiatives/example",
+    )
+    for path in paths:
+        response = client.get(path)
+        assert response.status_code == 404
+        assert_demo_envelope(response.json())
+        assert response.json()["error"]["code"] == "VERIFIED_RECORD_NOT_FOUND"
+
+def test_contact_and_protocol_submissions_are_never_accepted_or_stored():
+    for path in ("/api/v1/contact", "/api/v1/protocol-request"):
+        response = client.post(path, json={"name": "synthetic test"})
+        assert response.status_code == 410
+        assert_demo_envelope(response.json())
+        assert response.json()["data"]["accepted"] is False
+        assert response.json()["data"]["stored"] is False
+        assert response.json()["data"]["transmitted"] is False
+
+def test_security_headers_are_added():
+    response = client.get("/api/v1/site")
+    assert response.headers["x-content-type-options"] == "nosniff"
+    assert response.headers["referrer-policy"] == "strict-origin-when-cross-origin"
+    assert response.headers["cache-control"] == "no-store"

@@ -1,51 +1,214 @@
+import os
 from datetime import date
+from typing import Literal
+
 from fastapi import FastAPI, Query
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+from starlette.middleware.base import BaseHTTPMiddleware
 
-app = FastAPI(title="State House Concept Mock API", version="0.1.0", description="Fixture-only demonstration API. No personal data is stored.")
-app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"], allow_credentials=False, allow_methods=["GET"], allow_headers=["Accept"])
-
+APP_VERSION = "0.2.0"
 SOURCE = "Demonstration fixture — not an official publication"
-UPDATED = date(2026, 12, 30).isoformat()
-def envelope(data):
-    return {"data": data, "source": SOURCE, "lastUpdated": UPDATED, "isDemo": True}
+LAST_UPDATED = date(2026, 12, 30).isoformat()
+EMPTY_CONTENT = {
+    "posts": [],
+    "presidents": [],
+    "pastPresidents": [],
+    "cabinet": [],
+    "assentedBills": [],
+    "initiatives": [],
+    "nationalPriorities": [],
+    "media": [],
+}
+
+def envelope(data, *, error=None):
+    payload = {
+        "data": data,
+        "source": SOURCE,
+        "lastUpdated": LAST_UPDATED,
+        "isDemo": True,
+    }
+    if error:
+        payload["error"] = error
+    return payload
+
+def unavailable(resource: str, slug: str):
+    return JSONResponse(
+        status_code=404,
+        content=envelope(None, error={
+            "code": "VERIFIED_RECORD_NOT_FOUND",
+            "message": f"No verified {resource} record is loaded for '{slug}'.",
+        }),
+    )
+
+def disabled_submission(kind: str):
+    return JSONResponse(
+        status_code=410,
+        content=envelope({
+            "accepted": False,
+            "stored": False,
+            "transmitted": False,
+            "message": f"{kind} submissions are disabled. This demonstration does not receive or store personal information.",
+        }),
+    )
+
+app = FastAPI(
+    title="State House Uganda Concept — Mock API",
+    version=APP_VERSION,
+    description="Fixture-only demonstration API. Responses are marked isDemo. No visitor data is stored.",
+    docs_url=None,
+    redoc_url=None,
+    openapi_url=None,
+)
+
+origins = [
+    origin.strip()
+    for origin in os.getenv(
+        "MOCK_API_ALLOWED_ORIGINS",
+        "http://localhost:5173,http://127.0.0.1:5173",
+    ).split(",")
+    if origin.strip()
+]
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Accept", "Content-Type"],
+)
+
+class SecurityHeadersMiddleware(BaseHTTPMiddleware):
+    async def dispatch(self, request, call_next):
+        response = await call_next(request)
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+        response.headers["Cache-Control"] = "no-store"
+        return response
+
+app.add_middleware(SecurityHeadersMiddleware)
+
+@app.get("/api/v1/health")
+def health():
+    return envelope({"status": "ok", "version": APP_VERSION})
 
 @app.get("/api/v1/site")
 def site():
-    return envelope({"name": "State House Uganda digital experience concept", "notice": "Independent concept. Not the official State House website."})
+    return envelope({
+        "name": "State House Uganda — Digital Experience Concept",
+        "status": "independent demonstration",
+        "notice": "Not the official State House website.",
+        "lastUpdated": LAST_UPDATED,
+    })
 
 @app.get("/api/v1/navigation")
 def navigation():
-    return envelope({"sections": ["About Uganda", "The State House", "The President", "The Vice President", "The First Lady", "The Government", "National Priorities", "Presidential Initiatives", "Media Centre"]})
+    sections = [
+        {"title": "About Uganda", "path": "/about-uganda"},
+        {"title": "The State House", "path": "/the-state-house"},
+        {"title": "The President", "path": "/the-president"},
+        {"title": "The Vice President", "path": "/the-vice-president"},
+        {"title": "The First Lady", "path": "/the-first-lady"},
+        {"title": "The Government", "path": "/the-government"},
+        {"title": "National Priorities", "path": "/national-priorities"},
+        {"title": "Presidential Initiatives", "path": "/presidential-initiatives"},
+        {"title": "Media Centre", "path": "/media-centre"},
+    ]
+    return envelope({"sections": sections})
 
 @app.get("/api/v1/posts")
-def posts(type: str | None = None, category: str | None = None, year: int | None = None, page: int = Query(1, ge=1)):
-    return envelope({"items": [], "page": page, "pageSize": 12, "total": 0, "filters": {"type": type, "category": category, "year": year}, "message": "No real PPU media fixtures are loaded. Verified records are required before publication."})
+def posts(
+    type: str | None = Query(default=None, max_length=40),
+    category: str | None = Query(default=None, max_length=80),
+    year: int | None = Query(default=None, ge=1900, le=2200),
+    page: int = Query(default=1, ge=1),
+):
+    return envelope({
+        "items": EMPTY_CONTENT["posts"],
+        "page": page,
+        "pageSize": 12,
+        "total": 0,
+        "filters": {"type": type, "category": category, "year": year},
+        "message": "No PPU media records are loaded. Verified source records and reuse rights are required.",
+    })
 
-@app.get("/api/v1/search")
-def search(q: str = Query("", max_length=120)):
-    return envelope({"query": q, "results": [], "message": "Search index is empty until verified source records are loaded."})
+@app.get("/api/v1/posts/{slug}")
+def post_detail(slug: str):
+    return unavailable("post", slug)
 
 @app.get("/api/v1/presidents")
 def presidents():
-    return envelope({"items": [], "message": "No officeholder fixture data is published without source verification."})
+    return envelope({
+        "items": EMPTY_CONTENT["presidents"],
+        "message": "No current officeholder profile is loaded without an authoritative source.",
+    })
+
+@app.get("/api/v1/past-presidents")
+def past_presidents():
+    return envelope({
+        "items": EMPTY_CONTENT["pastPresidents"],
+        "message": "Historical profiles remain withheld pending source verification.",
+    })
+
+@app.get("/api/v1/past-presidents/{slug}")
+def past_president_detail(slug: str):
+    return unavailable("past president", slug)
 
 @app.get("/api/v1/cabinet")
 def cabinet():
-    return envelope({"items": [], "message": "Cabinet list withheld pending verification against an authoritative current source."})
+    return envelope({
+        "items": EMPTY_CONTENT["cabinet"],
+        "message": "Cabinet names and portfolios are withheld pending verification against a current official list.",
+    })
+
+@app.get("/api/v1/assented-bills")
+def assented_bills():
+    return envelope({
+        "items": EMPTY_CONTENT["assentedBills"],
+        "message": "Bill records require an authoritative Parliament or Gazette source.",
+    })
+
+@app.get("/api/v1/assented-bills/{slug}")
+def assented_bill_detail(slug: str):
+    return unavailable("assented bill", slug)
 
 @app.get("/api/v1/initiatives")
 def initiatives():
-    return envelope({"items": [], "message": "Initiative records require source attribution and current status verification."})
+    return envelope({
+        "items": EMPTY_CONTENT["initiatives"],
+        "message": "Initiative details and progress claims require source verification.",
+    })
 
-@app.get("/api/v1/assented-bills")
-def bills():
-    return envelope({"items": [], "message": "Bill records require an authoritative parliamentary or gazette source."})
+@app.get("/api/v1/initiatives/{slug}")
+def initiative_detail(slug: str):
+    return unavailable("initiative", slug)
+
+@app.get("/api/v1/national-priorities")
+def national_priorities():
+    return envelope({
+        "items": EMPTY_CONTENT["nationalPriorities"],
+        "message": "Priority framework documents and current status must be verified before records are loaded.",
+    })
+
+@app.get("/api/v1/media")
+def media(media_type: Literal["photo", "video"] | None = Query(default=None, alias="type")):
+    return envelope({
+        "type": media_type,
+        "items": EMPTY_CONTENT["media"],
+        "message": "No photographs or videos are loaded without authentic source files, captions, credits and reuse permission.",
+    })
+
+@app.get("/api/v1/search")
+def search(q: str = Query(default="", max_length=120)):
+    return envelope({
+        "query": q,
+        "results": [],
+        "message": "The content index is empty until source-verified records are approved.",
+    })
 
 @app.post("/api/v1/contact")
 def contact():
-    return {"accepted": False, "stored": False, "isDemo": True, "message": "Contact submission is disabled in this demonstration."}
+    return disabled_submission("Contact")
 
 @app.post("/api/v1/protocol-request")
 def protocol_request():
-    return {"accepted": False, "stored": False, "isDemo": True, "message": "Protocol requests are disabled in this demonstration."}
+    return disabled_submission("Protocol request")
