@@ -9,18 +9,22 @@ const entryCards = [
   { title: "Media Centre", description: "A structured archive for verified news, speeches, statements and releases.", to: "/media-centre", icon: Newspaper }
 ];
 
+const licenseUrl = "https://creativecommons.org/licenses/by-sa/4.0/";
 const imageSources = {
+  stateHouse: "https://commons.wikimedia.org/wiki/File:State_House_Nakasero_02.jpg",
+  kampala: "https://commons.wikimedia.org/wiki/File:Kampala.JPG",
   queenElizabeth: "https://commons.wikimedia.org/wiki/File:Queen_Elizabeth_national_park.jpg",
-  kampalaSunset: "https://commons.wikimedia.org/wiki/File:Evening_sunset_at_Kisasi_Hill_in_Kampala,_Uganda_with_scattered-clouds.jpg",
-  parliament: "https://commons.wikimedia.org/wiki/File:The_Parliament_of_the_Republic_of_Uganda.jpg",
-  licence: "https://creativecommons.org/licenses/by-sa/4.0/"
+  sunset: "https://commons.wikimedia.org/wiki/File:Evening_sunset_at_Kisasi_Hill_in_Kampala,_Uganda_with_scattered-clouds.jpg"
 };
 
 function PhotoCredit({ author, file, source }) {
   return (
     <span className="photo-credit">
-      Photo: {author}, <a href={source} target="_blank" rel="noopener noreferrer">{file}</a>.
-      <a href={imageSources.licence} target="_blank" rel="noopener noreferrer"> CC BY-SA 4.0</a>; cropped to fit.
+      Photograph by {author}.{" "}
+      <a href={source} target="_blank" rel="noopener noreferrer">{file}</a>
+      {" · "}
+      <a href={licenseUrl} target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.
+      Displayed with a responsive layout crop.
     </span>
   );
 }
@@ -40,21 +44,31 @@ export function HomePage() {
               </Link>
               <Link className="button button-outline-light" to="/the-state-house">The State House</Link>
             </div>
-            <p className="hero-note">An independent digital experience concept. Official identity assets and State House photography remain subject to written authorization.</p>
+            <p className="hero-note">
+              Independent concept only. This third-party photograph does not represent official State House media,
+              endorsement or authorization.
+            </p>
           </div>
 
           <figure className="hero-image">
             <img
-              src="https://upload.wikimedia.org/wikipedia/commons/4/47/Queen_Elizabeth_national_park.jpg"
-              alt="Open savannah landscape in Queen Elizabeth National Park, western Uganda"
-              width="1279"
-              height="720"
+              src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/State_House_Nakasero_02.jpg/1280px-State_House_Nakasero_02.jpg"
+              alt="Exterior view of the State House Nakasero building in Kampala"
+              width="1280"
+              height="681"
               fetchPriority="high"
               decoding="async"
             />
             <figcaption>
-              <strong>Queen Elizabeth National Park</strong>
-              <PhotoCredit author="Tumwinekenneth" file="Queen Elizabeth national park.jpg" source={imageSources.queenElizabeth} />
+              <strong>State House Nakasero, Kampala</strong>
+              <PhotoCredit
+                author="Ssemmanda will"
+                file="State House Nakasero 02.jpg"
+                source={imageSources.stateHouse}
+              />
+              <span className="photo-context-note">
+                Community-contributed photograph. Not an official State House or Presidential Press Unit image.
+              </span>
             </figcaption>
           </figure>
         </div>
@@ -105,46 +119,61 @@ export function HomePage() {
       <section className="section-space image-stories">
         <div className="container">
           <div className="section-heading">
-            <div><span className="eyebrow">UGANDA IN FOCUS</span><h2>Places and institutions</h2></div>
-            <p>Licensed documentary photographs, identified accurately and credited to their creators.</p>
+            <div><span className="eyebrow">UGANDA IN FOCUS</span><h2>Places across Uganda</h2></div>
+            <p>Documentary photographs from independent contributors, with source links and licence attribution.</p>
           </div>
 
           <div className="image-story-grid">
             <figure className="image-story-card">
               <img
-                src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/The_Parliament_of_the_Republic_of_Uganda.jpg/1280px-The_Parliament_of_the_Republic_of_Uganda.jpg"
-                alt="Exterior entrance and signage of the Parliament of the Republic of Uganda"
-                width="1280"
-                height="764"
+                src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Kampala.JPG/960px-Kampala.JPG"
+                alt="Panoramic view over Kampala's central urban area and surrounding hills"
+                width="960"
+                height="640"
                 loading="lazy"
                 decoding="async"
               />
               <figcaption>
-                <strong>Parliament of the Republic of Uganda</strong>
-                <PhotoCredit author="DitektivUg" file="The Parliament of the Republic of Uganda.jpg" source={imageSources.parliament} />
+                <strong>Kampala cityscape</strong>
+                <PhotoCredit author="Vebjorl" file="Kampala.JPG" source={imageSources.kampala} />
               </figcaption>
             </figure>
 
             <figure className="image-story-card">
               <img
-                src="https://upload.wikimedia.org/wikipedia/commons/1/1b/Evening_sunset_at_Kisasi_Hill_in_Kampala%2C_Uganda_with_scattered-clouds.jpg"
-                alt="Sunset and cloud formations above Kampala viewed from Kisasi Hill"
-                width="2560"
-                height="1920"
+                src="https://upload.wikimedia.org/wikipedia/commons/4/47/Queen_Elizabeth_national_park.jpg"
+                alt="Open savannah landscape in Queen Elizabeth National Park, western Uganda"
+                width="1279"
+                height="720"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>
+                <strong>Queen Elizabeth National Park</strong>
+                <PhotoCredit author="Tumwinekenneth" file="Queen Elizabeth national park.jpg" source={imageSources.queenElizabeth} />
+              </figcaption>
+            </figure>
+
+            <figure className="image-story-card">
+              <img
+                src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Evening_sunset_at_Kisasi_Hill_in_Kampala%2C_Uganda_with_scattered-clouds.jpg/1280px-Evening_sunset_at_Kisasi_Hill_in_Kampala%2C_Uganda_with_scattered-clouds.jpg"
+                alt="Sunset over Kampala viewed from Kisasi Hill, with layered clouds"
+                width="1280"
+                height="960"
                 loading="lazy"
                 decoding="async"
               />
               <figcaption>
                 <strong>Kampala at sunset</strong>
-                <PhotoCredit author="Emma Oruk" file="Evening sunset at Kisasi Hill.jpg" source={imageSources.kampalaSunset} />
+                <PhotoCredit author="Emma Oruk" file="Evening sunset at Kisasi Hill.jpg" source={imageSources.sunset} />
               </figcaption>
             </figure>
           </div>
 
           <p className="image-policy-note">
-            These photographs are documentary context, not State House premises or official event photographs. For official event imagery, consult the
-            {" "}<a href="https://www.mediacentre.go.ug/gallery" target="_blank" rel="noopener noreferrer">Uganda Media Centre photo archive</a>.
-            Reuse of official archive imagery requires separate permission from the relevant rights holder.
+            These images are independently published photographs, not official press photography or evidence of government endorsement.
+            Each image is credited to its photographer and links to the original file record and CC BY-SA 4.0 licence.
+            The official Coat of Arms and National Flag are intentionally not reproduced in this independent concept.
           </p>
         </div>
       </section>
