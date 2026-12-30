@@ -12,7 +12,7 @@ const entryCards=[
 
 export function HomePage(){
  return <div className="home-page">
-  <section className="hero-band">\n   <HeroCrossfade slides={[]} />
+  <section className="hero-band">   <HeroCrossfade slides={[]} />
    <div className="container hero-grid">
     <div className="hero-copy">
      <span className="eyebrow eyebrow-light">THE REPUBLIC OF UGANDA · INDEPENDENT CONCEPT</span>
