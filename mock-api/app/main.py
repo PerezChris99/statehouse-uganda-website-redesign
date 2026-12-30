@@ -155,7 +155,7 @@ async def validation_error(request: Request, exc: RequestValidationError):
         }),
     )
 
-@app.exception_handler(HTTPException)
+@app.exception_handler(StarletteHTTPException)
 async def http_error(request: Request, exc: StarletteHTTPException):
     code = "NOT_FOUND" if exc.status_code == 404 else "HTTP_ERROR"
     message = "The requested demonstration resource does not exist." if exc.status_code == 404 else "The demonstration API could not complete this request."
