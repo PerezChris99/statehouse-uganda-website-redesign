@@ -22,8 +22,15 @@ export function App() {
   const underline = usePrefs((state) => state.underline);
 
   useEffect(() => {
+    usePrefs.persist.rehydrate();
+  }, []);
+
+  useEffect(() => {
     const root = document.documentElement;
     const media = window.matchMedia("(prefers-color-scheme: dark)");
+    const bootstrapPreference = root.dataset.themePreference;
+    const keepExplicitBootstrap = theme === "system"
+      && (bootstrapPreference === "light" || bootstrapPreference === "dark");
 
     const applyTheme = () => {
       const resolved = theme === "system" ? (media.matches ? "dark" : "light") : theme;
@@ -35,9 +42,13 @@ export function App() {
       );
     };
 
-    applyTheme();
-    media.addEventListener?.("change", applyTheme);
-    return () => media.removeEventListener?.("change", applyTheme);
+    if (!keepExplicitBootstrap) applyTheme();
+    const onSystemChange = () => {
+      if (!keepExplicitBootstrap) applyTheme();
+    };
+
+    media.addEventListener?.("change", onSystemChange);
+    return () => media.removeEventListener?.("change", onSystemChange);
   }, [theme]);
 
   useEffect(() => {
