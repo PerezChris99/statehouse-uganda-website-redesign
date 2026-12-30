@@ -14,24 +14,35 @@ const server = await createServer({
   appType: "custom"
 });
 
+const escapeHtml = (value) => String(value)
+  .replaceAll("&", "&amp;")
+  .replaceAll("<", "&lt;")
+  .replaceAll(">", "&gt;")
+  .replaceAll('"', "&quot;");
+
+function materializePattern(path) {
+  return path.replace(/:[A-Za-z0-9_]+/g, "__dynamic__");
+}
+
 try {
   await server.ssrLoadModule("/src/i18n.js");
-  const [{ App }, { staticRoutes }] = await Promise.all([
+  const [{ App }, { routeInventory, staticRoutes }] = await Promise.all([
     server.ssrLoadModule("/src/App.jsx"),
     server.ssrLoadModule("/src/routes.js")
   ]);
-  const origin = process.env.URL || process.env.DEPLOY_PRIME_URL || "";
-  const escapeHtml = (value) => String(value)
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;");
 
-  for (const route of staticRoutes) {
+  const origin = (process.env.URL || process.env.DEPLOY_PRIME_URL || "").replace(/\/$/, "");
+  const allRoutes = [
+    { path: "/", title: "Home", section: "Home", kind: "home" },
+    ...staticRoutes
+  ];
+
+  async function renderRoute(route, { canonical = true } = {}) {
+    const renderPath = materializePattern(route.path);
     const markup = renderToString(
       React.createElement(
         StaticRouter,
-        { location: route.path },
+        { location: renderPath },
         React.createElement(App)
       )
     );
@@ -49,19 +60,52 @@ try {
       '<meta name="description" content="' + escapeHtml(description) + '" />'
     );
 
-    if (origin) {
+    if (origin && canonical && !route.path.includes(":")) {
       const canonicalPath = route.path === "/" ? "/" : route.path;
-      const canonical = origin.replace(/\/$/, "") + canonicalPath;
-      html = html.replace("</head>", '<link rel="canonical" href="' + escapeHtml(canonical) + '" /></head>');
+      html = html.replace("</head>", '<link rel="canonical" href="' + escapeHtml(origin + canonicalPath) + '" /></head>');
     }
 
-    const relative = route.path === "/" ? "index.html" : join(route.path.slice(1), "index.html");
-    const target = join(output, relative);
+    const relativePath = route.path === "/" ? "index.html" : join(materializePattern(route.path).slice(1), "index.html");
+    const target = join(output, relativePath);
     await mkdir(dirname(target), { recursive: true });
     await writeFile(target, html, "utf8");
   }
 
-  console.log("Pre-rendered " + staticRoutes.length + " static routes for no-JavaScript first paint.");
+  for (const route of allRoutes) {
+    await renderRoute(route, { canonical: !route.path.includes(":") });
+  }
+
+  const notFoundMarkup = renderToString(
+    React.createElement(
+      StaticRouter,
+      { location: "/__not-found__" },
+      React.createElement(App)
+    )
+  );
+  const notFoundHtml = template
+    .replace("<!--app-html-->", notFoundMarkup)
+    .replace(/<title>[^<]*<\/title>/, "<title>Page not found | State House Uganda — Independent Concept</title>");
+  await writeFile(join(output, "404.html"), notFoundHtml, "utf8");
+
+  if (origin) {
+    const urls = allRoutes
+      .filter((route) => !route.path.includes(":"))
+      .map((route) => origin + (route.path === "/" ? "/" : route.path));
+    const xml = [
+      '<?xml version="1.0" encoding="UTF-8"?>',
+      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+      ...urls.map((url) => "  <url><loc>" + escapeHtml(url) + "</loc></url>"),
+      "</urlset>"
+    ].join("\n");
+    await writeFile(join(output, "sitemap.xml"), xml, "utf8");
+    await writeFile(
+      join(output, "robots.txt"),
+      "User-agent: *\nDisallow: /\nSitemap: " + origin + "/sitemap.xml\n",
+      "utf8"
+    );
+  }
+
+  console.log("Pre-rendered " + allRoutes.length + " route pages, dynamic templates and a 404 page.");
 } finally {
   await server.close();
 }

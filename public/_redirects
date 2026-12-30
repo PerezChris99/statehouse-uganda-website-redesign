@@ -1,2 +1,7 @@
-# Pre-rendered static routes are served as files. Dynamic content routes fall back to the React application.
-/* /index.html 200
+# Each dynamic route has a pre-rendered placeholder template. The browser location remains the original URL.
+# Existing static route files are served directly by Netlify before redirect evaluation.
+/the-state-house/past-presidents/*  /the-state-house/past-presidents/__dynamic__/index.html  200
+/the-government/assented-bills/*  /the-government/assented-bills/__dynamic__/index.html  200
+/presidential-initiatives/*  /presidential-initiatives/__dynamic__/index.html  200
+/media-centre/category/*  /media-centre/category/__dynamic__/index.html  200
+/media-centre/*/*  /media-centre/__dynamic__/__dynamic__/index.html  200
