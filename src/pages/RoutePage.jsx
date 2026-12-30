@@ -105,8 +105,13 @@ function GenericPage({route,search,params}){
   return <><PageIntro>{description}</PageIntro><div className="media-category-links"><Link to="/media-centre/news">News</Link><Link to="/media-centre/speeches">Speeches</Link><Link to="/media-centre/presidential-statements">Presidential Statements</Link><Link to="/media-centre/press-releases">Press Releases</Link><Link to="/media-centre/photos">Photos</Link><Link to="/media-centre/videos">Videos</Link></div><DemoCollection endpoint={endpoint} kind="media"/><div className="media-requirements"><h2>Publication requirements</h2><ul><li>By PPU attribution for news, speeches, statements and releases.</li><li>Original publication date and authoritative source URL.</li><li>Authentic media with caption, photographer credit and permission record.</li><li>Transcripts or captions for video and accessible alternatives.</li></ul></div></>;
  }
  if(route.kind==="collection"){
-  const endpoints={"/the-state-house/past-presidents":"/api/v1/past-presidents","/the-government/cabinet":"/api/v1/cabinet","/the-government/assented-bills":"/api/v1/assented-bills"};
-  return <><PageIntro>{description}</PageIntro><DemoCollection endpoint={endpoints[route.path]||"/api/v1/site"} kind="record"/><SourceState/></>;
+  const collections={
+   "/the-state-house/past-presidents":{endpoint:"/api/v1/past-presidents",kind:"pastPresidents"},
+   "/the-government/cabinet":{endpoint:"/api/v1/cabinet",kind:"cabinet"},
+   "/the-government/assented-bills":{endpoint:"/api/v1/assented-bills",kind:"bills"}
+  };
+  const collection=collections[route.path]||{endpoint:"/api/v1/site",kind:"record"};
+  return <><PageIntro>{description}</PageIntro><DemoCollection endpoint={collection.endpoint} kind={collection.kind}/><SourceState/></>;
  }
  if(route.kind==="document"){
   const documents={
