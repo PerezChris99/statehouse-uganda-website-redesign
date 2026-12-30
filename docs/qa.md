@@ -37,7 +37,7 @@
 | Playwright critical journeys | Not run | Browser checks have not run against a successful preview. |
 | axe-core audits | Not run | Browser runtime audit not run. |
 | Keyboard and screen-reader review | Not run | Requires browser/assistive-technology review. |
-| Contrast verification | Not run | Token choices were reviewed, but no measured per-pair contrast report exists. |
+| Theme token contrast estimates | Source-level calculation | Main text, muted text, links and primary button text exceed 4.5:1 in both palettes; control borders are approximately 3.30:1 (light) and 3.62:1 (dark) against their field backgrounds. These calculations do not replace browser-level WCAG review. |
 | Lighthouse / LCP / CLS / INP | Not run | No verified deployed preview. |
 | Dark/light mode on real devices | Not run | First-paint and persisted-state paths are implemented; OS changes, browser storage and viewport behaviour still require verification. |
 | Responsive overlap checks | Not run | CSS now reserves space for consent/accessibility controls; actual 320px, tablet and desktop browser checks remain necessary. |
