@@ -73,9 +73,10 @@ def test_rate_limit_uses_demo_error_envelope_and_retry_after(monkeypatch):
 
     api_module._rate_limit_buckets.clear()
     monkeypatch.setattr(api_module, "RATE_LIMIT_REQUESTS", 2)
-    first = client.get("/api/v1/site")
-    second = client.get("/api/v1/site")
-    limited = client.get("/api/v1/site")
+    headers = {"Origin": api_module.origins[0]}
+    first = client.get("/api/v1/site", headers=headers)
+    second = client.get("/api/v1/site", headers=headers)
+    limited = client.get("/api/v1/site", headers=headers)
     assert first.status_code == 200
     assert second.status_code == 200
     assert limited.status_code == 429
@@ -84,7 +85,7 @@ def test_rate_limit_uses_demo_error_envelope_and_retry_after(monkeypatch):
     assert int(limited.headers["retry-after"]) >= 1
     assert limited.headers["x-content-type-options"] == "nosniff"
     assert limited.headers["cache-control"] == "no-store"
-    assert api_module.origins[0] in limited.headers.get("access-control-allow-origin", api_module.origins[0])
+    assert limited.headers["access-control-allow-origin"] == api_module.origins[0]
     api_module._rate_limit_buckets.clear()
 
 def test_unmatched_api_routes_use_consistent_error_envelope():
