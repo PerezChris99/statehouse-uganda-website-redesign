@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Landmark, BookOpen, Newspaper, ShieldCheck } from "lucide-react";
 import { mandate,vision,mission,navigation,officialFacts,socialChannels } from "../content.js";
+import { HeroCrossfade } from "../components/media/HeroCrossfade.jsx";
 
 const entryCards=[
  {title:"The State House",description:"Mandate, history, administration and public information.",to:"/the-state-house",icon:Landmark},
@@ -11,7 +12,7 @@ const entryCards=[
 
 export function HomePage(){
  return <div className="home-page">
-  <section className="hero-band">
+  <section className="hero-band">\n   <HeroCrossfade slides={[]} />
    <div className="container hero-grid">
     <div className="hero-copy">
      <span className="eyebrow eyebrow-light">THE REPUBLIC OF UGANDA · INDEPENDENT CONCEPT</span>
