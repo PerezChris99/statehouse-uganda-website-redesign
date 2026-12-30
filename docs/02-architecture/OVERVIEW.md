@@ -1,41 +1,60 @@
-# Logical architecture
+# Application architecture
 
-## Status
+## Current implementation
 
-This document defines a logical target architecture. The repository does not yet contain an application implementation, framework selection, API or database. Those decisions require an architecture decision record before development.
+The first application slice is a static, multi-page website built with semantic HTML, shared CSS and a small vanilla JavaScript file for responsive navigation. It is designed to be read-only and deployable to a static host.
 
-## Logical components
+No API, database, CMS, user account, authentication or data-submission service is implemented. These capabilities are not needed by the approved concept scope.
+
+See [ADR-001 — Static frontend and no CI pipeline](ADR-001-STATIC-FRONTEND.md) for the technology decision.
+
+## Runtime flow
 
 ```mermaid
 flowchart TB
-    B[Public visitor] --> WEB[Web presentation layer]
-    WEB --> ROUTES[Navigation and page composition]
-    ROUTES --> CONTENT[Approved content catalogue]
-    CONTENT --> SOURCES[Source and rights metadata]
-    SOURCES --> RECORD[Published content record]
-    WEB --> ASSETS[Approved public assets]
-    RECORD --> WEB
-    WEB -. authorised outbound link .-> EXT[Official government source]
-    WEB -. no unapproved transaction .-> STOP[No citizen-service processing]
+    V[Visitor] --> HTML[Static HTML route]
+    HTML --> CSS[Shared responsive CSS]
+    HTML --> JS[Navigation enhancement]
+    HTML --> FACTS[Source-attributed content]
+    FACTS --> LINKS[Direct external source links]
+    LINKS --> GOV[Original institutional publisher]
+    GOV -->|Official record or service| V
 ```
+
+## Page inventory
+
+| Route | Purpose |
+|---|---|
+| `index.html` | Homepage and primary navigation |
+| `presidency.html` | Office of the President overview |
+| `state-house.html` | State House overview |
+| `public-records.html` | Official source directory |
+| `about-concept.html` | Independence statement and project boundaries |
+| `accessibility.html` | Accessibility target and verification limits |
+| `privacy.html` | Static-site privacy notice |
 
 ## Separation of concerns
 
-- **Presentation:** layout, navigation, interaction, responsive behaviour and accessibility.
-- **Content:** typed records with owner, status, source, publication and review dates.
-- **Governance:** editorial approval, legal review, source verification and rights checks.
-- **Security:** input boundaries, dependency controls, deployment configuration and incident handling.
-- **Operations:** monitoring, backups, retention, release management and rollback once a deployment model is selected.
+- **Presentation:** page markup and page-level content.
+- **Shared design:** typography, colour, responsive layout, focus and reduced-motion styles in `assets/css/site.css`.
+- **Interaction:** mobile navigation and current-year display in `assets/js/site.js`.
+- **Content governance:** source attribution and review policy in project documentation.
+- **External records:** authoritative content remains on the publisher's domain.
 
-## Architecture decisions still required
+## Security and privacy boundaries
 
-- Frontend framework and rendering model.
-- Whether content is build-time, file-backed or managed by a CMS.
-- API and persistence requirements, if any.
-- Authentication and authorisation, if any.
-- Hosting, CDN, DNS, TLS and environment strategy.
-- Analytics and telemetry policy.
-- Backup, recovery, retention and incident response.
-- Integration boundaries and formal authorisation.
+- No personal-data forms, logins, payment or booking features.
+- No third-party analytics or behavioural-tracking script.
+- No secrets or private API keys in client-side assets.
+- External links open in a separate tab with `noopener noreferrer`.
+- Hosting request logs and retention are determined by the eventual hosting provider and must be reviewed before deployment.
 
-Do not add a database, authentication system or data-collection form without a documented requirement and threat model.
+## Deliberately unresolved
+
+- Hosting provider, domain, DNS, TLS and deployment configuration.
+- Complete legacy URL inventory and redirects.
+- Approved institutional identity/media asset package.
+- CMS or API needs, should an authorised content workflow later be required.
+- Data-processing model, only if future scope genuinely requires it.
+
+Any change that adds data collection, dynamic services or official-system integration requires a separate architecture, privacy and threat-model decision.

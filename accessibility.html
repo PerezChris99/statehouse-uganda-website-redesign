@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102a22">
+  <meta name="description" content="Accessibility approach and WCAG 2.2 AA target for the independent Presidency and State House website concept.">
+  <title>Accessibility | Independent Uganda Concept</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/css/site.css">
+  <script src="./assets/js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="independent-bar">
+    <div class="wrap">
+      <p>Independent concept · Not the official State House website</p>
+      <a href="https://statehouse.go.ug/" target="_blank" rel="noopener noreferrer">Official State House site ↗</a>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./index.html" aria-label="Presidency and State House concept home">
+        <span class="brand-mark" aria-hidden="true">U</span>
+        <span class="brand-copy">
+          <strong>PRESIDENCY &amp; STATE HOUSE</strong>
+          <small>Uganda · independent concept</small>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-controls="primary-nav" aria-expanded="false">
+        <span>Menu</span><span aria-hidden="true">＋</span>
+      </button>
+      <nav class="site-nav" id="primary-nav" aria-label="Primary navigation">
+          <a href="./index.html">Home</a>
+          <a href="./presidency.html">Presidency</a>
+          <a href="./state-house.html">State House</a>
+          <a href="./public-records.html">Public records</a>
+          <a href="./about-concept.html">About concept</a>
+      </nav>
+      <a class="header-visit" href="https://statehouse.go.ug/" target="_blank" rel="noopener noreferrer">
+        Official website <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </header>
+  <main id="main-content">
+  <section class="wrap page-hero">
+    <p class="eyebrow">Project standard · 05</p>
+    <h1>Accessibility is <em>essential.</em></h1>
+    <p class="lead">The interface is designed against WCAG 2.2 Level AA as an acceptance target. This statement is not a certification or a claim of conformance.</p>
+  </section>
+  <div class="wrap page-body">
+    <article class="prose">
+      <h2>Design and implementation approach</h2>
+      <ul>
+        <li>Semantic page landmarks, meaningful headings and a skip-to-content link.</li>
+        <li>Keyboard-accessible navigation with a visible focus indicator.</li>
+        <li>Responsive layouts that reflow on narrow screens without requiring horizontal scrolling for ordinary text.</li>
+        <li>Support for reduced-motion preferences and high-contrast presentation modes.</li>
+        <li>Descriptive link text and text alternatives where images convey meaning.</li>
+        <li>Readable typography, adequate spacing and colour contrast considered throughout the interface.</li>
+      </ul>
+      <h2>Known verification limits</h2>
+      <p>Automated source checks do not establish WCAG conformance. A complete review still requires keyboard-only use, browser zoom and reflow checks, screen-reader testing, contrast measurement and evaluation on representative devices.</p>
+      <p>The target standard is <a href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener noreferrer">Web Content Accessibility Guidelines (WCAG) 2.2 ↗</a>.</p>
+      <h2>Report an accessibility barrier</h2>
+      <p>This demonstration has no contact form or data-submission endpoint. Accessibility feedback should be raised through the repository’s project issue process; do not submit personal or sensitive information.</p>
+    </article>
+    <aside class="side-card">
+      <small>Target standard</small>
+      <h3>WCAG 2.2 AA</h3>
+      <p>An implementation target that requires manual verification before any conformance statement can be made.</p>
+    </aside>
+  </div>
+</main>
+  <footer class="site-footer">
+    <div class="wrap footer-top">
+      <div class="footer-brand">
+        <strong>Public information, with clarity.</strong>
+        <p>An independent digital experience concept exploring how institutional information can be organised and presented with clearer provenance.</p>
+      </div>
+      <div class="footer-column">
+        <h2>Explore</h2>
+        <a href="./presidency.html">The Presidency</a>
+        <a href="./state-house.html">State House</a>
+        <a href="./public-records.html">Public records</a>
+        <a href="./about-concept.html">About this concept</a>
+      </div>
+      <div class="footer-column">
+        <h2>Project information</h2>
+        <a href="./accessibility.html">Accessibility</a>
+        <a href="./privacy.html">Privacy notice</a>
+        <a href="https://www.op.go.ug/about" target="_blank" rel="noopener noreferrer">Office of the President ↗</a>
+        <a href="https://www.mediacentre.go.ug/ministry/state-house" target="_blank" rel="noopener noreferrer">Uganda Media Centre ↗</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>© <span data-current-year>2026</span> Independent concept. No government affiliation or endorsement is claimed.</p>
+      <p>This is an independent concept, not the official State House website.</p>
+    </div>
+  </footer>
+</body>
+</html>

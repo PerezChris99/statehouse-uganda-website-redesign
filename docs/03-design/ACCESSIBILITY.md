@@ -1,37 +1,33 @@
-# Accessibility standard
+# Accessibility requirements
 
 ## Target
 
-Target WCAG 2.2 Level AA for the implemented interface. This is an acceptance target, not a claim of conformance. The repository currently has no running application to audit.
+The implemented interface targets WCAG 2.2 Level AA. This is an acceptance target, not a conformance claim. Automated source-level tests do not establish accessibility conformance.
 
-Reference: [W3C Web Content Accessibility Guidelines (WCAG) 2.2](https://www.w3.org/TR/WCAG22/).
+Reference: [W3C Web Content Accessibility Guidelines 2.2](https://www.w3.org/TR/WCAG22/).
 
-## Design and implementation requirements
+## Implemented patterns
 
-- Semantic HTML landmarks and a logical heading hierarchy.
-- Keyboard access to every interactive control.
-- Visible focus indicators and no keyboard traps.
-- Skip navigation to the main content.
-- Menus and dialogs with correct names, roles, states and keyboard behaviour.
-- Form controls with persistent labels, instructions and actionable errors if forms are ever approved.
-- Text and non-text contrast meeting the applicable WCAG success criteria.
-- Reflow at narrow viewport widths and support for browser zoom.
-- Text resizing without loss of content or functionality.
-- Reduced-motion support; no essential information conveyed only through animation.
-- Descriptive link names and alternative text for meaningful images.
-- Captions or transcripts for relevant audio/video content.
-- Language metadata that matches the actual content language.
-- Tables with appropriate headers and captions.
+- Semantic HTML landmarks and a page-level heading.
+- Skip-to-main-content link on every route.
+- Explicit document language and responsive viewport metadata.
+- Keyboard-operated mobile navigation with an announced expanded state.
+- Visible focus styling.
+- Responsive layouts for narrow viewports.
+- Reduced-motion preference handling.
+- Forced-colours support for high-contrast environments.
+- Descriptive text links and text-first information hierarchy.
 
-## Verification
+## Outstanding manual verification
 
-For each release candidate:
-1. Run automated checks on representative page templates.
-2. Complete keyboard-only journeys.
-3. Inspect at 320 CSS px and high zoom.
-4. Test screen-reader output on key journeys.
-5. Check text, controls, focus and non-text contrast.
-6. Review dynamic updates, menus, dialogs and validation errors.
-7. Record findings, affected routes, evidence and remediation in the issue register.
+- Keyboard-only review of all routes and viewport sizes.
+- Screen-reader review with representative desktop and mobile combinations.
+- Text and non-text contrast measurements.
+- Reflow and zoom review at 320 CSS pixels and high zoom.
+- Browser testing across current major engines.
+- Review of external-link announcements and navigation state.
+- A final audit of every page after visual/content changes.
 
-Automated scans are useful but do not establish WCAG conformance by themselves. Manual review is required.
+## Release rule
+
+Do not claim WCAG compliance or accessibility certification until manual testing and remediation are complete and documented against the exact release revision.
