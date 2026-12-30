@@ -9,7 +9,7 @@
   a { color: var(--sh-lake-blue); text-decoration: none; text-underline-offset: 4px; }
   a:hover { text-decoration: underline; }
   button { color: inherit; }
-  ::selection { background: var(--sh-flag-yellow); color: #111111; }
+  ::selection { background: var(--sh-flag-yellow); color: var(--sh-black); }
   :root[data-underline="yes"] a { text-decoration: underline; text-underline-offset: 3px; }
   input, select, textarea { color: var(--sh-ink); }
   [hidden] { display: none !important; }

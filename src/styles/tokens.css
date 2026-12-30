@@ -1,6 +1,9 @@
 @layer tokens {
   :root {
     color-scheme: light;
+    --sh-black: #000000;
+    --sh-white: #ffffff;
+    --sh-offwhite: #f7f3ea;
     --sh-ink: #111111;
     --sh-charcoal: #1e1e1e;
     --sh-ivory: #f7f3ea;
