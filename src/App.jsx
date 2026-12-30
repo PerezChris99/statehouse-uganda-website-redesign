@@ -16,7 +16,6 @@ function RouteEffects() {
 }
 
 export function App() {
-  const theme = usePrefs((state) => state.theme);
   const scale = usePrefs((state) => state.scale);
   const contrast = usePrefs((state) => state.contrast);
   const underline = usePrefs((state) => state.underline);
@@ -24,32 +23,6 @@ export function App() {
   useEffect(() => {
     usePrefs.persist.rehydrate();
   }, []);
-
-  useEffect(() => {
-    const root = document.documentElement;
-    const media = window.matchMedia("(prefers-color-scheme: dark)");
-    const bootstrapPreference = root.dataset.themePreference;
-    const keepExplicitBootstrap = theme === "system"
-      && (bootstrapPreference === "light" || bootstrapPreference === "dark");
-
-    const applyTheme = () => {
-      const resolved = theme === "system" ? (media.matches ? "dark" : "light") : theme;
-      root.dataset.theme = resolved;
-      root.dataset.themePreference = theme;
-      document.querySelector('meta[name="theme-color"]')?.setAttribute(
-        "content",
-        resolved === "dark" ? "#0e1711" : "#f7f6f1"
-      );
-    };
-
-    if (!keepExplicitBootstrap) applyTheme();
-    const onSystemChange = () => {
-      if (!keepExplicitBootstrap) applyTheme();
-    };
-
-    media.addEventListener?.("change", onSystemChange);
-    return () => media.removeEventListener?.("change", onSystemChange);
-  }, [theme]);
 
   useEffect(() => {
     const root = document.documentElement;
