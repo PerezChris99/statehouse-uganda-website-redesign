@@ -888,7 +888,7 @@
   }
   .page-header { position: relative; isolation: isolate; overflow: hidden; min-height: clamp(260px, 27vw, 360px); display: flex; align-items: center; }
   .page-header > .container { position: relative; z-index: 2; }
-  .page-header-photograph { position: absolute; z-index: -1; inset: 0 0 0 42%; overflow: hidden; }
+  .page-header-photograph { position: absolute; z-index: 0; inset: 0 0 0 42%; overflow: hidden; }
   .page-header-photograph::after { position: absolute; inset: 0; background: linear-gradient(90deg, #102b3e 0%, rgb(16 43 62 / 82%) 24%, rgb(16 43 62 / 28%) 100%), linear-gradient(0deg, rgb(8 24 36 / 25%), transparent 70%); content: ""; }
   .page-header-photograph img { width: 100%; height: 100%; object-fit: cover; object-position: center; opacity: .88; }
   .page-header h1, .page-header .page-lead, .page-header .eyebrow, .page-header .breadcrumbs { position: relative; z-index: 1; }
@@ -901,8 +901,8 @@
     cursor: pointer; transition: transform .2s ease, background-color .2s ease;
   }
   .back-to-top:hover { transform: translateY(-3px); background: #0b2130; }
-  .back-to-top svg:first-child { width: 39px; height: 43px; }
-  .back-to-top svg:last-child { position: absolute; right: 8px; bottom: 7px; padding: 2px; border-radius: 50%; background: #e4ca8b; color: #102b3e; }
+  .back-to-top-crane { width: 42px; height: 46px; object-fit: contain; object-position: 85% 35%; clip-path: inset(0 0 0 50%); transform: scale(1.8); }
+  .back-to-top > svg { position: absolute; right: 8px; bottom: 7px; padding: 2px; border-radius: 50%; background: #e4ca8b; color: #102b3e; }
   .back-to-top:focus-visible { outline: 3px solid #e4ca8b; outline-offset: 4px; }
   @media (max-width: 900px) {
     .mobile-navigation { position: fixed !important; inset: auto 0 0 !important; height: 0 !important; overflow: visible !important; pointer-events: none; }
@@ -912,9 +912,9 @@
     body { padding-bottom: 0 !important; }
     #root { padding-bottom: 0 !important; }
     .site-footer { margin-bottom: 0 !important; }
-    .demo-ribbon { margin-bottom: 0 !important; }
+    .demo-ribbon { display: none !important; margin-bottom: 0 !important; }
     .back-to-top { right: 14px; bottom: calc(88px + env(safe-area-inset-bottom, 0px)); width: 58px; height: 58px; }
-    .back-to-top svg:first-child { width: 34px; height: 38px; }
+    .back-to-top-crane { width: 38px; height: 42px; }
     .page-header { min-height: 245px; }
     .page-header-photograph { left: 24%; }
     .hero-slide-caption { right: 0 !important; bottom: 0 !important; max-width: min(270px, 72vw) !important; }
@@ -949,5 +949,39 @@
   @media (prefers-reduced-motion: reduce) {
     .back-to-top, .hero-water-link { transition: none !important; }
     .back-to-top:hover, .hero-water-link:hover { transform: none !important; }
+  }
+}
+
+@layer components {
+  .statehouse-crest {
+    width: clamp(48px, 4.5vw, 62px) !important;
+    height: clamp(56px, 5.2vw, 70px) !important;
+    object-fit: contain;
+    object-position: center;
+    flex: 0 0 auto;
+    filter: drop-shadow(0 2px 5px rgb(0 0 0 / 20%));
+  }
+  .page-header-credit {
+    position: absolute; z-index: 2; right: 0; bottom: 0;
+    max-width: min(48vw, 520px); margin: 0; padding: .42rem .75rem;
+    border: 1px solid rgb(255 255 255 / 25%); border-right: 0; border-bottom: 0;
+    border-radius: 12px 0 0 0; background: rgb(7 27 43 / 66%);
+    color: rgb(255 255 255 / 82%); font-size: .62rem; line-height: 1.4;
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  }
+  .page-header-credit a { color: #f0d99e; text-underline-offset: 2px; }
+  .back-to-top-crane {
+    width: 42px; height: 48px; object-fit: cover; object-position: 100% 25%;
+    clip-path: inset(0 0 0 48%);
+    transform: scale(1.8);
+  }
+  .back-to-top > svg { z-index: 2; }
+  @media (max-width: 900px) {
+    .page-header-credit { max-width: 76vw; font-size: .55rem; padding: .35rem .55rem; }
+    .back-to-top-crane { width: 38px; height: 42px; }
+  }
+  @media (max-width: 560px) {
+    .statehouse-crest { width: 34px !important; height: 44px !important; }
+    .page-header-credit { max-width: 84vw; }
   }
 }
