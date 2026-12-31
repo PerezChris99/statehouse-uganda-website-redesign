@@ -4,6 +4,7 @@ import { SiteShell } from "./components/shell/SiteShell.jsx";
 import { HomePage } from "./pages/HomePage.jsx";
 import { RoutePage } from "./pages/RoutePage.jsx";
 import { usePrefs } from "./store.js";
+import { InstitutionalMotion } from "./components/motion/InstitutionalMotion.jsx";
 
 function RouteEffects() {
   const location = useLocation();
@@ -36,6 +37,7 @@ export function App() {
   return (
     <SiteShell>
       <RouteEffects />
+      <InstitutionalMotion />
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="*" element={<RoutePage />} />
