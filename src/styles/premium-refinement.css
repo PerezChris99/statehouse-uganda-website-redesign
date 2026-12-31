@@ -1496,8 +1496,8 @@
     padding: 0 !important;
     border: 0 !important;
     border-radius: 0 !important;
-    background: rgb(16 43 62 / 94%) !important;
-    background-color: rgb(16 43 62 / 94%) !important;
+    background: #102b3e !important;
+    background-color: #102b3e !important;
     background-image: none !important;
     box-shadow: none !important;
     -webkit-backdrop-filter: blur(14px) saturate(130%) !important;
@@ -1574,8 +1574,8 @@
     }
 
     html body .site-header {
-      background: rgb(16 43 62 / 94%) !important;
-      background-color: rgb(16 43 62 / 94%) !important;
+      background: #102b3e !important;
+      background-color: #102b3e !important;
       background-image: none !important;
       -webkit-backdrop-filter: blur(14px) saturate(130%) !important;
       backdrop-filter: blur(14px) saturate(130%) !important;
