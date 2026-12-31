@@ -122,3 +122,11 @@ Findings are kept open until the fix is in the branch and the required re-audit 
 - **Root cause:** The scroll-linked implementation was gated to viewports at or below 900px and wrote a mobile-only CSS variable. Desktop hero images had only a slow zoom on slide activation; they did not respond to page scrolling. The existing CSS scroll-timeline rules target editorial image classes, not the homepage carousel image class.
 - **Fix:** Generalized the requestAnimationFrame scroll handler to all viewport widths. Desktop uses an 88px displacement cap and slightly higher sensitivity; mobile retains its 54px cap. Both use the same hero parallax variable and an oversized image crop to avoid exposing edges. Global motion pause and OS reduced-motion remain respected.
 - **Re-audit:** Added a regression test for desktop scroll updates and displacement bounds. Build/automated test execution and visual checks at desktop sizes remain required before closing.
+
+
+## APP-020 — Primary overview tiles became long single-column cards on mobile
+
+- **Priority:** P1
+- **Root cause:** The final `premium-refinement.css` mobile query explicitly changed the Presidency, State House, Administration and related record grids to one column at widths up to 760px. This overrode the earlier two-column tablet rules. Additional shared grid rules also collapsed at 620px and 580px.
+- **Fix:** Added a final responsive override layer. Institutional overview and suitable feature/card grids now remain two-up from 341px through 760px, with one-column fallback at 340px and below. Long-form content, FAQs, legal pages, timelines and sitemap layouts remain intentionally stacked. Table wrappers retain contained horizontal scrolling.
+- **Re-audit:** Added a Playwright route-wide viewport matrix covering all static route definitions, representative parameter routes and 320/360/375/390/430/768/820/1024/1280/1440px widths. The test suite and local lint/build commands have not been executed in this editing session; preview build and browser-matrix results must be recorded before claiming full device verification.

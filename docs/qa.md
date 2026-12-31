@@ -260,3 +260,13 @@ Verification remains: Vitest, ESLint, Stylelint, Playwright, axe, Lighthouse and
 - Desktop movement is capped at 88px; mobile remains capped at 54px. Updates are frame-coalesced through `requestAnimationFrame` and cleared when motion is paused, the OS requests reduced motion, or the document is not visible.
 - Updated the hero image transform for both viewport families and removed the long transform transition that made scroll-linked movement lag behind the page.
 - Added a regression test for desktop scroll movement and the desktop displacement cap. Tests have not yet been executed in this environment; deployment preview and browser visual verification remain outstanding.
+
+
+## Responsive overview grid correction — 31 December 2026
+
+- Source audit found the root cause in the late `premium-refinement.css` breakpoint: primary overview card grids were explicitly reset to one column below 760px, despite earlier two-column rules.
+- Added the final responsive stylesheet after the existing refinements so the route-aware mobile grid declarations take precedence.
+- Institutional overview tiles and suitable feature/collection grids remain two columns from 341px to 760px. At 320px and narrower they intentionally use one column to preserve usable card widths.
+- Long-form reading pages, FAQs, sitemap, timelines and the constitutional atlas retain their deliberate reading order. Tables remain horizontally scrollable inside their own wrappers and must not expand the page.
+- Added `tests/e2e/responsive-audit.spec.js` to exercise every static route and representative dynamic route at 10 viewport widths, checking document width and visible element bounds. A separate assertion checks the three primary overview grids at 390px and 320px.
+- Verification limitation: the GitHub-connected editing session did not include a local Node project checkout or dependency runtime. Vitest, ESLint, Stylelint and Playwright were not run here. Netlify preview build status and browser/device visual verification remain separate checks; no 100% device pass is claimed.

@@ -1,0 +1,153 @@
+@layer components {
+  /*
+   * Responsive corrections for the shared institutional page system.
+   * Keep overview tiles compact on normal phone widths; preserve single-column
+   * reading layouts for long-form content and very narrow viewports.
+   */
+  .route-layout,
+  .route-content,
+  .route-aside,
+  .route-content > *,
+  .institution-card-grid,
+  .institution-card,
+  .feature-grid,
+  .feature-card,
+  .record-list,
+  .record-card,
+  .document-grid,
+  .document-card,
+  .gallery-grid,
+  .gallery-grid > *,
+  .image-story-grid,
+  .image-story-card,
+  .faq-list,
+  .sitemap-grid,
+  .sitemap-grid > * {
+    min-width: 0;
+  }
+
+  .route-content img,
+  .route-content video,
+  .route-content iframe,
+  .route-content canvas,
+  .route-content svg {
+    max-width: 100%;
+  }
+
+  .route-content a,
+  .route-content p,
+  .route-content li,
+  .route-content dd,
+  .route-content th,
+  .route-content td {
+    overflow-wrap: anywhere;
+  }
+
+  .table-scroll,
+  .table-wrap,
+  .table-responsive,
+  .route-content .table-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  @media (max-width: 760px) {
+    /*
+     * These route selectors deliberately match the specificity of the
+     * route-specific desktop declarations in premium-refinement.css.
+     * Because this sheet is imported last, two columns win at phone/tablet
+     * widths instead of the earlier one-column override.
+     */
+    .route-content[data-route] .institution-card-grid,
+    .route-content[data-route="/the-government/cabinet"] .record-list,
+    .route-content[data-route="/the-government/assented-bills"] .record-list,
+    .route-content[data-route="/presidential-initiatives"] .record-list,
+    .route-content[data-route="/national-priorities"] .record-list,
+    .feature-grid,
+    .directory-links,
+    .access-grid,
+    .access-card-grid,
+    .direction-grid,
+    .document-shortcuts,
+    .constitutional-reference-grid,
+    .image-story-grid,
+    .gallery-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: stretch;
+      min-width: 0;
+    }
+
+    .institution-card,
+    .feature-card,
+    .record-card,
+    .document-card,
+    .gallery-grid > *,
+    .image-story-card {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .institution-card {
+      padding: clamp(.85rem, 3vw, 1.05rem);
+    }
+
+    .institution-card h3 {
+      font-size: clamp(1rem, 3.6vw, 1.18rem);
+      line-height: 1.22;
+      overflow-wrap: anywhere;
+    }
+
+    .institution-card p {
+      font-size: .88rem;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    .document-filters {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .document-filters > label:first-child {
+      grid-column: 1 / -1;
+    }
+
+    .document-card-actions .button,
+    .document-open-button {
+      width: 100%;
+      max-width: 100%;
+      justify-content: center;
+      text-align: center;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  @media (max-width: 340px) {
+    .route-content[data-route] .institution-card-grid,
+    .route-content[data-route="/the-government/cabinet"] .record-list,
+    .route-content[data-route="/the-government/assented-bills"] .record-list,
+    .route-content[data-route="/presidential-initiatives"] .record-list,
+    .route-content[data-route="/national-priorities"] .record-list,
+    .feature-grid,
+    .directory-links,
+    .access-grid,
+    .access-card-grid,
+    .direction-grid,
+    .document-shortcuts,
+    .constitutional-reference-grid,
+    .image-story-grid,
+    .gallery-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .document-filters {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .document-filters > label:first-child {
+      grid-column: auto;
+    }
+  }
+}
