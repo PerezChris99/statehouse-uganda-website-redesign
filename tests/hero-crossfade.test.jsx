@@ -155,6 +155,46 @@ describe("State House hero slideshow", () => {
     expect(container.querySelector(".hero-carousel")).toHaveAttribute("data-active-index", "3");
   });
 
+  it("applies scroll-linked hero parallax on desktop and updates it as the page scrolls", () => {
+    allowMotion();
+    Object.defineProperty(document, "visibilityState", { configurable: true, value: "visible" });
+    Object.defineProperty(window, "innerHeight", { configurable: true, value: 800 });
+
+    let queuedFrame;
+    vi.spyOn(window, "requestAnimationFrame").mockImplementation((callback) => {
+      queuedFrame = callback;
+      return 1;
+    });
+    vi.spyOn(window, "cancelAnimationFrame").mockImplementation(() => {});
+
+    const { container } = render(<HeroCrossfade slides={slides} />);
+    const carousel = container.querySelector(".hero-carousel");
+    const image = container.querySelector(".hero-slide-image");
+    let top = 300;
+    vi.spyOn(carousel, "getBoundingClientRect").mockImplementation(() => ({
+      top,
+      bottom: top + 500,
+      left: 0,
+      right: 1200,
+      width: 1200,
+      height: 500,
+      x: 0,
+      y: top,
+      toJSON: () => ({})
+    }));
+
+    act(() => { queuedFrame?.(0); });
+    const initialOffset = image.style.getPropertyValue("--hero-parallax-y");
+    expect(initialOffset).toBe("-24.00px");
+
+    top = 2000;
+    act(() => {
+      window.dispatchEvent(new Event("scroll"));
+      queuedFrame?.(16);
+    });
+    expect(image.style.getPropertyValue("--hero-parallax-y")).toBe("-88.00px");
+  });
+
   it("keeps the image sequence paused when the global motion preference is enabled", () => {
     allowMotion();
     vi.useFakeTimers();
