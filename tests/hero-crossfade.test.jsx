@@ -18,16 +18,19 @@ const slides = Array.from({ length: 7 }, (_, index) => ({
 }));
 
 const STORAGE_KEY = "statehouse-hero-cycle-anchor-v1";
+let preloadedImages = [];
 
 afterEach(() => {
   cleanup();
   localStorage.clear();
   usePrefs.setState({ pauseMotion: false });
   vi.restoreAllMocks();
+  vi.unstubAllGlobals();
   vi.useRealTimers();
+  preloadedImages = [];
 });
 
-function allowMotion() {
+function allowMotion({ autoLoadImages = true } = {}) {
   Object.defineProperty(window, "matchMedia", {
     configurable: true,
     value: vi.fn().mockImplementation(() => ({
@@ -36,10 +39,31 @@ function allowMotion() {
       removeEventListener: vi.fn()
     }))
   });
+
+  class MockImage {
+    constructor() {
+      this.onload = null;
+      this.onerror = null;
+      this.complete = false;
+      this.naturalWidth = 0;
+      preloadedImages.push(this);
+    }
+    set src(value) {
+      this._src = value;
+      if (autoLoadImages) {
+        this.complete = true;
+        this.naturalWidth = 1600;
+        this.onload?.();
+      }
+    }
+    get src() { return this._src; }
+    decode() { return Promise.resolve(); }
+  }
+  vi.stubGlobal("Image", MockImage);
 }
 
 describe("seven-image State House hero slideshow", () => {
-  it("renders seven approved State House and presidential photographs without manual carousel controls", () => {
+  it("renders seven approved photographs, with only the active and next image requested", () => {
     allowMotion();
     const { container } = render(<HeroCrossfade slides={slides} />);
 
@@ -54,30 +78,64 @@ describe("seven-image State House hero slideshow", () => {
     expect(images[0].getAttribute("src")).toBe(slides[0].url);
     expect(images[1].getAttribute("src")).toBe(slides[1].url);
     expect(images.slice(2).every((image) => !image.hasAttribute("src"))).toBe(true);
+    expect(images[0]).toHaveAttribute("loading", "eager");
+    expect(images[1]).toHaveAttribute("loading", "eager");
     expect(container.querySelector(".hero-carousel")).toHaveAttribute("data-active-index", "0");
   });
 
-  it("advances on the five-second wall-clock boundary", () => {
+  it("advances on the five-second wall-clock boundary once the next image is decoded", async () => {
     allowMotion();
     vi.useFakeTimers();
     localStorage.setItem(STORAGE_KEY, String(Date.now()));
     Object.defineProperty(document, "visibilityState", { configurable: true, value: "visible" });
     const { container } = render(<HeroCrossfade slides={slides} />);
 
-    act(() => { vi.advanceTimersByTime(5020); });
+    await act(async () => {
+      vi.advanceTimersByTime(5020);
+      await Promise.resolve();
+      await Promise.resolve();
+    });
     expect(container.querySelector(".hero-carousel")).toHaveAttribute("data-active-index", "1");
   });
 
-  it("restores the correct slide from the persisted cycle anchor after a page reload", () => {
+  it("keeps the current slide visible until the next photograph finishes loading", async () => {
+    allowMotion({ autoLoadImages: false });
+    vi.useFakeTimers();
+    localStorage.setItem(STORAGE_KEY, String(Date.now()));
+    Object.defineProperty(document, "visibilityState", { configurable: true, value: "visible" });
+    const { container } = render(<HeroCrossfade slides={slides} />);
+
+    await act(async () => {
+      vi.advanceTimersByTime(5200);
+      await Promise.resolve();
+    });
+    expect(container.querySelector(".hero-carousel")).toHaveAttribute("data-active-index", "0");
+
+    const nextImage = preloadedImages.find((image) => image.src === slides[1].url);
+    expect(nextImage).toBeDefined();
+    await act(async () => {
+      nextImage.complete = true;
+      nextImage.naturalWidth = 1600;
+      nextImage.onload?.();
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+    expect(container.querySelector(".hero-carousel")).toHaveAttribute("data-active-index", "1");
+  });
+
+  it("restores the current wall-clock slide after a page reload", async () => {
     allowMotion();
     vi.useFakeTimers();
     localStorage.setItem(STORAGE_KEY, String(Date.now() - 16000));
     Object.defineProperty(document, "visibilityState", { configurable: true, value: "visible" });
     const { container } = render(<HeroCrossfade slides={slides} />);
 
+    await act(async () => {
+      await Promise.resolve();
+      await Promise.resolve();
+    });
     expect(container.querySelector(".hero-carousel")).toHaveAttribute("data-active-index", "3");
   });
-
 
   it("keeps the image sequence paused when the global motion preference is enabled", () => {
     allowMotion();
