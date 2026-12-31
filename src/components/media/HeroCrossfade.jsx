@@ -37,7 +37,11 @@ export function HeroCrossfade({ slides = [] }) {
     if (observer && target) observer.observe(target);
     else setIsVisible(true);
 
-    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const motionQuery = window.matchMedia?.("(prefers-reduced-motion: reduce)") || {
+      matches: true,
+      addEventListener: () => {},
+      removeEventListener: () => {}
+    };
     const updateMotion = () => setReducedMotion(motionQuery.matches);
     const updateVisibility = () => setPageVisible(document.visibilityState === "visible");
 
