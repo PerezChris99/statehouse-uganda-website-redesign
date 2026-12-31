@@ -16,7 +16,7 @@ function SourcePanel({ title = "Official source", href = officialStateHouse, lab
       <span className="eyebrow">SOURCE RECORD</span>
       <strong>{title}</strong>
       <p>Content is summarised for this independent concept. The original publisher remains the authoritative record.</p>
-      <a href={href} target="_blank" rel="noopener noreferrer">{label} ↗</a>
+      <a className="button button-primary official-source-button" href={href} target="_blank" rel="noopener noreferrer">{label} ↗</a>
       <small>Source checked 31 December 2026 · Verify current information at the publisher.</small>
     </aside>
   );

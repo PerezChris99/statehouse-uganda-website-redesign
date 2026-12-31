@@ -47,7 +47,7 @@ High-contrast, text-size and link-underline preferences remain available. The in
 
 The homepage uses distinct, content-led sections: full-bleed photographic hero; primary information directory; institutional mandate and vision/mission; source-linked PPU publications; national direction; public documents and verified contact information.
 
-The hero copy is centred in a full-width editorial composition. Each supporting sentence occupies its own line. The hero uses exactly ten approved photographs and crossfades every seven seconds when motion is allowed. There are no visible play controls, slide dots, arrows or image counter. A persistent “Pause image and parallax motion” preference is available in the global accessibility panel. Each active image retains alternative text, photographer, source and licence attribution.
+The hero copy is centred in a full-width editorial composition. Each supporting sentence occupies its own line. The hero uses seven approved State House and presidential-activity photographs and crossfades every five seconds when motion is allowed. There are no visible play controls, slide dots, arrows or image counter. The global motion preference and reduced-motion setting remain respected. Each active image retains alternative text, publisher/photographer, source and licence attribution.
 
 Automatic changes pause when the visitor requests reduced motion, the tab is hidden, the hero is outside the viewport, the pointer is over the hero, keyboard focus enters the carousel or the global motion pause is enabled. Only the active and adjacent image elements are requested. On desktop, the current hero photograph uses fixed background attachment so it appears stationary while the page moves over it. On smaller screens, a semantic image remains visible and uses a more restrained scroll-linked transform. Article, gallery, Cabinet and other editorial images share the progressive CSS scroll-timeline effect. Unsupported browsers retain standard image rendering. The feature never alters page scroll position and is disabled by both the global pause setting and reduced-motion preferences.
 
@@ -108,8 +108,18 @@ The homepage hero links use a translucent water-glass treatment with a refractiv
 
 The desktop masthead and primary navigation are composed as one continuous institutional surface. The palette blends deep blue/teal, ink, warm stone and restrained gold with a small red accent reserved for emphasis. Avoid generic neon gradients, oversized pill controls and repeated card grids. Use editorial hierarchy, asymmetric compositions, source-led information and whitespace to distinguish page categories.
 
-The homepage slideshow contains ten source-attributed Wikimedia Commons images. Its current slide is derived from a persisted localStorage cycle anchor at a five-second interval; the slide sequence therefore remains continuous across refreshes and browser restarts. Accessible controls provide previous/next, pause/resume and direct slide selection. Respect reduced-motion and global motion preferences.
+The homepage slideshow contains seven source-attributed Wikimedia Commons images selected for State House and presidential context. Its current slide is derived from a persisted localStorage cycle anchor at a five-second interval; the sequence remains continuous across refreshes and browser restarts. No slide counter, dots or manual carousel controls are displayed. Respect reduced-motion and global motion preferences.
 
 The footer uses a dark institutional surface, grouped navigation, source/contact references, legal routes and a "Designed by Perez" link that opens in a new tab. The portfolio URL is not printed in the footer.
 
 Small-screen layout retains the fixed iPhone-style bottom dock and safe-area spacing. Use fluid grids, min-width:0, responsive tables, wrapping long URLs, single-column form layouts and reduced-motion/forced-colour fallbacks. Visual verification is still required at real device widths before describing the site as fully responsive or accessible.
+
+## Institutional blue and State House hero imagery — 31 December 2026
+
+The primary blue is the exact deep blue used by the homepage Institution / mandate section: #102B3E. Do not introduce brighter generic blues for navigation, primary links or document actions. Official-source buttons use this blue with white type and a restrained gold lower rule.
+
+The homepage hero is limited to State House Nakasero photographs, documented official/presidential activity at State House Entebbe, and the Uganda-hosted Third South Summit. The source metadata in src/data/heroSlides.js records author, source, licence and contextual date. The Nakasero images are Wikimedia Commons files delivered at 2,560px wide from original 7,936–8,256px photographs under CC BY-SA 4.0. The activity photographs are CC0 1.0 and GODL-India; the summit image is CC BY 4.0 from the President's Office, Maldives. Keep source links and licence links visible in the hero caption, and do not imply that community or foreign-government images are official State House/PPU assets.
+
+Hero content backing uses a radial, feathered glass effect without a rectangular outline. Do not show the slide dots or slide counter. Hero CTAs remain on their existing water-glass treatment.
+
+Search opens through a body-level portal and overlays the page rather than occupying layout space. The desktop footer uses fixed category columns across the full container width; fewer columns are permitted only at tablet and phone breakpoints.

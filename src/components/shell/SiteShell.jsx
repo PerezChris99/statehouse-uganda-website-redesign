@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Search, X, ChevronDown, Home, Users, Landmark, Building2, MoreHorizontal, ArrowUpRight } from "lucide-react";
@@ -34,8 +35,8 @@ function SearchDialog({ open, onClose }) {
     }
   };
 
-  return (
-    <div className="search-overlay" role="presentation" onMouseDown={(event) => {
+  return createPortal(
+    <div className="search-overlay" data-search-overlay role="presentation" onMouseDown={(event) => {
       if (event.target === event.currentTarget) onClose();
     }}>
       <section className="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-dialog-title" onKeyDown={trapFocus}>
@@ -60,6 +61,7 @@ function SearchDialog({ open, onClose }) {
         </div>
       </section>
     </div>
+    , document.body
   );
 }
 
@@ -283,46 +285,77 @@ function Footer() {
   return (
     <footer className="site-footer">
       <div className="container footer-grid">
-        <section className="footer-intro">
-          <span className="footer-kicker">INDEPENDENT DIGITAL EXPERIENCE CONCEPT</span>
+        <section className="footer-brand">
+          <span className="footer-kicker">INDEPENDENT CONCEPT</span>
           <h2>State House</h2>
-          <p>Demonstration only — not the official State House website or a government service.</p>
+          <p>Demonstration only. Not the official State House website or a government service.</p>
         </section>
-        <nav className="footer-column" aria-label="Institutional links">
-          <h3>Institutions</h3>
-          <Link to="/the-government/institutional-atlas">Institutional Atlas</Link>
-          <Link to="/the-state-house/overview">State House</Link>
-          <Link to="/the-president">President</Link>
-          <Link to="/the-vice-president">Vice President</Link>
-          <Link to="/the-first-lady">First Lady</Link>
-          <Link to="/the-government">Government</Link>
+        <nav className="footer-column" aria-label="Presidency and State House">
+          <h3>Presidency &amp; State House</h3>
+          <Link to="/the-presidency">The Presidency</Link>
+          <Link to="/the-president">The President</Link>
+          <Link to="/the-vice-president">The Vice President</Link>
+          <Link to="/the-first-lady">The First Lady</Link>
+          <Link to="/the-state-house">State House</Link>
+          <Link to="/the-state-house/history">History</Link>
+          <Link to="/the-state-house/administration">Administration</Link>
+          <Link to="/the-state-house/past-presidents">Past Presidents</Link>
         </nav>
-        <nav className="footer-column" aria-label="Public information links">
-          <h3>Public information</h3>
-          <Link to="/public-information/documents">Documents</Link>
-          <Link to="/national-priorities">Priorities</Link>
-          <Link to="/presidential-initiatives">Initiatives</Link>
+        <nav className="footer-column" aria-label="Government and institutions">
+          <h3>Government &amp; Institutions</h3>
+          <Link to="/the-government">Government</Link>
+          <Link to="/the-government/institutional-atlas">Institutional Atlas</Link>
+          <Link to="/the-government/cabinet">Cabinet</Link>
+          <Link to="/the-government/constitution">Constitution</Link>
+          <Link to="/the-government/executive">Executive</Link>
+          <Link to="/the-government/judiciary">Judiciary</Link>
+          <Link to="/the-government/legislature">Legislature</Link>
+          <Link to="/the-government/assented-bills">Assented Bills</Link>
+        </nav>
+        <nav className="footer-column" aria-label="National direction and media">
+          <h3>National Direction &amp; Media</h3>
+          <Link to="/national-priorities">National Priorities</Link>
+          <Link to="/presidential-initiatives">Presidential Initiatives</Link>
           <Link to="/media-centre">Media Centre</Link>
+          <Link to="/media-centre/news">News</Link>
+          <Link to="/media-centre/speeches">Speeches</Link>
+          <Link to="/media-centre/press-releases">Press Releases</Link>
+          <Link to="/media-centre/photos">Photographs</Link>
+          <Link to="/media-centre/videos">Videos</Link>
+        </nav>
+        <nav className="footer-column" aria-label="Public information and guidance">
+          <h3>Public Information</h3>
+          <Link to="/public-information">Public Information</Link>
+          <Link to="/public-information/documents">Public Documents</Link>
           <Link to="/client-charter">Client Charter</Link>
-          <Link to="/service-delivery-standards">Service Standards</Link>
+          <Link to="/service-delivery-standards">Service Delivery Standards</Link>
+          <Link to="/strategic-development-plan">Strategic Development Plan</Link>
+          <Link to="/contact-us">Contact</Link>
+          <Link to="/contact-us/protocol">Protocol</Link>
+          <Link to="/state-house-anti-corruption-unit">Anti-Corruption Unit</Link>
+          <Link to="/faqs">FAQs</Link>
+          <Link to="/sitemap">Site map</Link>
         </nav>
         <section className="footer-column footer-contact">
-          <h3>Official contact details · verify with publisher</h3>
+          <h3>Contact &amp; References</h3>
           {officialFacts.map((fact) => <p key={fact.label}><strong>{fact.label}:</strong> {fact.href ? <a href={fact.href}>{fact.value}</a> : fact.value}</p>)}
-          <h3 className="social-heading">Official references &amp; social channels</h3>
           <a href="https://www.vicepresident.go.ug/national-symbols/" target="_blank" rel="noopener noreferrer">National symbols</a>
           <a href="https://www.mediacentre.go.ug/gallery" target="_blank" rel="noopener noreferrer">Media archive</a>
-          <p>{socialChannels.join(" · ")}</p>
+          <p className="footer-social-note">Channels listed by the State House source: {socialChannels.join(" · ")}</p>
         </section>
       </div>
-      <div className="footer-legal"><div className="container footer-legal-inner">
-        <span>Independent concept · Demonstration only</span>
-        <nav aria-label="Legal links">
-          <Link to="/legal/privacy">Privacy</Link><Link to="/legal/terms">Terms</Link><Link to="/legal/cookies">Cookies</Link>
-          <Link to="/legal/accessibility">Accessibility</Link><Link to="/legal/verify-official-site">Verify official site</Link><Link to="/sitemap">Sitemap</Link>
-        </nav>
-        <a className="footer-designed-by" href="https://kweeziperez.com" target="_blank" rel="noopener noreferrer">Designed by Perez</a>
-      </div></div>
+      <div className="footer-legal">
+        <div className="container footer-legal-inner">
+          <span>Independent concept · Demonstration only</span>
+          <nav aria-label="Legal links">
+            <Link to="/legal/privacy">Privacy</Link><Link to="/legal/terms">Terms</Link><Link to="/legal/cookies">Cookies</Link>
+            <Link to="/legal/accessibility">Accessibility</Link><Link to="/legal/data-protection">Data protection</Link>
+            <Link to="/legal/copyright">Copyright</Link><Link to="/legal/disclaimer">Disclaimer</Link>
+            <Link to="/legal/verify-official-site">Verify official site</Link>
+          </nav>
+          <a className="footer-designed-by" href="https://kweeziperez.com" target="_blank" rel="noopener noreferrer">Designed by Perez</a>
+        </div>
+      </div>
     </footer>
   );
 }
