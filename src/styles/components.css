@@ -1880,3 +1880,6 @@
     .hero-carousel-slide, .access-card, .button { transition: none !important; }
   }
 }
+
+/* Keep active-slide attribution links clickable while inactive slides remain inert. */
+.home-hero .hero-carousel-slide.is-active .hero-slide-caption { pointer-events: auto; }
