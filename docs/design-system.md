@@ -7,9 +7,11 @@ The visual language is editorial and institutional: quiet confidence, discipline
 The interface uses a warm ivory canvas, off-white paper surfaces, near-black typography, a deep red accent and a small amount of warm yellow. Red and yellow are interface accents only. This is not an official identity system and must not be presented as a literal reproduction of the National Flag.
 
 Avoid:
-- Generic gradients, neon glows and glassmorphism.
+- Generic gradients, neon glows and indiscriminate glass effects on every surface.
 - Excessive rounded cards, floating pills, decorative icon grids and gratuitous shadows.
-- Animated counters, scroll-jacking, parallax that moves page content, and motion that competes with reading.
+- Scroll-jacking, exaggerated parallax, or motion that competes with reading.
+
+Glassmorphism is used selectively: a translucent dark panel over the photographic hero, lightly frosted navigation and overlays, and low-opacity reading surfaces. Keep text contrast stable. High-contrast, reduced-transparency and reduced-motion settings must remain usable.
 - Repeated labels, filler copy, fake data, stock imagery presented as official media, and decorative components without a clear information purpose.
 
 ## Colour system
@@ -45,9 +47,9 @@ High-contrast, text-size and link-underline preferences remain available. The in
 
 The homepage uses distinct, content-led sections: full-bleed photographic hero; primary information directory; institutional mandate and vision/mission; source-linked PPU publications; national direction; public documents and verified contact information.
 
-The hero slideshow has exactly ten approved photographs. It advances every seven seconds when motion is allowed and provides pause/resume plus direct slide selection. Previous/next arrows and the numeric slide counter are intentionally absent. Each active image retains alternative text, photographer, source and licence attribution.
+The hero copy is centred in a full-width editorial composition. Each supporting sentence occupies its own line. The hero uses exactly ten approved photographs and crossfades every seven seconds when motion is allowed. There are no visible play controls, slide dots, arrows or image counter. A persistent “Pause image and parallax motion” preference is available in the global accessibility panel. Each active image retains alternative text, photographer, source and licence attribution.
 
-The slideshow stops or pauses when reduced motion is requested, the tab is hidden, the hero is outside the viewport, the pointer is over the hero, or keyboard focus enters the controls. Only the active and adjacent images are requested. The scroll parallax is progressive enhancement using CSS scroll-driven animations; browsers without support retain a static hero. It changes the image transform, not scroll position or page content, and is disabled for reduced-motion preferences.
+Automatic changes pause when the visitor requests reduced motion, the tab is hidden, the hero is outside the viewport, the pointer is over the hero, keyboard focus enters the carousel or the global motion pause is enabled. Only the active and adjacent image elements are requested. On desktop, the current hero photograph uses fixed background attachment so it appears stationary while the page moves over it. On smaller screens, a semantic image remains visible and uses a more restrained scroll-linked transform. Article, gallery, Cabinet and other editorial images share the progressive CSS scroll-timeline effect. Unsupported browsers retain standard image rendering. The feature never alters page scroll position and is disabled by both the global pause setting and reduced-motion preferences.
 
 ## Viewport and responsive rules
 
@@ -62,9 +64,9 @@ The slideshow stops or pauses when reduced motion is requested, the tab is hidde
 
 - Semantic landmarks, descriptive headings, keyboard-operable navigation and visible focus are required.
 - Controls must have accessible names and visible focus states.
-- Reduced-motion preferences disable the parallax and non-essential transitions.
+- Reduced-motion preferences disable parallax and automatic image transitions. A global accessibility preference also pauses the image sequence and scroll-linked effects.
 - Never use scroll-jacking or require pointer hover for essential information.
-- The carousel's pause and direct-selection controls remain keyboard accessible.
+- The hero has no visible carousel controls; its pause mechanism is available from the global accessibility panel.
 - WCAG 2.2 AA is a target, not a conformance statement. Automated checks and manual assistive-technology review are still required.
 
 ## CSS architecture
