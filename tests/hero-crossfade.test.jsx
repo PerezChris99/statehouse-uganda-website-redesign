@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, render, screen } from "@testing-library/react";
 import { HeroCrossfade } from "../src/components/media/HeroCrossfade.jsx";
+import { usePrefs } from "../src/store.js";
 
 const slides = Array.from({ length: 10 }, (_, index) => ({
   id: `slide-${index + 1}`,
@@ -18,27 +19,32 @@ const slides = Array.from({ length: 10 }, (_, index) => ({
 
 afterEach(() => {
   cleanup();
+  usePrefs.setState({ pauseMotion: false });
   vi.restoreAllMocks();
+  vi.useRealTimers();
 });
 
-describe("ten-image hero slideshow", () => {
-  it("renders ten approved slides with pause and direct-selection controls, without arrows or a count", () => {
-    Object.defineProperty(window, "matchMedia", {
-      configurable: true,
-      value: vi.fn().mockImplementation(() => ({
-        matches: false,
-        addEventListener: vi.fn(),
-        removeEventListener: vi.fn()
-      }))
-    });
+function allowMotion() {
+  Object.defineProperty(window, "matchMedia", {
+    configurable: true,
+    value: vi.fn().mockImplementation(() => ({
+      matches: false,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn()
+    }))
+  });
+}
 
+describe("ten-image hero slideshow", () => {
+  it("renders ten approved photographs without visible play, dots, arrows or image count", () => {
+    allowMotion();
     const { container } = render(<HeroCrossfade slides={slides} />);
 
     expect(screen.getByRole("region", { name: "Photographs of Uganda" })).toBeInTheDocument();
-    expect(screen.getAllByRole("button", { name: /^Show photograph:/ })).toHaveLength(10);
-    expect(screen.getByRole("button", { name: "Pause slideshow" })).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: /previous image|next image/i })).not.toBeInTheDocument();
-    expect(screen.queryByText(/\b\d{2} \/ 10\b/)).not.toBeInTheDocument();
+    expect(container.querySelector(".hero-carousel-ui")).toBeNull();
+    expect(container.querySelector(".hero-carousel-controls")).toBeNull();
+    expect(container.querySelector(".hero-carousel-dots")).toBeNull();
+    expect(screen.queryAllByRole("button")).toHaveLength(0);
 
     const slideLinks = [...container.querySelectorAll(".hero-carousel-slide a")];
     expect(slideLinks).toHaveLength(20);
@@ -51,16 +57,41 @@ describe("ten-image hero slideshow", () => {
     expect(images[1].getAttribute("src")).toBe(slides[1].url);
     expect(images[9].getAttribute("src")).toBe(slides[9].url);
     expect(images.slice(2, 9).every((image) => !image.hasAttribute("src"))).toBe(true);
+    expect(container.querySelector(".hero-carousel")).toHaveAttribute("data-active-index", "0");
+  });
 
-    fireEvent.click(screen.getByRole("button", { name: "Show photograph: Uganda scene 2" }));
+  it("crossfades automatically when motion is allowed", () => {
+    allowMotion();
+    vi.useFakeTimers();
+    Object.defineProperty(document, "visibilityState", { configurable: true, value: "visible" });
+    const { container } = render(<HeroCrossfade slides={slides} />);
 
-    expect(screen.getByRole("button", { name: "Show photograph: Uganda scene 2" })).toHaveAttribute("aria-current", "true");
-    expect(images[2].getAttribute("src")).toBe(slides[2].url);
+    act(() => {
+      vi.advanceTimersByTime(7000);
+    });
+
+    expect(container.querySelector(".hero-carousel")).toHaveAttribute("data-active-index", "1");
+  });
+
+  it("keeps the image sequence paused when the global motion preference is enabled", () => {
+    allowMotion();
+    vi.useFakeTimers();
+    usePrefs.setState({ pauseMotion: true });
+    Object.defineProperty(document, "visibilityState", { configurable: true, value: "visible" });
+    const { container } = render(<HeroCrossfade slides={slides} />);
+
+    act(() => {
+      vi.advanceTimersByTime(14000);
+    });
+
+    expect(container.querySelector(".hero-carousel")).toHaveAttribute("data-active-index", "0");
   });
 
   it("does not render an incomplete or unapproved slideshow", () => {
     const incomplete = slides.slice(0, 9);
-    const unapproved = slides.map((slide, index) => index === 4 ? { ...slide, rightsStatus: "pending" } : slide);
+    const unapproved = slides.map((slide, index) => (
+      index === 4 ? { ...slide, rightsStatus: "pending" } : slide
+    ));
 
     const { rerender, container } = render(<HeroCrossfade slides={incomplete} />);
     expect(container.querySelector("[data-hero-crossfade]")).toBeNull();

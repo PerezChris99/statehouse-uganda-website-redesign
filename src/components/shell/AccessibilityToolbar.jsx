@@ -10,6 +10,8 @@ export function AccessibilityToolbar() {
   const toggleContrast = usePrefs((state) => state.toggleContrast);
   const underline = usePrefs((state) => state.underline);
   const toggleUnderline = usePrefs((state) => state.toggleUnderline);
+  const pauseMotion = usePrefs((state) => state.pauseMotion);
+  const togglePauseMotion = usePrefs((state) => state.togglePauseMotion);
   const reset = usePrefs((state) => state.resetDisplayPreferences);
 
   return (
@@ -52,6 +54,7 @@ export function AccessibilityToolbar() {
 
         <label><input type="checkbox" checked={contrast} onChange={toggleContrast} /> High contrast</label>
         <label><input type="checkbox" checked={underline} onChange={toggleUnderline} /> Underline links</label>
+        <label><input type="checkbox" checked={pauseMotion} onChange={togglePauseMotion} /> Pause image and parallax motion</label>
 
         <button className="preference-reset" type="button" onClick={reset}>Reset display settings</button>
       </section>

@@ -4,18 +4,18 @@
 - **Development branch:** `perez`
 - **Production branch:** `main` (left unchanged by this visual/security pass)
 - **Production baseline:** ready Netlify deploy from the previously merged information-architecture release.
-- **Current visual/security pass:** Netlify preview build ready for commit `7649b34ac4d5f0ab7ef9ad8bdc180b566ad50c97`; deploy ID `6b36094f5266880c092ca313`; preview `https://deploy-preview-13--statehouseug-concept.netlify.app`. Browser verification remains pending.
+- **Current visual experience pass:** centred hero, no visible carousel controls, desktop fixed-background parallax, shared image parallax, restrained glass surfaces, global motion pause and keyboard search are implemented on `perez`. Netlify preview deploy `6b3612c9f92c58200666c36e` is **ready** for code commit `ec32dcd9e7f102b4be8a0aa6d6819f49034cc093` at `https://deploy-preview-14--statehouseug-concept.netlify.app`.
 - **Verification policy:** no check is marked passed without a result tied to the exact commit. No CI workflow is used.
 
 ## Changes in this pass
 
 | Area | Status | Evidence / limitation |
 |---|---|---|
-| Visual language | Implemented in source | Warm ivory, near-black, deep red and restrained yellow; editorial system-serif headings, system sans-serif body; simple borders and deliberate spacing. |
+| Visual language | Implemented in source | Warm ivory, near-black, deep red and restrained yellow; editorial system-serif headings, system sans-serif body; selective frosted-glass surfaces for the hero, navigation, overlays and reading panels. |
 | Decorative noise | Reduced | Removed repeated homepage content, icon-heavy cards, numeric treatment and decorative components that did not add information. No generic gradients, neon or glassmorphism added. |
-| Hero slideshow | Implemented in source | Exactly ten approved image records; seven-second rotation; pause/resume and direct selection. Previous/next arrows and the numeric slide count are removed. |
+| Hero slideshow | Implemented in source | Exactly ten approved images; seven-second crossfade; no visible play button, slide dots, arrows or numeric counter. Motion pause is available in the global accessibility panel. |
 | Hero parallax | Implemented as progressive enhancement | CSS scroll-driven image transform, feature-detected with `@supports`; no JavaScript scroll handler or scroll-jacking. Disabled for reduced-motion users. Unsupported browsers retain a static hero. |
-| Hero motion/accessibility | Source updated | Auto-advance stops for reduced motion, hidden tabs, off-screen hero, pointer hover and keyboard focus. Alt text, active-slide photo attribution and source/licence links are retained. |
+| Hero motion/accessibility | Source updated; automated tests updated | Auto-advance stops for reduced motion, global pause, hidden tabs, off-screen hero, pointer hover and keyboard focus. Active-slide alt text and attribution remain. Focus leaving the carousel resumes eligible rotation. |
 | Viewport composition | Implemented in source | Desktop hero and homepage panels use viewport-aware minimum heights and can grow when content requires it. Tablet/mobile sections use natural page flow rather than fixed-height clipping or nested scroll panels. |
 | Responsive layout | Source updated; visual checks pending | Breakpoints cover desktop, tablet and phone widths; grid layouts collapse; text can wrap; viewport-fit is enabled; page overflow is clipped at the root. Real device/browser verification remains required. |
 | Third-party fonts | Removed | Google Fonts preconnect and stylesheet removed. The site now uses system font stacks. |
@@ -78,3 +78,14 @@ The deploy preview is available at https://deploy-preview-13--statehouseug-conce
 No static site or security-header configuration can be guaranteed safe from every known or future attack. These changes reduce the static frontend's exposed surface and provide defence in depth. They are not a penetration test, formal certification or a substitute for secure hosting, dependency maintenance and incident response.
 
 If the project gains authentication, uploads, citizen forms, payments, APIs or other write-capable backend features, a separate threat model and server-side security review are mandatory.
+## Current experience changes — 31 December 2026
+
+The current visual pass also adds the following code-level checks and safeguards:
+
+- The ten-image hero contains no visible controls or image counter in its rendered markup. Its global pause control is part of the persistent accessibility preferences.
+- Hero and article/gallery/Cabinet image sources preserve their original alternative text and source metadata. Only approved/licensed photographs continue to be used.
+- The search dialog can be opened with Ctrl/Cmd + K; the existing visible search trigger remains available.
+- Selective glass surfaces are paired with opaque high-contrast fallback and reduced-transparency handling.
+- No new government identity marks, portraits, fabricated source records or service transactions were introduced.
+
+The new branch build, Vitest, ESLint, Stylelint, browser/device checks, axe, Lighthouse, live CSP inspection and manual visual review remain **not run** until results are tied to the final preview commit. A Netlify-ready state confirms a build/deploy only; it is not proof of browser-level visual, accessibility or security conformance.

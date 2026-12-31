@@ -77,6 +77,11 @@ function Header() {
 
   useEffect(()=>{
     const onKeyDown=(event)=>{
+      if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="k"){
+        event.preventDefault();
+        setSearchOpen(true);
+        return;
+      }
       if(event.key==="Escape"){
         if(searchOpen){closeSearch();}
         if(activeMenu!==null||mobileOpen)closeMenus({restoreFocus:true});
@@ -119,7 +124,7 @@ function Header() {
             </> : <NavLink to={item.to} onClick={()=>closeMenus()}>{item.label}</NavLink>}
           </div>
         ))}
-        <button ref={searchTrigger} className="navigation-search" type="button" onClick={()=>setSearchOpen(true)} aria-label={t("search")}><Search size={18}/></button>
+        <button ref={searchTrigger} className="navigation-search" type="button" onClick={()=>setSearchOpen(true)} aria-label={t("search")} aria-keyshortcuts="Control+K Meta+K"><Search size={18}/></button>
       </div>
     </nav>
     <SearchDialog open={searchOpen} onClose={closeSearch}/>

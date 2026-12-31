@@ -9,8 +9,9 @@ An independent, non-commissioned digital experience concept that reorganises pub
 - **Editorial design:** warm ivory, paper, near-black, deep red and measured yellow accents; system typography and restrained surfaces.
 - **Institutional navigation:** six primary destinations — Presidency, State House, Government, National Direction, Media Centre and Public Information.
 - **Source-led pages:** separate pages for the mandate, State House history and administration, Presidential profiles, Cabinet, Constitution, Executive, Legislature, Judiciary, national priorities and public information.
-- **Ten-image hero:** documentary Uganda photography from Wikimedia Commons, with photographer/source/licence attribution, a seven-second slideshow, pause/resume and direct selection; no arrows or numeric counter.
-- **Responsive layout:** viewport-aware desktop sections that grow with content, natural mobile/tablet flow, keyboard navigation, reduced-motion handling and progressive CSS scroll parallax.
+- **Ten-image hero:** documentary Uganda photography from Wikimedia Commons, with photographer/source/licence attribution and a seven-second crossfade. No visible play button, slide dots, arrows or numeric counter; the global accessibility panel provides a persistent motion pause.
+- **Parallax and glass:** desktop hero photography uses fixed attachment; article, gallery, Cabinet and editorial images use progressive scroll-linked parallax. Frosted glass is reserved for the hero panel, navigation, overlays and selected reading surfaces.
+- **Responsive layout:** centred full-width hero copy, viewport-aware desktop sections that grow with content, natural mobile/tablet flow, keyboard search (Ctrl/Cmd + K) and reduced-motion/reduced-transparency handling.
 - **Security baseline:** restrictive CSP and browser security headers, no production localhost access, same-origin styles/scripts/fonts, a documented image allowlist and static asset caching.
 - **Original sources:** key pages link to the exact official source. Summaries are paraphrases and do not replace the publisher’s authoritative record.
 
@@ -49,7 +50,7 @@ Source-sensitive content is treated carefully:
 
 ## Imagery and identity
 
-- Ten real Wikimedia Commons images appear in the hero slideshow with source and CC licence links.
+- Ten real Wikimedia Commons images appear in the hero sequence with source and CC licence links. Only the active and adjacent image elements are requested as the sequence advances.
 - The State House Nakasero building photograph is a community-contributed photograph, not official State House/PPU media or endorsement.
 - The National Flag, Coat of Arms, State House logo, official portraits and event photography remain withheld pending exact assets, relevant rights/authority and legal review.
 - No synthetic portraits, AI-generated images of real people or generic political stock photographs are used.
@@ -95,7 +96,7 @@ Official source records remain with their publishers. The concept links outward 
 | Light-only visual system | Implemented in source; browser visibility audit pending |
 | Six-section navigation | Implemented in source |
 | Institutional pages | Implemented as source-linked summaries; some full records remain linked to original publisher |
-| Ten-image hero slideshow | Implemented with attribution, pause/manual controls and reduced-motion support; browser test pending |
+| Ten-image hero slideshow | Implemented with attribution, no visible controls, global accessibility pause and reduced-motion support; browser test pending |
 | Cabinet | Source-reported composition displayed; official roster linked, not mirrored as a live database |
 | PPU news | Selected dated source links; full articles remain with original publisher |
 | Wikimedia hero photographs | Ten sources and licences recorded |
