@@ -66,8 +66,8 @@ export function PublicDocumentsPage() {
                 <div><dt>File availability</dt><dd>Original publisher page only; no file is hosted by this concept</dd></div>
               </dl>
               <div className="document-card-actions">
-                <a href={document.sourceUrl} target="_blank" rel="noopener noreferrer">Open original publisher page (new tab) ↗</a>
-                <Link to={document.contextUrl}>{document.contextLabel}</Link>
+                <a className="button button-primary document-open-button" href={document.sourceUrl} target="_blank" rel="noopener noreferrer">Open original publisher page (new tab) ↗</a>
+                <Link className="document-context-link" to={document.contextUrl}>{document.contextLabel}</Link>
               </div>
             </article>
           ))}
