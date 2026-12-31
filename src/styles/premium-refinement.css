@@ -1662,3 +1662,257 @@
     }
   }
 }
+
+/* Presidential experience layer: purposeful motion, never ornamental overload. */
+@layer components {
+  /* Interior page heroes must occupy the complete header, not normal document flow. */
+  .page-header {
+    position: relative !important;
+    isolation: isolate !important;
+    overflow: hidden !important;
+    background: linear-gradient(118deg, #102b3e 0%, #16394e 58%, #254858 100%) !important;
+  }
+
+  .page-header-photograph {
+    position: absolute !important;
+    z-index: 0 !important;
+    inset: 0 !important;
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    overflow: hidden !important;
+    background: linear-gradient(118deg, #102b3e, #1c4255) !important;
+    pointer-events: none !important;
+  }
+
+  .page-header-photograph img {
+    position: absolute !important;
+    inset: 0 !important;
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center 42% !important;
+    opacity: 1 !important;
+    filter: saturate(1.08) contrast(1.02) brightness(1.08) !important;
+  }
+
+  .page-header-photograph::after {
+    position: absolute !important;
+    z-index: 1 !important;
+    inset: 0 !important;
+    background:
+      linear-gradient(90deg, rgb(5 24 37 / 42%) 0%, rgb(5 24 37 / 25%) 50%, rgb(5 24 37 / 12%) 100%),
+      linear-gradient(0deg, rgb(5 24 37 / 25%) 0%, transparent 68%) !important;
+    content: "" !important;
+    pointer-events: none !important;
+  }
+
+  .page-header .container,
+  .page-header-credit {
+    position: relative !important;
+    z-index: 2 !important;
+  }
+
+  .page-header-credit {
+    position: absolute !important;
+    right: clamp(.75rem, 3vw, 2rem) !important;
+    bottom: .65rem !important;
+    max-width: min(460px, calc(100% - 1.5rem)) !important;
+    margin: 0 !important;
+    padding: .42rem .65rem !important;
+    border-left: 2px solid #d8b968 !important;
+    background: rgb(8 25 38 / 62%) !important;
+    color: rgb(255 255 255 / 84%) !important;
+    font-size: .64rem !important;
+    line-height: 1.4 !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+    backdrop-filter: blur(10px) !important;
+  }
+
+  /* Homepage hero images are real responsive elements, never hidden by a legacy parallax layer. */
+  .home-hero {
+    background: #102b3e !important;
+  }
+  .home-hero .hero-carousel {
+    background: linear-gradient(118deg, #102b3e 0%, #183e52 58%, #25495a 100%) !important;
+  }
+  .home-hero .hero-carousel::before {
+    display: none !important;
+    content: none !important;
+  }
+  .hero-carousel-slide {
+    z-index: 0 !important;
+    opacity: 0 !important;
+    transform: none !important;
+    transition: opacity 620ms cubic-bezier(.22, .61, .36, 1) !important;
+    will-change: opacity;
+  }
+  .hero-carousel-slide.is-active {
+    z-index: 1 !important;
+    opacity: 1 !important;
+  }
+  .hero-slide-image {
+    position: absolute !important;
+    inset: 0 !important;
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    opacity: 1 !important;
+    transform: scale(1.025);
+    filter: saturate(1.05) contrast(1.02) brightness(1.02) !important;
+    transition: transform 7s ease-out, filter .55s ease !important;
+  }
+  .hero-carousel-slide.is-active .hero-slide-image {
+    transform: scale(1.055);
+  }
+  .hero-carousel-slide::after {
+    background:
+      linear-gradient(90deg, rgb(4 20 31 / 44%) 0%, rgb(4 20 31 / 28%) 48%, rgb(4 20 31 / 12%) 100%),
+      linear-gradient(0deg, rgb(4 20 31 / 26%) 0%, transparent 62%) !important;
+  }
+
+  @media (max-width: 900px) {
+    .page-header {
+      min-height: clamp(275px, 58vw, 390px) !important;
+      padding-block: 2.3rem 4.2rem !important;
+    }
+    .page-header-photograph img {
+      object-position: center 40% !important;
+      filter: saturate(1.12) contrast(1.02) brightness(1.14) !important;
+    }
+    .page-header-photograph::after {
+      background:
+        linear-gradient(90deg, rgb(5 24 37 / 30%) 0%, rgb(5 24 37 / 17%) 55%, rgb(5 24 37 / 9%) 100%),
+        linear-gradient(0deg, rgb(5 24 37 / 20%) 0%, transparent 72%) !important;
+    }
+    .page-header-credit {
+      right: .65rem !important;
+      bottom: .5rem !important;
+      left: .65rem !important;
+      max-width: none !important;
+    }
+    .hero-carousel-slide {
+      transition-duration: 480ms !important;
+      will-change: opacity;
+    }
+    .hero-slide-image,
+    .hero-carousel-slide.is-active .hero-slide-image {
+      object-position: center 42% !important;
+      transform: none !important;
+      animation: none !important;
+      filter: saturate(1.08) contrast(1.02) brightness(1.08) !important;
+      transition: opacity 480ms ease-out !important;
+    }
+    .hero-carousel-slide::after {
+      background:
+        linear-gradient(90deg, rgb(4 20 31 / 28%) 0%, rgb(4 20 31 / 16%) 54%, rgb(4 20 31 / 8%) 100%),
+        linear-gradient(0deg, rgb(4 20 31 / 20%) 0%, transparent 70%) !important;
+    }
+  }
+
+  /* Scroll reveals are activated by IntersectionObserver; without JS, content stays visible. */
+  html[data-presidential-motion="enabled"] [data-presidential-reveal="pending"] {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+    filter: blur(2px);
+  }
+  html[data-presidential-motion="enabled"] [data-presidential-reveal="visible"] {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0);
+    transition:
+      opacity 720ms cubic-bezier(.2, .7, .2, 1),
+      transform 820ms cubic-bezier(.2, .7, .2, 1),
+      filter 820ms cubic-bezier(.2, .7, .2, 1);
+  }
+
+  .home-hero .hero-kicker,
+  .home-hero h1,
+  .home-hero-content > p:not(.hero-independence-note),
+  .home-hero .hero-actions,
+  .home-hero .hero-independence-note {
+    animation: presidential-hero-rise 760ms cubic-bezier(.2, .72, .2, 1) both;
+  }
+  .home-hero h1 { animation-delay: 90ms; }
+  .home-hero-content > p:not(.hero-independence-note) { animation-delay: 170ms; }
+  .home-hero .hero-actions { animation-delay: 250ms; }
+  .home-hero .hero-independence-note { animation-delay: 330ms; }
+
+  @keyframes presidential-hero-rise {
+    from { opacity: 0; transform: translate3d(0, 22px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+
+  @keyframes presidential-menu-settle {
+    from { opacity: 0; transform: translate3d(0, 9px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+
+  .mega-menu:not([hidden]) {
+    transform-origin: top center;
+    animation: presidential-menu-settle 220ms cubic-bezier(.2, .72, .2, 1) both;
+  }
+  .mobile-more-sheet:not([hidden]) {
+    animation: presidential-menu-settle 260ms cubic-bezier(.2, .72, .2, 1) both;
+  }
+
+  .access-card,
+  .strategy-pathway,
+  .feature-card,
+  .record-card,
+  .document-reference-card {
+    transition:
+      transform 280ms cubic-bezier(.2, .72, .2, 1),
+      box-shadow 280ms ease,
+      border-color 240ms ease,
+      background-color 240ms ease !important;
+  }
+  .access-card:hover,
+  .strategy-pathway:hover,
+  .feature-card:hover {
+    transform: translateY(-4px);
+  }
+
+  .hero-water-link {
+    transition:
+      transform 280ms cubic-bezier(.2, .72, .2, 1),
+      box-shadow 280ms ease,
+      border-color 240ms ease,
+      background-color 240ms ease !important;
+  }
+
+  :root[data-motion-paused="yes"] .home-hero-content > *,
+  :root[data-motion-paused="yes"] .hero-carousel-slide,
+  :root[data-motion-paused="yes"] .hero-slide-image {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html[data-presidential-motion="enabled"] [data-presidential-reveal="pending"],
+    html[data-presidential-motion="enabled"] [data-presidential-reveal="visible"] {
+      opacity: 1 !important;
+      transform: none !important;
+      filter: none !important;
+      transition: none !important;
+    }
+    .home-hero-content > *,
+    .hero-carousel-slide,
+    .hero-slide-image,
+    .mega-menu:not([hidden]),
+    .mobile-more-sheet:not([hidden]),
+    .access-card,
+    .strategy-pathway,
+    .feature-card,
+    .record-card,
+    .document-reference-card {
+      animation: none !important;
+      transition: none !important;
+      transform: none !important;
+    }
+  }
+}
