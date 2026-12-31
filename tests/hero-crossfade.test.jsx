@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { act, cleanup, render, screen } from "@testing-library/react";
 import { HeroCrossfade } from "../src/components/media/HeroCrossfade.jsx";
 import { usePrefs } from "../src/store.js";
+import { heroSlides } from "../src/data/heroSlides.js";
 
 const slides = Array.from({ length: 7 }, (_, index) => ({
   id: `slide-${index + 1}`,
@@ -66,7 +67,7 @@ function allowMotion({ autoLoadImages = true } = {}) {
   vi.stubGlobal("Image", MockImage);
 }
 
-describe("seven-image State House hero slideshow", () => {
+describe("State House hero slideshow", () => {
   it("renders seven approved photographs through responsive Netlify image transforms", () => {
     allowMotion();
     const { container } = render(<HeroCrossfade slides={slides} />);
@@ -89,6 +90,15 @@ describe("seven-image State House hero slideshow", () => {
     expect(container.querySelector(".hero-carousel")).toHaveAttribute("data-active-index", "0");
   });
 
+  it("uses available 1280px Wikimedia thumbnail variants for all homepage slides", () => {
+    expect(heroSlides).toHaveLength(7);
+    for (const slide of heroSlides) {
+      expect(slide.url).toContain("/1280px-");
+      expect(slide.url).not.toContain("/1600px-");
+      expect(slide.width).toBe(1280);
+      expect(Number.isInteger(slide.height)).toBe(true);
+    }
+  });
   it("advances on the five-second wall-clock boundary once the next image is decoded", async () => {
     allowMotion();
     vi.useFakeTimers();
@@ -157,12 +167,12 @@ describe("seven-image State House hero slideshow", () => {
     expect(container.querySelector(".hero-carousel")).toHaveAttribute("data-active-index", "0");
   });
 
-  it("does not render an incomplete or unapproved slideshow", () => {
+  it("keeps remaining approved slides visible when one or more entries are unavailable", () => {
     const incomplete = slides.slice(0, 6);
     const unapproved = slides.map((slide, index) => index === 4 ? { ...slide, rightsStatus: "pending" } : slide);
     const { rerender, container } = render(<HeroCrossfade slides={incomplete} />);
-    expect(container.querySelector("[data-hero-crossfade]")).toBeNull();
+    expect(container.querySelectorAll(".hero-carousel-slide")).toHaveLength(6);
     rerender(<HeroCrossfade slides={unapproved} />);
-    expect(container.querySelector("[data-hero-crossfade]")).toBeNull();
+    expect(container.querySelectorAll(".hero-carousel-slide")).toHaveLength(6);
   });
 });
