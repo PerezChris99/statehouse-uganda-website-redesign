@@ -29,14 +29,30 @@ test("contact and protocol demo controls cannot accept input", async ({ page }) 
   await expect(page.locator("fieldset[disabled] input").first()).toBeDisabled();
 });
 
-test("mobile navigation opens at 320px without horizontal overflow", async ({ page }) => {
+test("iPhone-style bottom navigation exposes all remaining sections without horizontal overflow", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 });
   await page.goto("/");
-  const menu = page.locator(".mobile-menu-toggle");
-  await menu.click();
-  await expect(page.locator(".primary-navigation.is-open")).toBeVisible();
+  await expect(page.locator(".mobile-tabbar")).toBeVisible();
+  await expect(page.locator(".primary-navigation")).toBeHidden();
+  await page.getByRole("button", { name: "More" }).click();
+  await expect(page.getByRole("heading", { name: "All sections" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Institutional Atlas" })).toBeVisible();
   const width = await page.evaluate(() => document.documentElement.scrollWidth);
   expect(width).toBeLessThanOrEqual(320);
+});
+
+test("desktop navigation dropdown is above the page hero", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  await page.getByRole("button", { name: /Government/i }).click();
+  const menu = page.locator("#menu--the-government");
+  await expect(menu).toBeVisible();
+  const box = await menu.boundingBox();
+  const menuOwnsCenter = await page.evaluate(({ x, y }) => {
+    const element = document.elementFromPoint(x, y);
+    return Boolean(element?.closest(".mega-menu"));
+  }, { x: box.x + box.width / 2, y: box.y + Math.min(box.height / 2, 30) });
+  expect(menuOwnsCenter).toBe(true);
 });
 
 test("visitor can explore the constitutional atlas", async ({ page }) => {
