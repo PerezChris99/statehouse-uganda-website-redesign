@@ -52,13 +52,24 @@ This was a targeted source/configuration and hosting-observability audit. It was
 
 ## Public exposure scan
 
-The 14:14:45 UTC public scan checked nine public files and reported:
+The pre-remediation 14:14:45 UTC public scan checked nine public files and reported:
 - Critical: 0
 - High: 0
 - Medium: 2 (the two source maps above)
 - Confirmed exposed credential values: none reported.
 
-At the same timestamp, the edge logs showed 404 responses for probes to `/.env`, `/.env.local`, `/.env.production`, `/.git/config`, `/config.js`, `/env.js` and `/env-config.js`. These are expected blocked/missing-file results from the scanner's exposure checks, not evidence that those files were present. A fresh scan after production redeployment is required to verify source-map removal.
+At the same timestamp, the edge logs showed 404 responses for probes to `/.env`, `/.env.local`, `/.env.production`, `/.git/config`, `/config.js`, `/env.js` and `/env-config.js`. These are expected blocked/missing-file results from the scanner's exposure checks, not evidence that those files were present.
+
+### Post-remediation production verification — 31 December 2026, 14:22 UTC
+
+- PR #36 merged as commit `6b8237a5fc28828fcd0bf4471983e6363028e8e4`; Netlify production deploy `6b3664f2cf3bdda1d8085201` reached `ready`.
+- Fresh public scan checked seven files on `statehouseug-concept.netlify.app`: **grade A**, zero critical, high, medium or informational findings. No exposed key or source-map finding was returned.
+- The two previously exposed production source-map URLs both returned HTTP 404 after deployment.
+- The live homepage and `/the-government/cabinet/` returned HTTP 200. The homepage, pre-rendered Cabinet route and a not-found route reported HSTS, CSP presence and `X-Frame-Options: DENY` in the HTTP checker.
+- The production deploy published 54 generated pages and two changed assets; Netlify reported no functions and no edge functions in the deploy.
+- The HTTP checker reports only selected headers. The presence of `X-Content-Type-Options`, `Referrer-Policy`, Permissions Policy and the exact CSP directives was not independently enumerated by that checker; those remain configured in source but require a full header capture for exhaustive verification.
+
+The exposed-source-map remediation is therefore verified on the live production host. Dependency audit, automated tests, Lighthouse and real-device checks remain open.
 
 ## Performance and resource-use observations
 
@@ -111,14 +122,14 @@ The sampled transfer sizes appear within the project's nominal JavaScript/CSS bu
 ## Required close-out checks
 
 After the remediation PR is deployed:
-1. Run a fresh public key/source-map scan; require zero source-map findings and zero credential findings.
-2. Request both previously exposed `.map` URLs and confirm they return 404.
-3. Inspect response headers on the homepage, a pre-rendered route, a dynamic fallback route and a 404; check CSP violations in browser console.
-4. Run `npm audit` against the installed dependency tree; resolve high/critical advisories or record a justified exception.
-5. Generate and commit the npm lockfile using the supported Node/npm version, then build with `npm ci`.
-6. Run unit, E2E and lint commands; run Lighthouse on the home, Cabinet, media, contact and legal routes on a representative mobile profile.
-7. Test on current iOS Safari and Android Chrome, including local storage disabled/corrupt, slow connection, failed images and reduced motion.
-8. Protect `main` and ensure release changes require review and successful automated checks.
+1. **Done:** fresh production public scan — grade A, zero findings in seven checked files.
+2. **Done:** both previously exposed `.map` URLs return 404 on production.
+3. **Partially done:** homepage, Cabinet and 404 were checked for HSTS, CSP presence and anti-framing. Capture and inspect all configured response headers and browser CSP violations.
+4. **Open:** run `npm audit` against the installed dependency tree; resolve high/critical advisories or record a justified exception.
+5. **Open:** generate and commit the npm lockfile using the supported Node/npm version, then build with `npm ci`.
+6. **Open:** run unit, E2E and lint commands; run Lighthouse on the home, Cabinet, media, contact and legal routes on a representative mobile profile.
+7. **Open:** test on current iOS Safari and Android Chrome, including local storage disabled/corrupt, slow connection, failed images and reduced motion.
+8. **Open:** protect `main` and ensure release changes require review and successful automated checks.
 
 ## Conclusion
 
