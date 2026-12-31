@@ -7,7 +7,6 @@ import {
 } from "./optimizedHeroImage.js";
 
 const HERO_INTERVAL = 5000;
-const REQUIRED_SLIDES = 7;
 const STORAGE_KEY = "statehouse-hero-cycle-anchor-v1";
 
 function readCycleAnchor() {
@@ -28,6 +27,7 @@ export function HeroCrossfade({ slides = [] }) {
     && slide.credit && slide.sourceUrl && slide.license && slide.licenseUrl
     && Number.isInteger(slide.width) && Number.isInteger(slide.height)
   )), [slides]);
+  const slideCount = approvedSlides.length;
   const [cycleAnchor, setCycleAnchor] = useState(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [loadedIndexes, setLoadedIndexes] = useState(() => new Set());
@@ -107,7 +107,7 @@ export function HeroCrossfade({ slides = [] }) {
   }, [activateIndex, approvedSlides.length, preloadSlide]);
 
   useEffect(() => {
-    if (approvedSlides.length !== REQUIRED_SLIDES) return undefined;
+    if (slideCount === 0) return undefined;
     const anchor = readCycleAnchor();
     setCycleAnchor(anchor);
     const motionQuery = window.matchMedia?.("(prefers-reduced-motion: reduce)") || {
@@ -126,20 +126,20 @@ export function HeroCrossfade({ slides = [] }) {
   }, [approvedSlides.length]);
 
   useEffect(() => {
-    if (approvedSlides.length !== REQUIRED_SLIDES) return;
-    const nextIndex = (activeIndex + 1) % REQUIRED_SLIDES;
+    if (slideCount === 0) return;
+    const nextIndex = (activeIndex + 1) % slideCount;
     if (!failedIndexesRef.current.has(nextIndex)) void preloadSlide(nextIndex);
   }, [activeIndex, approvedSlides.length, preloadSlide]);
 
   useEffect(() => {
-    if (cycleAnchor === null || approvedSlides.length !== REQUIRED_SLIDES) return undefined;
+    if (cycleAnchor === null || slideCount === 0) return undefined;
 
     const syncSlide = () => {
-      const scheduledIndex = Math.floor(Math.max(0, Date.now() - cycleAnchor) / HERO_INTERVAL) % REQUIRED_SLIDES;
+      const scheduledIndex = Math.floor(Math.max(0, Date.now() - cycleAnchor) / HERO_INTERVAL) % slideCount;
       let targetIndex = scheduledIndex;
 
-      for (let offset = 0; offset < REQUIRED_SLIDES; offset += 1) {
-        const candidate = (scheduledIndex + offset) % REQUIRED_SLIDES;
+      for (let offset = 0; offset < slideCount; offset += 1) {
+        const candidate = (scheduledIndex + offset) % slideCount;
         if (!failedIndexesRef.current.has(candidate)) {
           targetIndex = candidate;
           break;
@@ -151,7 +151,7 @@ export function HeroCrossfade({ slides = [] }) {
       void preloadSlide(targetIndex).then((ready) => {
         pendingTargetRef.current = null;
         if (!ready) {
-          void activateNextAvailable((targetIndex + 1) % REQUIRED_SLIDES);
+          void activateNextAvailable((targetIndex + 1) % slideCount);
           return;
         }
         if (reducedMotion || pauseMotion || hovered || focused || !pageVisible) return;
@@ -169,7 +169,7 @@ export function HeroCrossfade({ slides = [] }) {
     cycleAnchor, focused, hovered, pageVisible, pauseMotion, preloadSlide, reducedMotion
   ]);
 
-  if (approvedSlides.length !== REQUIRED_SLIDES) return null;
+  if (slideCount === 0) return null;
 
   const current = approvedSlides[activeIndex];
 
@@ -191,7 +191,7 @@ export function HeroCrossfade({ slides = [] }) {
       <div className="hero-carousel-slides" aria-live="off">
         {approvedSlides.map((slide, index) => {
           const isActive = index === activeIndex;
-          const isPreloadTarget = index === (activeIndex + 1) % REQUIRED_SLIDES;
+          const isPreloadTarget = index === (activeIndex + 1) % slideCount;
           const shouldLoad = isActive || isPreloadTarget;
           const imageProps = shouldLoad
             ? optimizedHeroImageProps(slide.url, { sizes: "100vw", width: 1280, quality: 76 })
@@ -214,7 +214,7 @@ export function HeroCrossfade({ slides = [] }) {
                 onError={(event) => {
                   if (fallbackToOriginalImage(event, slide.url)) return;
                   markFailed(index);
-                  if (isActive) void activateNextAvailable((index + 1) % REQUIRED_SLIDES);
+                  if (isActive) void activateNextAvailable((index + 1) % slideCount);
                 }}
               />
             </figure>
