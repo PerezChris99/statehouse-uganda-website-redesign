@@ -1,6 +1,11 @@
 import { Link, useLocation } from "react-router-dom";
+import { useEffect, useState } from "react";
 import { heroSlides } from "../../data/heroSlides.js";
 import { pageHeroPhotos, pageHeroPhotoByRoute } from "../../data/pageHeroPhotos.js";
+import {
+  fallbackToOriginalImage,
+  optimizedHeroImageProps
+} from "../media/optimizedHeroImage.js";
 
 const slideById = Object.fromEntries(heroSlides.map((slide) => [slide.id, slide]));
 const slidePhotoByRoute = {
@@ -48,11 +53,30 @@ function resolvePageHero(pathname, section) {
 export function PageHeader({ section, title, lead, breadcrumbs = [] }) {
   const { pathname } = useLocation();
   const image = resolvePageHero(pathname, section);
+  const [imageLoaded, setImageLoaded] = useState(false);
+
+  useEffect(() => {
+    setImageLoaded(false);
+  }, [image.url]);
+
+  const optimizedProps = optimizedHeroImageProps(image.url, { sizes: "100vw", width: 1280, quality: 76 });
 
   return (
     <header className="page-header" data-page-hero={pathname}>
-      <div className="page-header-photograph" aria-hidden="true">
-        <img src={image.url} alt="" loading="eager" fetchPriority="high" decoding="async" />
+      <div className={"page-header-photograph " + (imageLoaded ? "is-loaded" : "")} aria-hidden="true">
+        <img
+          {...optimizedProps}
+          alt=""
+          width={image.width || 1600}
+          height={image.height || 1000}
+          loading="eager"
+          fetchPriority="high"
+          decoding="async"
+          onLoad={() => setImageLoaded(true)}
+          onError={(event) => {
+            if (!fallbackToOriginalImage(event, image.url)) setImageLoaded(false);
+          }}
+        />
       </div>
       <p className="page-header-credit">
         <a href={image.sourceUrl} target="_blank" rel="noopener noreferrer">{image.caption}</a>
