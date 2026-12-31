@@ -154,13 +154,13 @@ export function HeroCrossfade({ slides = [] }) {
           void activateNextAvailable((targetIndex + 1) % slideCount);
           return;
         }
-        if (reducedMotion || pauseMotion || hovered || focused || !pageVisible) return;
+        if (pauseMotion || hovered || focused || !pageVisible) return;
         activateIndex(targetIndex);
       });
     };
 
     syncSlide();
-    if (reducedMotion || pauseMotion || hovered || focused || !pageVisible) return undefined;
+    if (pauseMotion || hovered || focused || !pageVisible) return undefined;
 
     const timer = window.setInterval(syncSlide, 500);
     return () => window.clearInterval(timer);
