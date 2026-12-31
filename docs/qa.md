@@ -1,61 +1,65 @@
 # QA and release readiness report
 
-- **Report date:** 30 December 2026
-- **Branch:** `perez`
-- **Test approach:** source review and targeted test additions; no CI pipeline.
-- **Deployment evidence:** PR #11 Netlify deploy preview is ready (deploy ID `6b3540c14ad7cd1f9abd8d4d`, commit `f0e443a3a13ecc4f8211a455164a95bffc00c7de`). Netlify reports no build error, 54 generated pages/assets uploaded, five redirect rules processed and six header rules processed. This confirms the static build/deploy-preview stage, not interactive browser QA or production readiness.
+- **Report date:** 31 December 2026
+- **Branch:** perez
+- **Current work:** source-based institutional restructuring, ten-image hero slideshow and light-theme visibility pass.
+- **Verification policy:** no check is marked passed unless there is recorded evidence. No CI workflow is used.
 
-## Implemented in the current light-only/photo pass
+## Current implementation
 
 | Area | Status | Evidence / limitation |
 |---|---|---|
-| Light-only rendering | Source updated; preview deployed | Removed theme state, selector, masthead toggle and bootstrap theme resolution. The document forces `color-scheme: light`; preview build is ready. OS dark preference and browser interaction still need manual verification. |
-| Whitesmoke / yellow / black palette | Source updated | Semantic values defined in `src/styles/tokens.css`; utility bar, navigation and footer are black; yellow reserved for actions/highlights. |
-| Real documentary photography | Source updated | One community photo of State House Nakasero and three Uganda context photographs appear on the homepage with photographer, source and CC BY-SA 4.0 links. |
-| National Flag / Coat of Arms | Deliberately withheld | No use until the required Ministerial authority and legal review are documented. See [brand and symbols](brand-and-symbols.md). |
-| Image CSP | Source updated | `img-src` allows only the Wikimedia thumbnail and upload origins in addition to self/data. |
-| Image alt text and dimensions | Source updated | Images have descriptive alt text, explicit dimensions, and lazy loading for gallery items. |
-| Independent concept notice | Retained | Hero image caption clarifies that the photo is third-party media and does not represent official State House/PPU communication or endorsement. |
-| Accessibility display controls | Source updated | Text scale, high contrast and link underline remain; theme controls removed. |
+| Live State House source audit | Implemented in documentation | docs/source-audit-2026-12-31.md maps public-facing State House pages and identifies a source-site integrity concern. |
+| Primary navigation | Source updated | Six coherent destinations: Presidency, State House, Government, National Direction, Media Centre and Public Information. Previous concept URLs remain in route inventory. |
+| Institutional pages | Source updated | Dedicated summaries/hubs for the Presidency, State House, history, administration, Government, Cabinet, constitutional branches, national priorities, initiatives, Media Centre and public information. Pages carry source links. |
+| Source attribution | Source updated | Direct official page links and source panels added. Current/volatile details are labelled source-reported and require rechecking. |
+| State House administrative structure | Source updated | Published leadership positions and 15 source-listed unit names are organised in a page. Remits are summarised only where the official overview explains them. Sensitive operational detail is omitted. |
+| Cabinet information | Partial/source-linked | Current source page's published counts (32 Cabinet Ministers / 50 Ministers of State) are labelled as source-reported. The official roster remains linked at the publisher to avoid a stale cached roster. |
+| Media Centre | Source updated | Separate news, speeches, statements, releases, photo and video sections; PPU byline/date/source and rights requirements retained. The homepage links to selected recent PPU records rather than claiming a live feed. |
+| Ten-image hero slideshow | Source updated | Ten real Wikimedia Commons images, photographer/source/licence links, alternative text, dimensions, responsive crops, seven-second interval, manual controls, pause, reduced-motion and visibility handling. |
+| Photo rights record | Documentation updated | All ten source records and licences are recorded in docs/credits.md. The State House Nakasero photograph is explicitly third-party photography, not official PPU media or endorsement. |
+| Light-only visibility system | Source updated | Whitesmoke/white reading surfaces, black typography, black utility/navigation/footer bands and yellow accents. Needs visual/browser confirmation. |
+| National Flag / Coat of Arms | Deliberately withheld | No use until the required authority and legal review are documented. |
+| Personal data and government transactions | Safeguard retained | No live citizen submissions, payments, appointments, booking, account or case-handling functions. Contact/protocol mock controls remain disabled. |
+| Source-site integrity issue | Documented | Unrelated injected external commercial links were observed on the original site's output and are excluded from the concept. See the source audit. |
 
-## Tests updated
+## Tests added or updated
 
-- `tests/preferences.test.jsx` now checks that no theme selector or theme state exists and that accessibility preferences still reset correctly.
-- The tests have **not yet been executed** in this environment.
+- tests/routes.test.js includes the new primary hubs.
+- tests/hero-crossfade.test.jsx checks the ten approved slide set, manual controls and rejection of incomplete/unapproved slide sets.
+- tests/preferences.test.jsx continues to check the light-only display settings.
+- Tests have not yet been run in the current environment.
 
 ## Not run / not verified
 
 | Check | Status | Reason |
 |---|---|---|
-| Latest Netlify build and prerender | Passed in deploy preview | PR #11 deploy `6b3540c14ad7cd1f9abd8d4d` reached `ready` for commit `f0e443a3a13ecc4f8211a455164a95bffc00c7de`; this is deploy evidence, not a local command transcript. |
-| `npm test` / Vitest / RTL | Not run | Current tests have not run. |
-| `npm run lint` / Stylelint | Not run | No current lint output. |
+| Netlify build / prerender for current branch head | Pending | A fresh PR preview is required for the new institutional pages and ten-slide hero. |
+| npm test / Vitest / RTL | Not run | No current test log. |
+| npm run lint / Stylelint | Not run | No current lint log. |
 | Playwright critical journeys | Not run | Must run against the new preview. |
 | axe-core audits | Not run | Browser runtime audit not run. |
-| Keyboard and screen-reader review | Not run | Requires browser/assistive-technology review. |
-| Theme/contrast browser checks | Not run | Source palette is light-only; browser contrast and forced-colour checks still required. |
-| Responsive overlap checks | Not run | Actual 320px, tablet and desktop browser checks remain required. |
-| Remote image load/CSP verification | Not run | Image URLs and CSP are source-checked; live browser requests still need checking. |
-| Lighthouse / LCP / CLS / INP | Not run | No latest preview score for the light-only/photo pass. |
-| Netlify generated routes, redirect/header processing | Build processing passed | Netlify reports 54 generated pages/assets, five redirect rules and six header rules. Manual path refresh, actual response-header inspection and rollback testing remain not run. |
-| Legacy URL redirects | Blocked | Complete live WordPress sitemap/posts/pages/categories export not supplied. |
-| Official brand, National Flag and Coat of Arms | Blocked | Ministerial authority and rights-holder documentation not supplied. |
-| Official event photography | Blocked | Written State House/PPU reuse permission not supplied. |
-| Full Luganda/Kiswahili content | Blocked | Human translations and native-language review not supplied. |
+| Manual keyboard and screen-reader review | Not run | Requires browser/assistive-technology review. |
+| 320px / tablet / desktop responsive review | Not run | Source CSS is updated; real rendered overlap checks remain required. |
+| Carousel behaviour and reduced-motion | Not run | Unit test added; browser timing and screen-reader behaviour still require testing. |
+| Remote image loading / CSP | Not run on new head | Image sources and CSP are source-checked; live network and rendered image checks remain pending. |
+| Lighthouse / LCP / CLS / INP | Not run | Requires a stable preview. |
+| All legacy URL redirects | Blocked | Complete live WordPress URL export is not available. |
+| Complete Cabinet data synchronisation | Not implemented | Current State House page is linked; no independently maintained live roster sync. |
+| Complete official biographies / past-president archive | Partial/source-linked | Source pages are linked; current and historical records must be reviewed and dated before local publication. |
+| Exact current official photography and institutional marks | Blocked | Written State House/PPU permissions and exact identity files not supplied. |
+| National Flag and Coat of Arms display | Blocked | Ministerial authority and legal review remain required for this professional concept. |
+| Human-reviewed Luganda / Kiswahili pages | Not run | UI labels exist; full-page translations and native-language review are incomplete. |
 
-## Current release gates
+## Release gates
 
-**Open P0/P1 items remain.** Do not label the site complete or production-ready yet.
+Do not label this concept production-ready or officially approved.
 
-1. Run the full frontend test/lint and Playwright suite; inspect route refreshes, image loads, attribution, CSP and responsive crops in the latest Netlify preview.
-2. Obtain the complete WordPress URL export and produce/test 301 mappings.
-4. Obtain official current biographies, Cabinet list, institutional structure, bills, verified initiative records and source-owner review.
-5. Obtain Ministerial authority for National Flag/Armorial Ensign use if the business/professional presentation requires them, plus exact official identity files and legal review.
-6. Obtain written use permissions and original files for State House/PPU event photography and official portraits.
-7. Complete human-reviewed Luganda/Kiswahili content.
-8. Complete WCAG 2.2 AA / NITA-U review, axe-core and screen-reader testing.
-9. Complete Lighthouse and Web Vitals checks against a Netlify preview.
-10. Host the separate mock API and set the exact Netlify API URL/CORS/CSP allow-list.
-11. Obtain final legal/content/identity approval before lifting noindex and robots restrictions.
-
-No test result is inferred from a merge or the absence of a CI status.
+1. Complete build, unit tests, lint, Playwright, axe-core and manual accessibility checks against the new preview.
+2. Inspect all ten images in desktop, tablet and mobile hero layouts; validate the external requests and photo captions.
+3. Obtain a complete legacy URL export and test necessary 301 redirects.
+4. Obtain content-owner sign-off on official biographies, appointments, Cabinet, plans and all time-sensitive information.
+5. Obtain image/identity permissions and any required legal authority before official symbols, portraits or PPU media are used.
+6. Complete human-reviewed Luganda and Kiswahili content.
+7. Complete privacy, legal, WCAG 2.2 AA / NITA-U and Lighthouse reviews.
+8. Keep noindex and the independent-concept notice until approvals are documented.
