@@ -1,0 +1,430 @@
+@layer components {
+  :root {
+    --sh-glass-paper: rgb(255 254 250 / 82%);
+    --sh-glass-ink: rgb(17 16 15 / 52%);
+    --sh-glass-border: rgb(255 255 255 / 58%);
+    --sh-glass-shadow: 0 22px 64px rgb(17 16 15 / 14%);
+  }
+
+  /* Centred, full-width hero typography over a restrained frosted-glass panel. */
+  .home-hero {
+    display: grid;
+    place-items: center;
+    padding: clamp(.75rem, 3vw, 2.25rem);
+  }
+
+  .home-hero-content {
+    width: min(100%, 1120px);
+    min-height: 0;
+    align-items: center;
+    margin-inline: auto;
+    padding: clamp(1.75rem, 5vw, 4.6rem);
+    border: 1px solid var(--sh-glass-border);
+    background: var(--sh-glass-ink);
+    box-shadow: 0 28px 100px rgb(0 0 0 / 24%), inset 0 1px rgb(255 255 255 / 12%);
+    -webkit-backdrop-filter: blur(22px) saturate(132%);
+    backdrop-filter: blur(22px) saturate(132%);
+    text-align: center;
+  }
+
+  .home-hero-content > * {
+    width: 100%;
+    text-align: center;
+  }
+
+  .home-hero .hero-kicker {
+    text-align: center;
+  }
+
+  .home-hero h1 {
+    width: 100%;
+    max-width: none;
+    margin: .7rem auto .9rem;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .home-hero-content > p:not(.hero-independence-note) {
+    width: 100%;
+    max-width: none;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .home-hero-content > p:not(.hero-independence-note) span,
+  .hero-independence-note span {
+    display: block;
+  }
+
+  .hero-independence-note {
+    width: 100%;
+    max-width: none;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .home-hero .hero-actions {
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-inline: auto;
+  }
+
+  /* One active photographic background is selected by the React slide index. */
+  .home-hero .hero-carousel {
+    isolation: isolate;
+  }
+
+  .home-hero .hero-carousel::before {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    background-color: var(--sh-charcoal);
+    background-position: center 48%;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: scroll;
+    content: "";
+    pointer-events: none;
+  }
+
+  .home-hero .hero-carousel-slides {
+    z-index: 1;
+  }
+
+  .home-hero .hero-carousel[data-active-index="0"]::before {
+    background-image: url("https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/State_House_Nakasero_02.jpg/1280px-State_House_Nakasero_02.jpg");
+  }
+
+  .home-hero .hero-carousel[data-active-index="1"]::before {
+    background-image: url("https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Kampala.JPG/1280px-Kampala.JPG");
+  }
+
+  .home-hero .hero-carousel[data-active-index="2"]::before {
+    background-image: url("https://upload.wikimedia.org/wikipedia/commons/4/47/Queen_Elizabeth_national_park.jpg");
+  }
+
+  .home-hero .hero-carousel[data-active-index="3"]::before {
+    background-image: url("https://upload.wikimedia.org/wikipedia/commons/1/1b/Evening_sunset_at_Kisasi_Hill_in_Kampala%2C_Uganda_with_scattered-clouds.jpg");
+  }
+
+  .home-hero .hero-carousel[data-active-index="4"]::before {
+    background-image: url("https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Lake_Bunyonyi%2C_Uganda.jpg/1280px-Lake_Bunyonyi%2C_Uganda.jpg");
+  }
+
+  .home-hero .hero-carousel[data-active-index="5"]::before {
+    background-image: url("https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Murchison_Falls%2C_Uganda_01.jpg/1280px-Murchison_Falls%2C_Uganda_01.jpg");
+  }
+
+  .home-hero .hero-carousel[data-active-index="6"]::before {
+    background-image: url("https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Rwenzori_Mountains.jpg/1280px-Rwenzori_Mountains.jpg");
+  }
+
+  .home-hero .hero-carousel[data-active-index="7"]::before {
+    background-image: url("https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Kidepo_Valley_National_Park.jpg/1280px-Kidepo_Valley_National_Park.jpg");
+  }
+
+  .home-hero .hero-carousel[data-active-index="8"]::before {
+    background-image: url("https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Jinja_source_of_Nile.jpg/1280px-Jinja_source_of_Nile.jpg");
+  }
+
+  .home-hero .hero-carousel[data-active-index="9"]::before {
+    background-image: url("https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Siipi_falls_kapchorwa.jpg/1280px-Siipi_falls_kapchorwa.jpg");
+  }
+
+  .hero-slide-caption {
+    border: 1px solid rgb(255 255 255 / 34%);
+    border-left: 2px solid var(--sh-flag-yellow);
+    background: rgb(17 16 15 / 56%);
+    -webkit-backdrop-filter: blur(16px) saturate(132%);
+    backdrop-filter: blur(16px) saturate(132%);
+  }
+
+  /* The image stays visually fixed while the hero content and page move past it. */
+  @media (min-width: 821px) and (prefers-reduced-motion: no-preference) {
+    :root[data-motion-paused="no"] .home-hero .hero-carousel::before {
+      background-attachment: fixed;
+    }
+
+    :root[data-motion-paused="no"] .home-hero .hero-carousel-slide img {
+      opacity: 0;
+    }
+  }
+
+  /* Fixed backgrounds are inconsistent on mobile; retain a real image fallback. */
+  @media (max-width: 820px) {
+    .home-hero .hero-carousel::before {
+      background-image: none !important;
+      background-attachment: scroll;
+    }
+
+    .home-hero .hero-carousel-slide img {
+      opacity: 1;
+    }
+
+    .home-hero-content {
+      padding: clamp(1.4rem, 6vw, 2.5rem) clamp(1rem, 4vw, 1.6rem);
+    }
+
+    .home-hero .hero-actions {
+      max-width: 100%;
+    }
+
+    .home-hero .hero-actions .button {
+      width: min(100%, 340px);
+      max-width: 100%;
+    }
+  }
+
+  /* Editorial images move more slowly than the document for a restrained depth effect. */
+  .parallax-photo,
+  .hero-image img,
+  .image-story-card img {
+    display: block;
+    transform: scale(1.08);
+    transform-origin: center;
+  }
+
+  @supports (animation-timeline: view()) {
+    .parallax-photo,
+    .hero-image img,
+    .image-story-card img {
+      animation-name: media-image-parallax;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+
+    @keyframes media-image-parallax {
+      from { transform: scale(1.12) translateY(4%); }
+      to { transform: scale(1.12) translateY(-4%); }
+    }
+  }
+
+  .article-template figure,
+  .gallery-grid figure,
+  .cabinet-photo,
+  .hero-image {
+    overflow: clip;
+  }
+
+  .article-template figure img,
+  .gallery-grid figure img,
+  .cabinet-photo img,
+  .hero-image img,
+  .image-story-card img {
+    max-width: 100%;
+    will-change: transform;
+  }
+
+  /* Restrained frosted glass: navigation and transient interface first. */
+  .site-header {
+    background: rgb(255 254 250 / 88%);
+    -webkit-backdrop-filter: blur(18px) saturate(132%);
+    backdrop-filter: blur(18px) saturate(132%);
+  }
+
+  .primary-navigation {
+    background: rgb(17 16 15 / 90%);
+    -webkit-backdrop-filter: blur(18px) saturate(132%);
+    backdrop-filter: blur(18px) saturate(132%);
+  }
+
+  .mega-menu,
+  .search-dialog,
+  .concept-notice-dialog,
+  .consent-dialog,
+  .accessibility-panel {
+    border: 1px solid rgb(255 255 255 / 68%);
+    background: var(--sh-glass-paper);
+    box-shadow: var(--sh-glass-shadow);
+    -webkit-backdrop-filter: blur(22px) saturate(140%);
+    backdrop-filter: blur(22px) saturate(140%);
+  }
+
+  /* Reading surfaces use a higher opacity than navigation overlays. */
+  .feature-card,
+  .institution-card,
+  .record-card,
+  .vision-card,
+  .page-intro,
+  .safety-callout,
+  .source-state,
+  .route-aside > div,
+  .faq-list details,
+  .gallery-grid figure,
+  .article-toc,
+  .legal-toc {
+    border-color: rgb(255 255 255 / 72%);
+    background: var(--sh-glass-paper);
+    box-shadow: 0 12px 36px rgb(30 24 18 / 7%);
+    -webkit-backdrop-filter: blur(16px) saturate(128%);
+    backdrop-filter: blur(16px) saturate(128%);
+  }
+
+  .feature-card,
+  .institution-card,
+  .record-card,
+  .access-card,
+  .gallery-grid figure {
+    transition: background-color .22s ease, border-color .22s ease, box-shadow .22s ease, transform .22s ease;
+  }
+
+  .feature-card:hover,
+  .institution-card:hover,
+  .record-card:hover,
+  .access-card:hover {
+    border-color: color-mix(in srgb, var(--sh-accent-red) 34%, white);
+    background: rgb(255 254 250 / 94%);
+    box-shadow: 0 18px 44px rgb(30 24 18 / 11%);
+  }
+
+  .page-header {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: rgb(255 254 250 / 90%);
+    -webkit-backdrop-filter: blur(18px) saturate(132%);
+    backdrop-filter: blur(18px) saturate(132%);
+  }
+
+  .page-header::after {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    background: repeating-radial-gradient(
+      ellipse at 88% 22%,
+      transparent 0 26px,
+      rgb(143 30 45 / 5%) 27px 28px,
+      transparent 29px 43px
+    );
+    content: "";
+    pointer-events: none;
+  }
+
+  .page-header .container {
+    position: relative;
+    z-index: 1;
+  }
+
+  .home-direction {
+    background: rgb(17 16 15 / 90%);
+    -webkit-backdrop-filter: blur(18px) saturate(132%);
+    backdrop-filter: blur(18px) saturate(132%);
+  }
+
+  /* The global display preference disables the hero transition and image parallax. */
+  :root[data-motion-paused="yes"] .parallax-photo,
+  :root[data-motion-paused="yes"] .hero-image img,
+  :root[data-motion-paused="yes"] .image-story-card img {
+    animation: none !important;
+    transform: none !important;
+    will-change: auto;
+  }
+
+  :root[data-motion-paused="yes"] .home-hero .hero-carousel::before {
+    background-attachment: scroll;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .home-hero .hero-carousel::before {
+      background-attachment: scroll !important;
+    }
+
+    .parallax-photo,
+    .hero-image img,
+    .image-story-card img {
+      animation: none !important;
+      transform: none !important;
+      will-change: auto;
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    .site-header,
+    .primary-navigation,
+    .mega-menu,
+    .search-dialog,
+    .concept-notice-dialog,
+    .consent-dialog,
+    .accessibility-panel,
+    .feature-card,
+    .institution-card,
+    .record-card,
+    .vision-card,
+    .page-intro,
+    .safety-callout,
+    .source-state,
+    .route-aside > div,
+    .faq-list details,
+    .gallery-grid figure,
+    .article-toc,
+    .legal-toc {
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+
+    .mega-menu,
+    .search-dialog,
+    .concept-notice-dialog,
+    .consent-dialog,
+    .accessibility-panel,
+    .feature-card,
+    .institution-card,
+    .record-card,
+    .vision-card,
+    .page-intro,
+    .safety-callout,
+    .source-state,
+    .route-aside > div,
+    .faq-list details,
+    .gallery-grid figure,
+    .article-toc,
+    .legal-toc {
+      background: var(--sh-paper);
+    }
+  }
+
+  :root[data-contrast="high"] .home-hero-content {
+    border: 2px solid #ffffff;
+    background: rgb(17 16 15 / 96%);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  :root[data-contrast="high"] .site-header,
+  :root[data-contrast="high"] .primary-navigation,
+  :root[data-contrast="high"] .mega-menu,
+  :root[data-contrast="high"] .search-dialog,
+  :root[data-contrast="high"] .accessibility-panel,
+  :root[data-contrast="high"] .feature-card,
+  :root[data-contrast="high"] .institution-card,
+  :root[data-contrast="high"] .record-card,
+  :root[data-contrast="high"] .page-intro,
+  :root[data-contrast="high"] .safety-callout,
+  :root[data-contrast="high"] .source-state {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  @media (max-width: 620px) {
+    .home-hero {
+      padding: .65rem;
+    }
+
+    .home-hero-content {
+      width: 100%;
+      padding: 1.4rem .9rem 1.6rem;
+    }
+
+    .home-hero h1 {
+      font-size: clamp(2.3rem, 9.5vw, 3.2rem);
+    }
+
+    .home-hero-content > p:not(.hero-independence-note) {
+      font-size: .9rem;
+    }
+  }
+}
