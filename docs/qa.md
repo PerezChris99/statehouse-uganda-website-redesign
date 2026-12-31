@@ -4,7 +4,7 @@
 - **Development branch:** `perez`
 - **Production branch:** `main` (left unchanged by this visual/security pass)
 - **Production baseline:** ready Netlify deploy from the previously merged information-architecture release.
-- **Current visual experience pass:** centred hero, no visible carousel controls, desktop fixed-background parallax, shared image parallax, restrained glass surfaces, global motion pause and keyboard search are implemented on `perez`. A new Netlify preview must be checked against the final pull-request head.
+- **Current visual experience pass:** centred hero, no visible carousel controls, desktop fixed-background parallax, shared image parallax, restrained glass surfaces, global motion pause and keyboard search are implemented on `perez`. Netlify preview deploy `6b3612336872bb07b575b291` is **ready** for commit `871075b5a7a3f7bf238e14ad1fc0b0a3bd1f8aff` at `https://deploy-preview-14--statehouseug-concept.netlify.app`.
 - **Verification policy:** no check is marked passed without a result tied to the exact commit. No CI workflow is used.
 
 ## Changes in this pass
