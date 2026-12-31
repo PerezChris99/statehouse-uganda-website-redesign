@@ -3,11 +3,11 @@ import { act, cleanup, render, screen } from "@testing-library/react";
 import { HeroCrossfade } from "../src/components/media/HeroCrossfade.jsx";
 import { usePrefs } from "../src/store.js";
 
-const slides = Array.from({ length: 10 }, (_, index) => ({
+const slides = Array.from({ length: 7 }, (_, index) => ({
   id: `slide-${index + 1}`,
   url: `https://images.example.test/uganda-${index + 1}.jpg`,
-  alt: `Uganda landscape ${index + 1}`,
-  caption: `Uganda scene ${index + 1}`,
+  alt: `State House scene ${index + 1}`,
+  caption: `State House scene ${index + 1}`,
   credit: `Photographer ${index + 1}`,
   sourceUrl: `https://commons.wikimedia.org/wiki/File:Uganda_${index + 1}.jpg`,
   license: "CC BY-SA 4.0",
@@ -38,16 +38,16 @@ function allowMotion() {
   });
 }
 
-describe("ten-image hero slideshow", () => {
-  it("renders ten approved photographs without manual carousel controls", () => {
+describe("seven-image State House hero slideshow", () => {
+  it("renders seven approved State House and presidential photographs without manual carousel controls", () => {
     allowMotion();
     const { container } = render(<HeroCrossfade slides={slides} />);
 
-    expect(screen.getByRole("region", { name: "Photographs of Uganda" })).toBeInTheDocument();
-    expect(container.querySelectorAll(".hero-carousel-slide")).toHaveLength(10);
-    expect(container.querySelectorAll(".hero-carousel-slide img")).toHaveLength(10);
+    expect(screen.getByRole("region", { name: "State House and presidential activities" })).toBeInTheDocument();
+    expect(container.querySelectorAll(".hero-carousel-slide")).toHaveLength(7);
+    expect(container.querySelectorAll(".hero-carousel-slide img")).toHaveLength(7);
     expect(screen.queryByRole("button")).not.toBeInTheDocument();
-    expect(container.querySelectorAll(".hero-carousel-dots > span")).toHaveLength(10);
+    expect(container.querySelector(".hero-carousel-ui")).toBeNull();
     expect(screen.getByText("Photographer 1")).toBeInTheDocument();
 
     const images = [...container.querySelectorAll(".hero-carousel-slide img")];
@@ -92,7 +92,7 @@ describe("ten-image hero slideshow", () => {
   });
 
   it("does not render an incomplete or unapproved slideshow", () => {
-    const incomplete = slides.slice(0, 9);
+    const incomplete = slides.slice(0, 6);
     const unapproved = slides.map((slide, index) => index === 4 ? { ...slide, rightsStatus: "pending" } : slide);
     const { rerender, container } = render(<HeroCrossfade slides={incomplete} />);
     expect(container.querySelector("[data-hero-crossfade]")).toBeNull();
