@@ -270,3 +270,10 @@ Verification remains: Vitest, ESLint, Stylelint, Playwright, axe, Lighthouse and
 - Long-form reading pages, FAQs, sitemap, timelines and the constitutional atlas retain their deliberate reading order. Tables remain horizontally scrollable inside their own wrappers and must not expand the page.
 - Added `tests/e2e/responsive-audit.spec.js` to exercise every static route and representative dynamic route at 10 viewport widths, checking document width and visible element bounds. A separate assertion checks the three primary overview grids at 390px and 320px.
 - Verification limitation: the GitHub-connected editing session did not include a local Node project checkout or dependency runtime. Vitest, ESLint, Stylelint and Playwright were not run here. Netlify preview build status and browser/device visual verification remain separate checks; no 100% device pass is claimed.
+
+
+## Responsive audit follow-up — 31 December 2026
+- Corrected the route-specific constitutional Article reference grid so the normal mobile breakpoint uses two columns and the narrowest width uses one.
+- Made wide data-table scroll regions explicit for responsive overflow regression testing.
+- Expanded Playwright coverage to the route inventory plus parameterised samples and 13 viewport widths through 1920px; added overview-card, bottom-dock and 200% root text-size checks.
+- Execution status for this revision: Playwright, Vitest, ESLint and Stylelint **not run** in this session because no local Node/browser execution environment or available Netlify Agent Runner was exposed. Do not treat the tests as passed until run against this commit.
