@@ -19,15 +19,15 @@ export const heroSlides = [
   },
   {
     id: "kampala-city",
-    url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Kampala.JPG/960px-Kampala.JPG",
+    url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Kampala.JPG/1280px-Kampala.JPG",
     alt: "Panoramic view across central Kampala and its surrounding hills",
     caption: "Kampala",
     credit: "Vebjorl",
     sourceUrl: "https://commons.wikimedia.org/wiki/File:Kampala.JPG",
     license: "CC BY-SA 4.0",
     licenseUrl: ccBySa4,
-    width: 960,
-    height: 640,
+    width: 1280,
+    height: 853,
     rightsStatus: "approved"
   },
   {
@@ -57,16 +57,16 @@ export const heroSlides = [
     rightsStatus: "approved"
   },
   {
-    id: "parliament-of-uganda",
-    url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/The_Parliament_of_the_Republic_of_Uganda.jpg/1280px-The_Parliament_of_the_Republic_of_Uganda.jpg",
-    alt: "The exterior of the Parliament of the Republic of Uganda in Kampala",
-    caption: "Parliament of Uganda",
-    credit: "DitektivUg",
-    sourceUrl: "https://commons.wikimedia.org/wiki/File:The_Parliament_of_the_Republic_of_Uganda.jpg",
-    license: "CC BY-SA 4.0",
-    licenseUrl: ccBySa4,
+    id: "lake-bunyonyi",
+    url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Lake_Bunyonyi%2C_Uganda.jpg/1280px-Lake_Bunyonyi%2C_Uganda.jpg",
+    alt: "A wide view across Lake Bunyonyi and its forested hills in south-western Uganda",
+    caption: "Lake Bunyonyi",
+    credit: "flowcomm",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Lake_Bunyonyi,_Uganda.jpg",
+    license: "CC BY 2.0",
+    licenseUrl: "https://creativecommons.org/licenses/by/2.0",
     width: 1280,
-    height: 764,
+    height: 853,
     rightsStatus: "approved"
   },
   {
