@@ -299,6 +299,7 @@ function Footer() {
       <div className="footer-legal"><div className="container footer-legal-inner">
         <span>Independent concept · Demonstration only</span>
         <nav aria-label="Legal links"><Link to="/legal/privacy">Privacy</Link><Link to="/legal/terms">Terms</Link><Link to="/legal/cookies">Cookies</Link><Link to="/legal/accessibility">Accessibility</Link><Link to="/legal/verify-official-site">Verify official site</Link><Link to="/sitemap">Sitemap</Link></nav>
+        <a className="footer-designed-by" href="https://kweeziperez.com" target="_blank" rel="noopener noreferrer">Designed by Perez</a>
       </div></div>
     </footer>
   );
