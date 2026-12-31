@@ -4,7 +4,7 @@
 - **Development branch:** `perez`
 - **Production branch:** `main` (left unchanged by this visual/security pass)
 - **Production baseline:** ready Netlify deploy from the previously merged information-architecture release.
-- **Current visual/security pass:** source changes committed on `perez`; deployment and browser verification pending.
+- **Current visual/security pass:** Netlify preview build ready for commit `6a308fc27ee3479a2dc19ded0bcc973aaf9196e1`; deploy ID `6b3608b0d267d19e3e519fc3`; preview `https://deploy-preview-13--statehouseug-concept.netlify.app`. Browser verification remains pending.
 - **Verification policy:** no check is marked passed without a result tied to the exact commit. No CI workflow is used.
 
 ## Changes in this pass
@@ -36,13 +36,15 @@
 - Verified `netlify.toml` no longer suppresses npm audit.
 - Updated a slideshow test to check ten images, source links, pause/direct-selection controls and absence of arrows/counter.
 
-These are source inspections, not a successful build or browser test.
+Netlify confirms the Vite build and prerender for commit `6a308fc27ee3479a2dc19ded0bcc973aaf9196e1` reached ready state: 52 generated pages, four changed assets, five redirects and six header rules processed without errors. This is build/deploy evidence only, not browser QA.
 
 ## Not run / not verified
 
+The deploy preview is available at https://deploy-preview-13--statehouseug-concept.netlify.app. The screenshot and live browser rendering were not accessible for manual visual inspection in this session.
+
 | Check | Status |
 |---|---|
-| Netlify build for this visual/security revision | Pending |
+| Netlify build for this visual/security revision | Ready |
 | Vitest / React Testing Library | Not run |
 | ESLint | Not run |
 | Stylelint | Not run |
