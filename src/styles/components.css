@@ -880,7 +880,8 @@
     font-size: .76rem;
     line-height: 1.5;
   }
-  .hero-carousel {
+  .home-hero .hero-carousel {
+    display: block;
     position: absolute;
     z-index: 2;
     inset: 0;
