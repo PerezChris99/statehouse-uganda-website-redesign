@@ -58,3 +58,10 @@ Run Lighthouse at 320/768/1440 and the requested six representative page classes
 ## Build gate investigation — 31 December 2026
 
 A Netlify preview using `npm test && npm run build` failed during the build stage with a non-zero exit code (2). The GitHub check only exposed the generic "Build script returned non-zero exit code" status; the connected Netlify tool did not expose the detailed build output, and the Netlify Agent Runner is unavailable for this account. The build command was returned to `npm run build` to isolate the app build and image pipeline. That deployment reached ready. This means Vite build/prerender passed; it does **not** establish that Vitest passed. Keep unit tests marked not run/unverified until run output is available.
+
+## Homepage slideshow source correction — 31 December 2026
+
+- Production edge request logs showed HTTP 400 responses for all attempted homepage image CDN transformations. The application requested 1600px Wikimedia thumbnail paths, but the current Commons file pages list 1280px as the available large thumbnail size for these source files.
+- Replaced the unavailable paths with 1280px thumbnails and normalized all thumbnail hosts. The first-slide HTML preload now requests the valid 1280px image directly; React continues to use responsive Netlify Image CDN candidates with the source URL as a fallback.
+- Removed the exact-seven slideshow gate so an incomplete list of approved photographs cannot remove the entire homepage hero.
+- The smaller available source dimensions should reduce initial image transfer, but successful transformed responses, bytes transferred, LCP, cache performance and mobile rendering must be rechecked after deployment. No performance target is marked passed by this source correction alone.
