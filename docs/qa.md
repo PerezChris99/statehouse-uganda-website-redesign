@@ -244,3 +244,11 @@ Verification remains: Vitest, ESLint, Stylelint, Playwright, axe, Lighthouse and
 - Removed the exact-seven render gate. If a slide is removed or loses approval metadata, the remaining approved images still render.
 - Added regression tests for all seven asset paths and partial approved slide sets.
 - Build, unit-test and post-deploy image response verification are required before closing this issue. No browser screenshot or device-level visual result is claimed.
+
+
+## Mobile dock recovery and mobile hero parallax — 31 December 2026
+
+- Restored `.mobile-tabbar` to viewport-fixed positioning, full viewport width, and a zero bottom offset. Safe-area inset is now internal padding so the visual dock surface reaches the screen edge without covering the home-indicator region.
+- Moved the mobile navigation to a `document.body` portal. This keeps the fixed dock and More sheet outside the sticky header's blur/stacking context.
+- Added scroll-linked hero image movement on touch-sized screens. The translation is capped at 54px, updated in a passive scroll handler via `requestAnimationFrame`, and respects the global motion pause and OS reduced-motion preference.
+- Source-level review completed. Automated build, screenshot comparison, touch-device navigation, orientation changes, and reduced-motion verification are still outstanding.
