@@ -18,12 +18,10 @@ const slides = Array.from({ length: 7 }, (_, index) => ({
   rightsStatus: "approved"
 }));
 
-const STORAGE_KEY = "statehouse-hero-cycle-anchor-v1";
 let preloadedImages = [];
 
 afterEach(() => {
   cleanup();
-  localStorage.clear();
   usePrefs.setState({ pauseMotion: false });
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
@@ -88,6 +86,7 @@ describe("State House hero slideshow", () => {
     expect(images[0]).toHaveAttribute("loading", "eager");
     expect(images[1]).toHaveAttribute("loading", "eager");
     expect(container.querySelector(".hero-carousel")).toHaveAttribute("data-active-index", "0");
+    expect(container.querySelector(".hero-carousel")).toHaveAttribute("data-interval-ms", "5000");
   });
 
   it("uses available 1280px Wikimedia thumbnail variants for all homepage slides", () => {
@@ -99,26 +98,32 @@ describe("State House hero slideshow", () => {
       expect(Number.isInteger(slide.height)).toBe(true);
     }
   });
-  it("advances on the five-second wall-clock boundary once the next image is decoded", async () => {
+  it("holds each photograph for five full seconds before advancing", async () => {
     allowMotion();
     vi.useFakeTimers();
-    localStorage.setItem(STORAGE_KEY, String(Date.now()));
     Object.defineProperty(document, "visibilityState", { configurable: true, value: "visible" });
     const { container } = render(<HeroCrossfade slides={slides} />);
+    const carousel = container.querySelector(".hero-carousel");
+
+    expect(carousel).toHaveAttribute("data-active-index", "0");
+    await act(async () => {
+      vi.advanceTimersByTime(4999);
+      await Promise.resolve();
+    });
+    expect(carousel).toHaveAttribute("data-active-index", "0");
 
     await act(async () => {
-      vi.advanceTimersByTime(5020);
+      vi.advanceTimersByTime(1);
       await Promise.resolve();
       await Promise.resolve();
       await Promise.resolve();
     });
-    expect(container.querySelector(".hero-carousel")).toHaveAttribute("data-active-index", "1");
+    expect(carousel).toHaveAttribute("data-active-index", "1");
   });
 
   it("keeps the current slide visible until the next photograph finishes loading", async () => {
     allowMotion({ autoLoadImages: false });
     vi.useFakeTimers();
-    localStorage.setItem(STORAGE_KEY, String(Date.now()));
     Object.defineProperty(document, "visibilityState", { configurable: true, value: "visible" });
     const { container } = render(<HeroCrossfade slides={slides} />);
 
@@ -140,19 +145,17 @@ describe("State House hero slideshow", () => {
     expect(container.querySelector(".hero-carousel")).toHaveAttribute("data-active-index", "1");
   });
 
-  it("restores the current wall-clock slide after a page reload", async () => {
+  it("starts with the first photograph instead of skipping to a saved wall-clock position", async () => {
     allowMotion();
     vi.useFakeTimers();
-    localStorage.setItem(STORAGE_KEY, String(Date.now() - 16000));
     Object.defineProperty(document, "visibilityState", { configurable: true, value: "visible" });
     const { container } = render(<HeroCrossfade slides={slides} />);
 
     await act(async () => {
       await Promise.resolve();
       await Promise.resolve();
-      await Promise.resolve();
     });
-    expect(container.querySelector(".hero-carousel")).toHaveAttribute("data-active-index", "3");
+    expect(container.querySelector(".hero-carousel")).toHaveAttribute("data-active-index", "0");
   });
 
   it("applies scroll-linked hero parallax on desktop and updates it as the page scrolls", () => {
@@ -198,7 +201,6 @@ describe("State House hero slideshow", () => {
   it("keeps the image sequence paused when the global motion preference is enabled", () => {
     allowMotion();
     vi.useFakeTimers();
-    localStorage.setItem(STORAGE_KEY, String(Date.now()));
     usePrefs.setState({ pauseMotion: true });
     Object.defineProperty(document, "visibilityState", { configurable: true, value: "visible" });
     const { container } = render(<HeroCrossfade slides={slides} />);

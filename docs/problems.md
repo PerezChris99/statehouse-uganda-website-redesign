@@ -130,3 +130,11 @@ Findings are kept open until the fix is in the branch and the required re-audit 
 - **Root cause:** The final `premium-refinement.css` mobile query explicitly changed the Presidency, State House, Administration and related record grids to one column at widths up to 760px. This overrode the earlier two-column tablet rules. Additional shared grid rules also collapsed at 620px and 580px.
 - **Fix:** Added a final responsive override layer. Institutional overview and suitable feature/card grids now remain two-up from 341px through 760px, with one-column fallback at 340px and below. Long-form content, FAQs, legal pages, timelines and sitemap layouts remain intentionally stacked. Table wrappers retain contained horizontal scrolling.
 - **Re-audit:** Added a Playwright route-wide viewport matrix covering all static route definitions, representative parameter routes and 320/360/375/390/430/768/820/1024/1280/1440px widths. The test suite and local lint/build commands have not been executed in this editing session; preview build and browser-matrix results must be recorded before claiming full device verification.
+
+
+## APP-021 — Homepage slideshow advanced too quickly after reload or resume
+- **Priority:** P2
+- **Root cause:** The carousel used a persisted wall-clock anchor and polled it every 500ms. On a fresh visit or after a long pause, it could jump to the slide position implied by elapsed time instead of giving the first displayed photograph a full five-second dwell.
+- **Fix:** Removed the persisted cycle anchor and polling interval. A per-slide 5,000ms timeout now controls every transition, pauses while the user is interacting or the page is hidden, and restarts a full five seconds when resumed. The next image remains preloaded; source failures still advance to another available approved slide.
+- **Controls:** The hero slideshow renders no manual fast-skip button, slide dots or counter.
+- **Re-audit:** Regression tests now verify that the first slide remains visible through 4,999ms, advances at 5,000ms, starts from the first slide after reload and exposes no manual skip controls. Test execution and real-browser timing verification remain open.
