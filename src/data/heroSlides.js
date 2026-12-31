@@ -16,35 +16,7 @@ export const heroSlides = [
     height: 1707,
     rightsStatus: "approved",
     context: "Photographed 23 January 2025. Community-contributed image; not official State House media."
-  },
-  {
-    id: "state-house-nakasero-02",
-    url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/State_House_Nakasero_02.jpg/2560px-State_House_Nakasero_02.jpg",
-    alt: "Exterior view of State House Nakasero, the presidential residence in Kampala",
-    caption: "State House Nakasero, Kampala",
-    credit: "Ssemmanda will",
-    sourceUrl: "https://commons.wikimedia.org/wiki/File:State_House_Nakasero_02.jpg",
-    license: "CC BY-SA 4.0",
-    licenseUrl: ccBySa4,
-    width: 2560,
-    height: 1362,
-    rightsStatus: "approved",
-    context: "Photographed 23 January 2025. Community-contributed image; not official State House media."
-  },
-  {
-    id: "state-house-nakasero-03",
-    url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/State_House_Nakasero_03.jpg/2560px-State_House_Nakasero_03.jpg",
-    alt: "A second exterior view of the State House Nakasero compound in Kampala",
-    caption: "State House Nakasero",
-    credit: "Ssemmanda will",
-    sourceUrl: "https://commons.wikimedia.org/wiki/File:State_House_Nakasero_03.jpg",
-    license: "CC BY-SA 4.0",
-    licenseUrl: ccBySa4,
-    width: 2560,
-    height: 1385,
-    rightsStatus: "approved",
-    context: "Photographed 23 January 2025. Community-contributed image; not official State House media."
-  },
+  },,
   {
     id: "president-museveni-eddy-kenzo",
     url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Eddy_Kenzo.jpg/2560px-Eddy_Kenzo.jpg",
@@ -58,7 +30,21 @@ export const heroSlides = [
     height: 1707,
     rightsStatus: "approved",
     context: "President Museveni and musician Eddy Kenzo, 28 October 2019. The Commons file is dedicated to the public domain."
-  },
+  },,
+  {
+    id: "state-house-nakasero-02",
+    url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/State_House_Nakasero_02.jpg/2560px-State_House_Nakasero_02.jpg",
+    alt: "Exterior view of State House Nakasero, the presidential residence in Kampala",
+    caption: "State House Nakasero, Kampala",
+    credit: "Ssemmanda will",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:State_House_Nakasero_02.jpg",
+    license: "CC BY-SA 4.0",
+    licenseUrl: ccBySa4,
+    width: 2560,
+    height: 1362,
+    rightsStatus: "approved",
+    context: "Photographed 23 January 2025. Community-contributed image; not official State House media."
+  },,
   {
     id: "president-museveni-hamid-ansari-meeting",
     url: "https://upload.wikimedia.org/wikipedia/commons/f/f7/The_Vice_President%2C_Shri_M._Hamid_Ansari_with_the_President_of_Uganda%2C_Mr._Yoweri_Museveni%2C_at_the_State_House%2C_in_Entebbe,_Uganda_on_February_22,_2017.jpg",
@@ -72,7 +58,21 @@ export const heroSlides = [
     height: 1156,
     rightsStatus: "approved",
     context: "Published by the Press Information Bureau on behalf of the Vice President’s Secretariat; photographed 22 February 2017."
-  },
+  },,
+  {
+    id: "state-house-nakasero-03",
+    url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/State_House_Nakasero_03.jpg/2560px-State_House_Nakasero_03.jpg",
+    alt: "A second exterior view of the State House Nakasero compound in Kampala",
+    caption: "State House Nakasero",
+    credit: "Ssemmanda will",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:State_House_Nakasero_03.jpg",
+    license: "CC BY-SA 4.0",
+    licenseUrl: ccBySa4,
+    width: 2560,
+    height: 1385,
+    rightsStatus: "approved",
+    context: "Photographed 23 January 2025. Community-contributed image; not official State House media."
+  },,
   {
     id: "state-house-entebbe-luncheon",
     url: "https://upload.wikimedia.org/wikipedia/commons/c/c4/The_Vice_President%2C_Shri_M._Hamid_Ansari_and_the_President_of_Uganda,_Mr._Yoweri_Museveni_at_the_Luncheon,_at_the_State_House,_in_Entebbe,_Uganda.jpg",
@@ -86,7 +86,7 @@ export const heroSlides = [
     height: 1809,
     rightsStatus: "approved",
     context: "Published by the Press Information Bureau on behalf of the Vice President’s Secretariat; photographed 22 February 2017."
-  },
+  },,
   {
     id: "third-south-summit-uganda",
     url: "https://upload.wikimedia.org/wikipedia/commons/8/83/Third_South_Summit_of_the_group_of_77_and_China_in_Uganda_2024.jpg",
