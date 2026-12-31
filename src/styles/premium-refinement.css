@@ -1482,3 +1482,69 @@
     }
   }
 }
+
+/* Single full-bleed header colour: no side gutters, split panels or seams. */
+@media (min-width: 901px) {
+  html body .site-header {
+    display: block !important;
+    position: sticky !important;
+    inset-block-start: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: rgb(16 43 62 / 94%) !important;
+    background-color: rgb(16 43 62 / 94%) !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: blur(14px) saturate(130%) !important;
+    backdrop-filter: blur(14px) saturate(130%) !important;
+    overflow: visible !important;
+  }
+
+  html body .site-header::before,
+  html body .site-header::after,
+  html body .site-header > .masthead::before,
+  html body .site-header > .masthead::after,
+  html body .site-header > .primary-navigation::before,
+  html body .site-header > .primary-navigation::after {
+    content: none !important;
+    display: none !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  html body .site-header > .masthead,
+  html body .site-header > .primary-navigation {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+  }
+
+  html body .site-header > .masthead {
+    width: min(1120px, calc(100% - 48px)) !important;
+    max-width: 1120px !important;
+    margin-inline: auto !important;
+  }
+
+  html body .site-header > .primary-navigation {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  html body .site-header .primary-navigation-inner,
+  html body .site-header .masthead-brand,
+  html body .site-header .institutional-wordmark {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+}
