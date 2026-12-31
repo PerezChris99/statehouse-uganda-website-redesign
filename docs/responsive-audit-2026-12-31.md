@@ -44,3 +44,19 @@ The primary overview pages have route-qualified selectors that deliberately set 
 The responsive source changes and regression tests have been committed on the `perez` branch for preview validation. The GitHub-connected editing session did not provide a local Node dependency environment or a checked-out repository, so the Playwright matrix, Vitest, ESLint and Stylelint commands were **not executed in this session**. A successful Netlify build, when reported, verifies the production bundle/prerender only; it does not substitute for running these browser tests.
 
 No real iOS Safari or Android Chrome device pass, manual screenshot comparison, touch/orientation check, or assistive-technology review is claimed here. Those remain explicit verification items.
+
+
+## Follow-up responsive specificity and regression audit — 31 December 2026
+
+### Additional finding
+- The Constitutional overview contains a three-tile Article reference grid. Its route-qualified mobile rule in `premium-refinement.css` had higher selector specificity than the first responsive audit's generic two-column rule. That meant it could remain one column on ordinary phone widths even while the other overview grids had been corrected.
+
+### Changes
+- Added the route-aware `.route-content[data-route] .constitutional-reference-grid` selector to both responsive breakpoints. Reference tiles now follow the same rule as the other overview cards: two columns above 340px and one column at 340px and below.
+- Marked the two intentionally horizontally scrollable data-table wrappers with `data-scroll-region="table"`. The regression audit now exempts only descendants of these explicit table scrollers; generic `overflow:hidden`, `clip` or `auto` ancestors no longer conceal a page overflow defect.
+- Expanded the Playwright width matrix to 13 widths (320–1920px), added checks for all main overview route families, fixed mobile-dock geometry and large root text scaling, and retained representative parameterised route coverage.
+
+### Verification status
+- These changes are committed to the `perez` branch for deploy-preview review.
+- The available Netlify Agent Runner cannot be used on this account plan/credit state, and the connected GitHub editing tools do not provide a local Node/browser runtime. The revised Playwright matrix, Vitest, ESLint and Stylelint have **not been executed** in this session.
+- A successful deploy preview, if obtained, verifies Vite build/prerender/publishing only. It does not establish Playwright pass status or real iOS Safari/Android Chrome rendering. Those remain unverified and are not marked as passed.
