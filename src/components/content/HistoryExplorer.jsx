@@ -41,7 +41,7 @@ export function HistoryExplorer() {
         {events.map((event, index) => (
           <li key={event.id}>
             <article className="history-explorer-event">
-              <time>{event.dateLabel}</time>
+              <span className="history-date-label">{event.dateLabel}</span>
               <div>
                 <span className="history-event-index">{String(index + 1).padStart(2, "0")}</span>
                 <h3>{event.title}</h3>
