@@ -16,7 +16,7 @@
 
 All page summaries are paraphrases. The original publishers remain the authoritative record. Direct source links appear on relevant page sections. Source review date: 31 December 2026.
 
-## Ten-slide hero photography
+## Earlier ten-slide hero photography (superseded)
 
 The homepage uses ten community-contributed Wikimedia Commons photographs. They are not official State House or Presidential Press Unit event images. Each image is identified in the slideshow with a title, photographer, source link and licence link. The State House Nakasero building photograph is explicitly identified as a third-party photograph; its use does not imply State House endorsement, affiliation or authorization.
 
@@ -56,3 +56,34 @@ The HTML shell currently requests DM Sans, Noto Sans and Source Serif 4 from Goo
 ## Release rule
 
 Do not add an official image, logo, Coat of Arms, National Flag, font file, video or full-text republication until the asset owner, source, rights basis, required authority and attribution are recorded. Keep the independent-concept notice and noindex controls in place.
+
+
+## Current homepage slideshow photography
+
+The active homepage slideshow implementation uses seven approved State House and presidential-context photographs, not the earlier ten-image sequence described above. The current source of truth is src/data/heroSlides.js; captions in the UI retain direct file-record and licence links. The earlier ten-image list is retained as historical documentation and must not be treated as the current slide manifest.
+
+The seven current slideshow files are:
+- State House Nakasero 01 — Ssemmanda will — CC BY-SA 4.0.
+- Eddy Kenzo / President Museveni meeting — Ssemmanda will; image metadata credits the PPU photograph to Abu Mwesigwa — CC0 1.0.
+- State House Nakasero 02 — Ssemmanda will — CC BY-SA 4.0.
+- Museveni / Hamid Ansari bilateral meeting — Vice President’s Secretariat, Government of India — GODL-India.
+- State House Nakasero 03 — Ssemmanda will — CC BY-SA 4.0.
+- State House luncheon — Vice President’s Secretariat, Government of India — GODL-India.
+- Third South Summit, Uganda — The President’s Office, Maldives — CC BY 4.0.
+
+## Route-specific page-header photographs added — 31 December 2026
+
+The route-aware images are defined in src/data/pageHeroPhotos.js. Each entry stores a caption, alt text, source file record and licence URL. The implementation uses these contextual images:
+
+| Subject | Photographer / publisher | Licence | Source record |
+|---|---|---|---|
+| Parliament of Uganda | DitektivUg | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:The_Parliament_of_the_Republic_of_Uganda.jpg |
+| Supreme Court of Uganda | Geossegawa | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Uganda_Supreme_court_building_in_Kampala_03.jpg |
+| High Court of Uganda | Alvinategyeka | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:HIGH_COURT_OF_UGANDA.jpg |
+| Coffee farmers | Yesua Aliki Uriah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Coffee_Farmers.jpg |
+| Coffee and banana plantation | Kateregga1 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Coffee_and_banana_plantation_in_Uganda.jpg |
+| School children at a Kampala public-health meeting | CDC Global | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:School_Children_(26147059119).jpg |
+| Victoria Hospital building | Ssemmanda will | CC0 1.0 | https://commons.wikimedia.org/wiki/File:Victoria_Hospital.jpg |
+| Global Health Security Agenda press conference | CDC Global; original credit L. Kgoadi / AF Media Hub | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Closing_Press_Conference_(37948353651).jpg |
+
+These are community-contributed or publisher-provided Commons files, not official State House commissioned photography. The use of a photograph does not imply State House ownership, endorsement or affiliation. The page-header route map associates images with relevant subjects such as constitutional institutions, national development, media, public information and service/contact pages. Closely related detail routes may share a related subject photograph where the source catalogue does not contain a distinct image for every route.
