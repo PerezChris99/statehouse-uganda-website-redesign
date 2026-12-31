@@ -3,8 +3,9 @@ import react from "@vitejs/plugin-react";
 
 export default defineConfig({
   plugins: [react()],
-  server: { host: "0.0.0.0", port: 5173 },
-  preview: { host: "0.0.0.0" },
+  // Keep local development servers off the LAN; they are not public services.
+  server: { host: "127.0.0.1", port: 5173 },
+  preview: { host: "127.0.0.1" },
   test: {
     environment: "jsdom",
     setupFiles: "./tests/setup.js",
@@ -13,7 +14,10 @@ export default defineConfig({
   },
   build: {
     target: "es2020",
-    sourcemap: true,
+    // Do not publish source maps: production source is already distributed
+    // as readable client-side JavaScript and maps unnecessarily expose paths
+    // and original source content.
+    sourcemap: false,
     // Vite 8 uses Rolldown; Rollup's object-form manualChunks is unsupported.
     rolldownOptions: {
       output: {
