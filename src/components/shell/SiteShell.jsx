@@ -1,157 +1,318 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, NavLink, useNavigate } from "react-router-dom";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { Search, Menu, X, ChevronDown } from "lucide-react";
+import { Search, X, ChevronDown, Home, Users, Landmark, Building2, MoreHorizontal, ArrowUpRight } from "lucide-react";
 import { navigation, officialFacts, socialChannels } from "../../content.js";
 import { usePrefs } from "../../store.js";
 import { CookieConsent } from "./consent/CookieConsent.jsx";
 import { FirstVisitNotice } from "./consent/FirstVisitNotice.jsx";
 import { AccessibilityToolbar } from "./AccessibilityToolbar.jsx";
 
-function UtilityBar() {
-  const {t}=useTranslation();
-  const language=usePrefs((state)=>state.language);
-  const setLanguage=usePrefs((state)=>state.setLanguage);
-  return <div className="utility-bar">
-    <p>{t("concept")}</p>
-    <div className="utility-actions">
-      <label className="sr-only" htmlFor="site-language">{t("language")}</label>
-      <select id="site-language" value={language} onChange={(event)=>setLanguage(event.target.value)}>
-        <option value="en">English</option><option value="lg">Luganda</option><option value="sw">Kiswahili</option>
-      </select>
-      <a href="tel:+256414231900">+256 414 231 900</a>
-      <Link to="/contact-us">{t("contact")}</Link><Link to="/state-house-anti-corruption-unit">Report corruption</Link>
+function SearchDialog({ open, onClose }) {
+  const [query, setQuery] = useState("");
+  const inputRef = useRef(null);
+  const navigate = useNavigate();
+  const { t } = useTranslation();
+
+  useEffect(() => {
+    if (open) inputRef.current?.focus();
+  }, [open]);
+
+  if (!open) return null;
+
+  const trapFocus = (event) => {
+    if (event.key !== "Tab") return;
+    const nodes = event.currentTarget.querySelectorAll('button:not([disabled]),input:not([disabled]),a[href],[tabindex]:not([tabindex="-1"])');
+    const first = nodes[0];
+    const last = nodes[nodes.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last?.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first?.focus();
+    }
+  };
+
+  return (
+    <div className="search-overlay" role="presentation" onMouseDown={(event) => {
+      if (event.target === event.currentTarget) onClose();
+    }}>
+      <section className="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-dialog-title" onKeyDown={trapFocus}>
+        <button className="icon-button search-dialog-close" type="button" onClick={onClose} aria-label={t("close")}><X aria-hidden="true" /></button>
+        <span className="eyebrow">PUBLIC INFORMATION DIRECTORY</span>
+        <h2 id="search-dialog-title">{t("search")}</h2>
+        <form onSubmit={(event) => {
+          event.preventDefault();
+          navigate("/search?q=" + encodeURIComponent(query.trim()));
+          onClose();
+        }}>
+          <label className="sr-only" htmlFor="site-search-input">Search pages and public information</label>
+          <input ref={inputRef} id="site-search-input" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search pages, speeches, bills and initiatives" maxLength={120} />
+          <button className="button button-primary" type="submit" disabled={!query.trim()}>{t("search")}</button>
+        </form>
+        <p>Searches the route directory and approved demonstration content only. No external search service is contacted.</p>
+        <div className="search-suggestions">
+          <span>Suggested searches</span>
+          {["State House mandate", "Cabinet", "Assented Bills", "Presidential Initiatives", "Past Presidents"].map((suggestion) => (
+            <button type="button" key={suggestion} onClick={() => setQuery(suggestion)}>{suggestion}</button>
+          ))}
+        </div>
+      </section>
     </div>
-  </div>;
+  );
 }
 
-function SearchDialog({open,onClose}) {
-  const [query,setQuery]=useState("");
-  const inputRef=useRef(null);
-  const navigate=useNavigate();
-  const {t}=useTranslation();
-  useEffect(()=>{
-    if(open){inputRef.current?.focus();}
-  },[open]);
-  if(!open)return null;
-  const trapFocus=(event)=>{
-    if(event.key!=="Tab")return;
-    const nodes=event.currentTarget.querySelectorAll('button:not([disabled]),input:not([disabled]),a[href],[tabindex]:not([tabindex="-1"])');
-    const first=nodes[0],last=nodes[nodes.length-1];
-    if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus();}
-    else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus();}
-  };
-  return <div className="search-overlay" role="presentation" onMouseDown={(event)=>{if(event.target===event.currentTarget)onClose();}}>
-    <section className="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-dialog-title" onKeyDown={trapFocus}>
-      <button className="icon-button search-dialog-close" type="button" onClick={onClose} aria-label={t("close")}><X/></button>
-      <span className="eyebrow">PUBLIC INFORMATION DIRECTORY</span>
-      <h2 id="search-dialog-title">{t("search")}</h2>
-      <form onSubmit={(event)=>{event.preventDefault();navigate("/search?q="+encodeURIComponent(query.trim()));onClose();}}>
-        <label className="sr-only" htmlFor="site-search-input">Search pages and public information</label>
-        <input ref={inputRef} id="site-search-input" value={query} onChange={(event)=>setQuery(event.target.value)} placeholder="Search pages, speeches, bills and initiatives" maxLength={120}/>
-        <button className="button button-primary" type="submit" disabled={!query.trim()}>{t("search")}</button>
-      </form>
-      <p>Searches the route directory and approved demonstration content only. No external search service is contacted.</p>
-      <div className="search-suggestions"><span>Suggested searches</span>{["State House mandate","Cabinet","Assented Bills","Presidential Initiatives","Past Presidents"].map((suggestion)=><button type="button" key={suggestion} onClick={()=>setQuery(suggestion)}>{suggestion}</button>)}</div>
-    </section>
-  </div>;
+const mobilePrimaryLinks = [
+  { label: "Home", to: "/", Icon: Home, end: true },
+  { label: "Presidency", to: "/the-presidency", Icon: Users },
+  { label: "State House", to: "/the-state-house", Icon: Landmark },
+  { label: "Government", to: "/the-government", Icon: Building2 }
+];
+const mobileMorePaths = [
+  "/national-priorities", "/presidential-initiatives", "/media-centre",
+  "/public-information", "/contact-us", "/about-uganda", "/faqs",
+  "/sitemap", "/state-house-anti-corruption-unit"
+];
+
+function MobileNavigation({ moreOpen, onToggleMore, onCloseMore, onSearch, closeButtonRef, moreButtonRef, language, setLanguage }) {
+  const location = useLocation();
+  const moreActive = mobileMorePaths.some((path) => location.pathname === path || location.pathname.startsWith(path + "/"));
+
+  return (
+    <div className="mobile-navigation" data-mobile-dock-root>
+      {moreOpen && <button className="mobile-more-scrim" type="button" aria-label="Close the additional navigation menu" onClick={onCloseMore} />}
+      <section className="mobile-more-sheet" id="mobile-more-sheet" aria-labelledby="mobile-more-title" hidden={!moreOpen}>
+        <div className="mobile-more-heading">
+          <div><span className="eyebrow">SITE DIRECTORY</span><h2 id="mobile-more-title">All sections</h2></div>
+          <button ref={closeButtonRef} className="mobile-more-close" type="button" onClick={onCloseMore} aria-label="Close additional navigation"><X aria-hidden="true" /></button>
+        </div>
+        <div className="mobile-more-tools">
+          <button type="button" className="mobile-more-search" onClick={onSearch}>
+            <Search aria-hidden="true" /><span>Search the site</span><ArrowUpRight aria-hidden="true" />
+          </button>
+          <label className="mobile-language-control" htmlFor="mobile-site-language">
+            Language
+            <select id="mobile-site-language" value={language} onChange={(event) => setLanguage(event.target.value)}>
+              <option value="en">English</option><option value="lg">Luganda</option><option value="sw">Kiswahili</option>
+            </select>
+          </label>
+        </div>
+        <div className="mobile-more-groups">
+          {navigation.map((item) => (
+            <section className="mobile-more-group" key={item.to}>
+              <h3><Link to={item.to} onClick={onCloseMore}>{item.label}</Link></h3>
+              <ul>{(item.children || []).map(([label, to]) => (
+                <li key={to}><Link to={to} onClick={onCloseMore}>{label}</Link></li>
+              ))}</ul>
+            </section>
+          ))}
+        </div>
+        <section className="mobile-more-extras" aria-labelledby="mobile-more-extras-title">
+          <h3 id="mobile-more-extras-title">More information</h3>
+          <div>
+            <Link to="/about-uganda" onClick={onCloseMore}>About Uganda</Link>
+            <Link to="/faqs" onClick={onCloseMore}>FAQs</Link>
+            <Link to="/contact-us" onClick={onCloseMore}>Contact information</Link>
+            <Link to="/contact-us/protocol" onClick={onCloseMore}>Protocol and visits</Link>
+            <Link to="/state-house-anti-corruption-unit" onClick={onCloseMore}>Anti-Corruption Unit</Link>
+            <Link to="/sitemap" onClick={onCloseMore}>Sitemap</Link>
+            <Link to="/legal/accessibility" onClick={onCloseMore}>Accessibility</Link>
+            <Link to="/legal/verify-official-site" onClick={onCloseMore}>Verify the official website</Link>
+          </div>
+        </section>
+        <p className="mobile-more-notice">Independent concept · Demonstration only · Not a government service.</p>
+      </section>
+
+      <nav className="mobile-tabbar" aria-label="Mobile primary navigation">
+        {mobilePrimaryLinks.map(({ label, to, Icon, end }) => (
+          <NavLink key={to} to={to} end={end} className={({ isActive }) => isActive ? "mobile-tab is-active" : "mobile-tab"} onClick={onCloseMore}>
+            <Icon aria-hidden="true" /><span>{label}</span>
+          </NavLink>
+        ))}
+        <button ref={moreButtonRef} className={moreOpen || moreActive ? "mobile-tab mobile-tab-more is-active" : "mobile-tab mobile-tab-more"} type="button" aria-expanded={moreOpen} aria-controls="mobile-more-sheet" onClick={onToggleMore}>
+          {moreOpen ? <X aria-hidden="true" /> : <MoreHorizontal aria-hidden="true" />}<span>More</span>
+        </button>
+      </nav>
+    </div>
+  );
 }
 
 function Header() {
-  const [mobileOpen,setMobileOpen]=useState(false);
-  const [activeMenu,setActiveMenu]=useState(null);
-  const [searchOpen,setSearchOpen]=useState(false);
-  const menuTrigger=useRef(null);
-  const activeMenuTrigger=useRef(null);
-  const searchTrigger=useRef(null);
-  const {t}=useTranslation();
-  const closeSearch=()=>{setSearchOpen(false);searchTrigger.current?.focus();};
+  const [activeMenu, setActiveMenu] = useState(null);
+  const [moreOpen, setMoreOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchOrigin, setSearchOrigin] = useState("desktop");
+  const activeMenuTrigger = useRef(null);
+  const searchTrigger = useRef(null);
+  const moreButtonRef = useRef(null);
+  const moreCloseButtonRef = useRef(null);
+  const { t } = useTranslation();
+  const language = usePrefs((state) => state.language);
+  const setLanguage = usePrefs((state) => state.setLanguage);
 
-  const closeMenus=({restoreFocus=false}={})=>{
-    const target=activeMenuTrigger.current||menuTrigger.current;
-    activeMenuTrigger.current=null;
+  const openSearch = (origin = "desktop") => {
+    setSearchOrigin(origin);
+    setSearchOpen(true);
     setActiveMenu(null);
-    setMobileOpen(false);
-    if(restoreFocus)target?.focus();
+  };
+  const closeSearch = () => {
+    setSearchOpen(false);
+    if (searchOrigin === "mobile") {
+      setMoreOpen(false);
+      moreButtonRef.current?.focus();
+    } else {
+      searchTrigger.current?.focus();
+    }
+  };
+  const closeMore = ({ restoreFocus = false } = {}) => {
+    setMoreOpen(false);
+    if (restoreFocus) moreButtonRef.current?.focus();
+  };
+  const closeMenus = ({ restoreFocus = false } = {}) => {
+    const target = activeMenuTrigger.current;
+    activeMenuTrigger.current = null;
+    setActiveMenu(null);
+    if (restoreFocus) target?.focus();
   };
 
-  useEffect(()=>{
-    const onKeyDown=(event)=>{
-      if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="k"){
+  useEffect(() => {
+    if (moreOpen) moreCloseButtonRef.current?.focus();
+  }, [moreOpen]);
+
+  useEffect(() => {
+    const onKeyDown = (event) => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
-        setSearchOpen(true);
+        openSearch("desktop");
         return;
       }
-      if(event.key==="Escape"){
-        if(searchOpen){closeSearch();}
-        if(activeMenu!==null||mobileOpen)closeMenus({restoreFocus:true});
+      if (event.key === "Escape") {
+        if (searchOpen) closeSearch();
+        if (activeMenu !== null) closeMenus({ restoreFocus: true });
+        if (moreOpen) closeMore({ restoreFocus: true });
       }
     };
-    const onPointerDown=(event)=>{
-      if(!event.target.closest?.("[data-navigation-root]")&&(activeMenu!==null||mobileOpen))closeMenus();
+    const onPointerDown = (event) => {
+      const target = event.target;
+      if (!target.closest?.("[data-navigation-root]") && activeMenu !== null) closeMenus();
+      if (!target.closest?.("[data-mobile-dock-root]") && moreOpen) closeMore();
     };
-    document.addEventListener("keydown",onKeyDown);
-    document.addEventListener("pointerdown",onPointerDown);
-    return ()=>{document.removeEventListener("keydown",onKeyDown);document.removeEventListener("pointerdown",onPointerDown);};
-  },[activeMenu,mobileOpen,searchOpen]);
+    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("pointerdown", onPointerDown);
+    };
+  }, [activeMenu, moreOpen, searchOpen]);
 
-  return <header className="site-header">
-    <UtilityBar/>
-    <div className="masthead container">
-      <Link className="institutional-wordmark" to="/" aria-label="State House Uganda concept homepage" onClick={()=>closeMenus()}>
-        <span className="wordmark-kicker">THE REPUBLIC OF UGANDA</span>
-        <span className="wordmark-title">State House</span>
-        <span className="wordmark-subtitle">The Presidency</span>
-      </Link>
-      <div className="masthead-actions">
-        <Link className="masthead-contact" to="/contact-us">{t("contact")}</Link>
-        <button ref={menuTrigger} className="icon-button mobile-menu-toggle" type="button" aria-expanded={mobileOpen} aria-controls="primary-navigation" aria-label={mobileOpen?t("closeMenu"):t("openMenu")} onClick={()=>{setMobileOpen((value)=>!value);setActiveMenu(null);}}>{mobileOpen?<X/>:<Menu/>}</button>
+  return (
+    <header className="site-header">
+      <div className="masthead container">
+        <div className="masthead-brand">
+          <Link className="institutional-wordmark" to="/" aria-label="State House Uganda concept homepage" onClick={() => closeMenus()}>
+            <span className="wordmark-kicker">THE REPUBLIC OF UGANDA</span>
+            <span className="wordmark-title">State House</span>
+            <span className="wordmark-subtitle">The Presidency</span>
+          </Link>
+          <span className="masthead-concept-label"><span>INDEPENDENT CONCEPT</span>Demonstration only</span>
+        </div>
+        <div className="masthead-actions">
+          <label className="masthead-language" htmlFor="site-language">
+            <span className="sr-only">{t("language")}</span>
+            <select id="site-language" value={language} onChange={(event) => setLanguage(event.target.value)}>
+              <option value="en">EN</option><option value="lg">LG</option><option value="sw">SW</option>
+            </select>
+          </label>
+          <a className="masthead-phone" href="tel:+256414231900">+256 414 231 900</a>
+          <Link className="masthead-contact" to="/contact-us">{t("contact")}</Link>
+        </div>
       </div>
-    </div>
-    <nav className={`primary-navigation ${mobileOpen?"is-open":""}`} id="primary-navigation" aria-label="Main navigation" data-navigation-root>
-      <div className="container primary-navigation-inner">
-        <NavLink end to="/" onClick={()=>closeMenus()}>{t("home")}</NavLink>
-        {navigation.map((item)=>(
-          <div className="navigation-item" key={item.to}>
-            {item.children ? <>
-              <button className="navigation-trigger" type="button" aria-expanded={activeMenu===item.label} aria-controls={`menu-${item.to.replaceAll("/","-").replaceAll(":","")}`} onClick={(event)=>{activeMenuTrigger.current=event.currentTarget;setActiveMenu((current)=>current===item.label?null:item.label);}}>
-                {item.label}<ChevronDown size={14} aria-hidden="true"/>
-              </button>
-              <div id={`menu-${item.to.replaceAll("/","-").replaceAll(":","")}`} className={`mega-menu ${activeMenu===item.label?"is-open":""}`} hidden={activeMenu!==item.label}>
-                <div className="mega-menu-heading"><span>{item.label}</span><Link to={item.to} onClick={()=>closeMenus()}>View overview →</Link></div>
-                <div className="mega-menu-links">{item.children.map(([label,to])=><Link key={to} to={to} onClick={()=>closeMenus()}>{label}</Link>)}</div>
-              </div>
-            </> : <NavLink to={item.to} onClick={()=>closeMenus()}>{item.label}</NavLink>}
-          </div>
-        ))}
-        <button ref={searchTrigger} className="navigation-search" type="button" onClick={()=>setSearchOpen(true)} aria-label={t("search")} aria-keyshortcuts="Control+K Meta+K"><Search size={18}/></button>
-      </div>
-    </nav>
-    <SearchDialog open={searchOpen} onClose={closeSearch}/>
-  </header>;
+
+      <nav className="primary-navigation" id="primary-navigation" aria-label="Main navigation" data-navigation-root>
+        <div className="container primary-navigation-inner">
+          <NavLink end to="/" onClick={() => closeMenus()}>{t("home")}</NavLink>
+          {navigation.map((item) => (
+            <div className="navigation-item" key={item.to}>
+              {item.children ? (
+                <>
+                  <button className="navigation-trigger" type="button" aria-expanded={activeMenu === item.label} aria-controls={`menu-${item.to.replaceAll("/", "-").replaceAll(":", "")}`} onClick={(event) => {
+                    activeMenuTrigger.current = event.currentTarget;
+                    setActiveMenu((current) => current === item.label ? null : item.label);
+                  }}>
+                    {item.label}<ChevronDown size={14} aria-hidden="true" />
+                  </button>
+                  <div id={`menu-${item.to.replaceAll("/", "-").replaceAll(":", "")}`} className={activeMenu === item.label ? "mega-menu is-open" : "mega-menu"} hidden={activeMenu !== item.label}>
+                    <div className="mega-menu-heading">
+                      <span>{item.label}</span>
+                      <Link to={item.to} onClick={() => closeMenus()}>View overview <ArrowUpRight size={14} /></Link>
+                    </div>
+                    <div className="mega-menu-links">
+                      {item.children.map(([label, to]) => <Link key={to} to={to} onClick={() => closeMenus()}>{label}</Link>)}
+                    </div>
+                  </div>
+                </>
+              ) : <NavLink to={item.to} onClick={() => closeMenus()}>{item.label}</NavLink>}
+            </div>
+          ))}
+          <button ref={searchTrigger} className="navigation-search" type="button" onClick={() => openSearch("desktop")} aria-label={t("search")} aria-keyshortcuts="Control+K Meta+K">
+            <Search size={18} aria-hidden="true" />
+          </button>
+        </div>
+      </nav>
+
+      <MobileNavigation
+        moreOpen={moreOpen}
+        onToggleMore={() => {
+          setMoreOpen((value) => !value);
+          setActiveMenu(null);
+        }}
+        onCloseMore={() => closeMore()}
+        onSearch={() => openSearch("mobile")}
+        closeButtonRef={moreCloseButtonRef}
+        moreButtonRef={moreButtonRef}
+        language={language}
+        setLanguage={setLanguage}
+      />
+      <SearchDialog open={searchOpen} onClose={closeSearch} />
+    </header>
+  );
 }
 
 function Footer() {
-  return <footer className="site-footer">
-    <div className="container footer-grid">
-      <section className="footer-intro"><span className="footer-kicker">INDEPENDENT DIGITAL EXPERIENCE CONCEPT</span><h2>State House</h2><p>This is a demonstration concept only. It is not the official State House website and does not provide government services.</p></section>
-      <section className="footer-column"><h3>Institutions</h3><Link to="/the-government/institutional-atlas">Institutional Atlas</Link><Link to="/the-state-house/overview">The State House</Link><Link to="/the-president">The President</Link><Link to="/the-vice-president">The Vice President</Link><Link to="/the-first-lady">The First Lady</Link><Link to="/the-government">The Government</Link></section>
-      <section className="footer-column"><h3>Public information</h3><Link to="/public-information/documents">Public Documents</Link><Link to="/national-priorities">National Priorities</Link><Link to="/presidential-initiatives">Presidential Initiatives</Link><Link to="/media-centre">Media Centre</Link><Link to="/client-charter">Client Charter</Link><Link to="/service-delivery-standards">Service Delivery Standards</Link></section>
-      <section className="footer-column footer-contact"><h3>Official contact details</h3>{officialFacts.map((fact)=><p key={fact.label}><strong>{fact.label}:</strong> {fact.href?<a href={fact.href}>{fact.value}</a>:fact.value}</p>)}<h3 className="social-heading">Official references</h3><a href="https://www.vicepresident.go.ug/national-symbols/" target="_blank" rel="noopener noreferrer">National symbols of Uganda</a><a href="https://www.mediacentre.go.ug/gallery" target="_blank" rel="noopener noreferrer">Uganda Media Centre photo archive</a><h3 className="social-heading">Social channels listed by State House</h3><p>{socialChannels.join(" · ")}</p></section>
-    </div>
-    <div className="footer-legal"><div className="container footer-legal-inner"><span>Independent concept · Demonstration only</span><nav aria-label="Legal links"><Link to="/legal/privacy">Privacy</Link><Link to="/legal/terms">Terms</Link><Link to="/legal/cookies">Cookies</Link><Link to="/legal/accessibility">Accessibility</Link><Link to="/legal/verify-official-site">Verify official site</Link><Link to="/sitemap">Sitemap</Link></nav></div></div>
-  </footer>;
+  return (
+    <footer className="site-footer">
+      <div className="container footer-grid">
+        <section className="footer-intro"><span className="footer-kicker">INDEPENDENT DIGITAL EXPERIENCE CONCEPT</span><h2>State House</h2><p>This is a demonstration concept only. It is not the official State House website and does not provide government services.</p></section>
+        <section className="footer-column"><h3>Institutions</h3><Link to="/the-government/institutional-atlas">Institutional Atlas</Link><Link to="/the-state-house/overview">The State House</Link><Link to="/the-president">The President</Link><Link to="/the-vice-president">The Vice President</Link><Link to="/the-first-lady">The First Lady</Link><Link to="/the-government">The Government</Link></section>
+        <section className="footer-column"><h3>Public information</h3><Link to="/public-information/documents">Public Documents</Link><Link to="/national-priorities">National Priorities</Link><Link to="/presidential-initiatives">Presidential Initiatives</Link><Link to="/media-centre">Media Centre</Link><Link to="/client-charter">Client Charter</Link><Link to="/service-delivery-standards">Service Delivery Standards</Link></section>
+        <section className="footer-column footer-contact">
+          <h3>Official contact details</h3>
+          {officialFacts.map((fact) => <p key={fact.label}><strong>{fact.label}:</strong> {fact.href ? <a href={fact.href}>{fact.value}</a> : fact.value}</p>)}
+          <h3 className="social-heading">Official references</h3>
+          <a href="https://www.vicepresident.go.ug/national-symbols/" target="_blank" rel="noopener noreferrer">National symbols of Uganda</a>
+          <a href="https://www.mediacentre.go.ug/gallery" target="_blank" rel="noopener noreferrer">Uganda Media Centre photo archive</a>
+          <h3 className="social-heading">Social channels listed by State House</h3>
+          <p>{socialChannels.join(" · ")}</p>
+        </section>
+      </div>
+      <div className="footer-legal"><div className="container footer-legal-inner">
+        <span>Independent concept · Demonstration only</span>
+        <nav aria-label="Legal links"><Link to="/legal/privacy">Privacy</Link><Link to="/legal/terms">Terms</Link><Link to="/legal/cookies">Cookies</Link><Link to="/legal/accessibility">Accessibility</Link><Link to="/legal/verify-official-site">Verify official site</Link><Link to="/sitemap">Sitemap</Link></nav>
+      </div></div>
+    </footer>
+  );
 }
 
-export function SiteShell({children}) {
+export function SiteShell({ children }) {
   return <>
     <a className="skip-link" href="#main-content">Skip to main content</a>
-    <Header/>
+    <Header />
     <main id="main-content" tabIndex="-1">{children}</main>
-    <Footer/>
-    <AccessibilityToolbar/>
-    <CookieConsent/>
-    <FirstVisitNotice/>
+    <Footer />
+    <AccessibilityToolbar />
+    <CookieConsent />
+    <FirstVisitNotice />
     <div className="demo-ribbon" role="note">MOCK DATA — DEMONSTRATION ONLY</div>
   </>;
 }

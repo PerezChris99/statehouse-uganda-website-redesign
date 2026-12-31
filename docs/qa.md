@@ -113,3 +113,9 @@ The corrected development revision `200a7cdf544d92bca2ef6d40ccce4f65feb79231` wa
 The first preview attempt failed because the newly split institutional stylesheet included an extra closing layer brace. The stylesheet boundary was corrected in the development branch and the subsequent preview completed successfully. The successful deployment confirms the Vite build, prerender and Netlify deploy; it does not establish browser-level rendering, responsive behaviour, WCAG conformance, or lint/test results.
 
 Vitest, ESLint, Stylelint and Playwright remain **not run**. Manual desktop/tablet/mobile screenshots, axe, Lighthouse, screen-reader review, reduced-motion testing and live response-header/CSP inspection also remain **not run**.
+
+## Header and mobile navigation revision — 31 December 2026
+
+The next development revision replaces the separate utility strip with a compact masthead row and fixes dropdown stacking by elevating the header's stacking context above isolated page hero layers. It adds a fixed iPhone-style mobile tab dock at widths up to 900px, with a More sheet containing all grouped navigation links, sub-links, search, language, contact and additional reference pages. The homepage CTAs use a transparent water-glass edge treatment; other CTA buttons use a restrained editorial edge system.
+
+The Playwright suite now covers the mobile dock/More sheet at 320px, overflow at that viewport and a desktop menu stacking interaction. These browser checks are authored but remain **not run** in this editing environment. The next Netlify preview must be tied to the updated branch head. Desktop/tablet/mobile visual inspection and the broader axe/Lighthouse/manual review remain separate release gates.

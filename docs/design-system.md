@@ -92,3 +92,13 @@ This is a structural modularisation, not a claim that every repeated legacy sele
 - **History Explorer:** a filterable chronology limited to the four historical entries already present on the State House history page. The all-events chronology renders by default.
 - **Public Documents:** local search and type/period filters over four publisher references already present in the repository. The archive hosts no files and invents no publication dates or download links.
 - **Distinct compositions:** profile, institutional, government-arm, media, history and document patterns have separate semantic page classes and responsive layouts. Existing approved imagery keeps its recorded credit and alternative text.
+
+## Compact navigation and iPhone-first mobile dock
+
+The desktop header uses one compact masthead: the independent-concept notice, language selector, telephone and contact link share the wordmark row. The former full-width utility strip is removed. The desktop navigation remains a separate row below it.
+
+The header owns a high stacking context above page content, and its desktop dropdowns are positioned inside that context with an opaque fallback and controlled overflow. This prevents page-level hero isolation from painting above open menus.
+
+At viewport widths of 900px and below, the desktop navigation is hidden and replaced by a fixed, five-item iPhone-style dock: Home, Presidency, State House, Government and More. More opens a scrollable, grouped directory containing all top-level sections and sub-links, plus search, language, contact, sitemap and accessibility routes. The dock respects iOS safe-area insets, remains fixed during page scroll and reserves bottom page space so content is not obscured. Reduced-transparency and forced-colours fallbacks are provided.
+
+The homepage hero links use a translucent water-glass treatment with a refractive edge, restrained inner highlight and crisp focus ring. Other calls to action use the editorial square-edge treatment and underlined text links rather than repeated filled-pill buttons.

@@ -43,12 +43,16 @@ export function HomePage() {
             <span>Institutional information, public statements and reference material,</span>
             <span>organised around authoritative sources.</span>
           </p>
-          <div className="hero-actions">
-            <Link className="button button-gold" to="/the-state-house">
-              Explore the State House <ArrowRight size={17} />
+          <div className="hero-actions" aria-label="Featured destinations">
+            <Link className="hero-water-link" to="/the-state-house">
+              <span className="hero-water-index">01</span>
+              <span className="hero-water-copy"><strong>State House</strong><small>Mandate, history and institution</small></span>
+              <ArrowUpRight size={18} aria-hidden="true" />
             </Link>
-            <Link className="button button-outline-light" to="/media-centre">
-              Presidential Press Unit archive
+            <Link className="hero-water-link" to="/media-centre">
+              <span className="hero-water-index">02</span>
+              <span className="hero-water-copy"><strong>PPU archive</strong><small>Speeches, statements and publications</small></span>
+              <ArrowUpRight size={18} aria-hidden="true" />
             </Link>
           </div>
           <p className="hero-independence-note">
