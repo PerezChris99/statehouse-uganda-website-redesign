@@ -102,3 +102,14 @@ The header owns a high stacking context above page content, and its desktop drop
 At viewport widths of 900px and below, the desktop navigation is hidden and replaced by a fixed, five-item iPhone-style dock: Home, Presidency, State House, Government and More. More opens a scrollable, grouped directory containing all top-level sections and sub-links, plus search, language, contact, sitemap and accessibility routes. The dock respects iOS safe-area insets, remains fixed during page scroll and reserves bottom page space so content is not obscured. Reduced-transparency and forced-colours fallbacks are provided.
 
 The homepage hero links use a translucent water-glass treatment with a refractive edge, restrained inner highlight and crisp focus ring. Other calls to action use the editorial square-edge treatment and underlined text links rather than repeated filled-pill buttons.
+
+
+## Premium institutional refinement — 31 December 2026
+
+The desktop masthead and primary navigation are composed as one continuous institutional surface. The palette blends deep blue/teal, ink, warm stone and restrained gold with a small red accent reserved for emphasis. Avoid generic neon gradients, oversized pill controls and repeated card grids. Use editorial hierarchy, asymmetric compositions, source-led information and whitespace to distinguish page categories.
+
+The homepage slideshow contains ten source-attributed Wikimedia Commons images. Its current slide is derived from a persisted localStorage cycle anchor at a five-second interval; the slide sequence therefore remains continuous across refreshes and browser restarts. Accessible controls provide previous/next, pause/resume and direct slide selection. Respect reduced-motion and global motion preferences.
+
+The footer uses a dark institutional surface, grouped navigation, source/contact references, legal routes and a "Designed by Perez" link that opens in a new tab. The portfolio URL is not printed in the footer.
+
+Small-screen layout retains the fixed iPhone-style bottom dock and safe-area spacing. Use fluid grids, min-width:0, responsive tables, wrapping long URLs, single-column form layouts and reduced-motion/forced-colour fallbacks. Visual verification is still required at real device widths before describing the site as fully responsive or accessible.
