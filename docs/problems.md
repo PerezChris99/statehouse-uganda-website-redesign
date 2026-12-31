@@ -61,3 +61,22 @@ Findings are kept open until the fix is in the branch and the required re-audit 
 - **Root cause:** The supplied block requested `GovernmentOrganization` schema, but this repository is explicitly an independent concept.
 - **Decision/fix:** Generate only `WebSite` and `WebPage` schema identifying the independent concept. Do not claim to be a GovernmentOrganization or the official State House website.
 - **Re-audit:** Pre-render script hashes the JSON-LD script for CSP. Build output verification remains not run.
+
+
+## APP-011 — Desktop header retained a darker navigation panel
+- **Priority:** P1
+- **Root cause:** The header was made of multiple independently styled surfaces. Previous fixes set the outer .site-header background but left one or more inner navigation layers, controls or pseudo-elements with their own background/filter/border treatment.
+- **Fix:** Added a final high-specificity desktop rule that gives the site header one institutional-blue background and makes the masthead, navigation, inner row, wordmark container, navigation items and search control transparent. Removed decorative pseudo-elements and borders that could create visible seams.
+- **Re-audit:** Source-level CSS override is present. Desktop screenshot inspection and computed-style confirmation remain required.
+
+## APP-012 — Mobile slideshow could expose a dark frame between photographs
+- **Priority:** P1
+- **Root cause:** The slideshow changed active index on a wall-clock boundary without checking whether the incoming photograph had loaded or decoded. The incoming slide was lazy-loaded, while the slide transition was longer than the available image-ready window. The homepage base background was near-black.
+- **Fix:** Preload the target slide, wait for its load/decode result, keep the outgoing slide displayed during download, record failures and fall forward to another approved slide if the active source fails. Use eager requests for the active/next pair, smaller 1600px thumbnail URLs, a visible deep-blue fallback, a shorter mobile crossfade and no mobile parallax transform.
+- **Re-audit:** Regression tests were added for delayed image loading and retaining the current slide. Tests have not been executed in this editing environment; mobile network throttling/device testing remains open.
+
+## APP-013 — Page headers reused generic section photography
+- **Priority:** P2
+- **Root cause:** Header imagery was selected from a section-name index rather than the actual route. Multiple routes in the same section reused one generic photo.
+- **Fix:** Added a route-aware page hero image catalogue with contextual photographs and per-image alt text, source links, photographer/publisher credits and licence metadata. Most-specific route matching takes precedence over section fallback.
+- **Re-audit:** Main route families now have contextual photographs. Some closely related detail routes share the same subject, and the available image set does not provide a separate asset for every generated URL. Verify every image and its rights before public or official use.
