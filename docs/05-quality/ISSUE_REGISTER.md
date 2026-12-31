@@ -25,6 +25,7 @@ This register separates completed repository and application work from unresolve
 | QA-001 | Accessibility and cross-browser acceptance is not complete | Perform keyboard, screen-reader, zoom, contrast and browser review; record evidence | Open |
 | QA-002 | Security and privacy review of a real hosting configuration is outstanding | Select hosting, inspect logs/retention/settings and document the data flow | Open |
 | QA-003 | Production performance has not been measured | Measure deployed representative routes and address verified issues | Open |
+| QA-004 | Responsive route matrix and real-device acceptance have not been executed | Run the expanded Playwright route/viewport matrix and manually verify representative iOS Safari and Android Chrome devices; attach results | Open |
 | OPS-001 | Hosting, domain and deployment ownership are undecided | Choose the hosting provider and document access, deployment, rollback and incident ownership | Open |
 
 ## Delivery model
