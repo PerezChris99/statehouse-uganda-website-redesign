@@ -1,6 +1,5 @@
 const ccBySa4 = "https://creativecommons.org/licenses/by-sa/4.0/";
 const ccBySa3 = "https://creativecommons.org/licenses/by-sa/3.0/";
-const ccBySa2 = "https://creativecommons.org/licenses/by-sa/2.0/";
 
 export const heroSlides = [
   {
