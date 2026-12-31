@@ -22,7 +22,6 @@ let preloadedImages = [];
 
 afterEach(() => {
   cleanup();
-  localStorage.clear();
   usePrefs.setState({ pauseMotion: false });
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
