@@ -63,13 +63,6 @@ export function HeroCrossfade({ slides = [] }) {
 
   if (approvedSlides.length !== REQUIRED_SLIDES) return null;
 
-  const setSlide = (index) => {
-    const next = (index + REQUIRED_SLIDES) % REQUIRED_SLIDES;
-    const nextAnchor = Date.now() - (next * HERO_INTERVAL);
-    try { window.localStorage.setItem(STORAGE_KEY, String(nextAnchor)); } catch { /* Storage may be unavailable. */ }
-    setCycleAnchor(nextAnchor);
-    setActiveIndex(next);
-  };
   const current = approvedSlides[activeIndex];
 
   return (
