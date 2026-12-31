@@ -1206,3 +1206,279 @@
     }
   }
 }
+
+/* Final header and responsive photographic-hero repair. */
+@layer components {
+  @media (min-width: 901px) {
+    .site-header {
+      position: sticky !important;
+      top: 0 !important;
+      z-index: 700 !important;
+      display: block !important;
+      height: 88px !important;
+      min-height: 88px !important;
+      overflow: visible !important;
+      background: rgb(16 43 62 / 92%) !important;
+      background-image: none !important;
+      -webkit-backdrop-filter: blur(15px) saturate(140%) !important;
+      backdrop-filter: blur(15px) saturate(140%) !important;
+    }
+
+    .site-header > .masthead {
+      width: min(1120px, 100%) !important;
+      max-width: 1120px !important;
+      height: 88px !important;
+      min-height: 88px !important;
+      margin: 0 auto !important;
+      padding: 0 !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: flex-start !important;
+      gap: 0 !important;
+      background: transparent !important;
+    }
+
+    .masthead-brand {
+      display: flex !important;
+      flex: 0 0 280px !important;
+      width: 280px !important;
+      max-width: 280px !important;
+      min-width: 0 !important;
+      align-items: center !important;
+      overflow: visible !important;
+    }
+
+    .institutional-wordmark {
+      display: flex !important;
+      flex: 1 1 100% !important;
+      width: 100% !important;
+      max-width: none !important;
+      min-width: 0 !important;
+      align-items: center !important;
+      overflow: visible !important;
+      text-decoration: none !important;
+    }
+
+    .wordmark-copy {
+      display: grid !important;
+      width: 100% !important;
+      max-width: none !important;
+      min-width: 0 !important;
+      align-content: center !important;
+      gap: .08rem !important;
+      overflow: visible !important;
+    }
+
+    .wordmark-kicker {
+      display: block !important;
+      white-space: nowrap !important;
+      font-size: .53rem !important;
+      letter-spacing: .12em !important;
+      line-height: 1.2 !important;
+    }
+
+    .wordmark-title {
+      display: block !important;
+      white-space: nowrap !important;
+      font-size: clamp(1.5rem, 2.05vw, 1.9rem) !important;
+      line-height: 1.04 !important;
+      letter-spacing: -.035em !important;
+    }
+
+    .wordmark-subtitle {
+      display: block !important;
+      white-space: nowrap !important;
+      font-size: .61rem !important;
+      letter-spacing: .12em !important;
+      line-height: 1.2 !important;
+    }
+
+    .masthead-concept-label,
+    .masthead-actions {
+      display: none !important;
+    }
+
+    .site-header > .primary-navigation {
+      position: absolute !important;
+      z-index: 701 !important;
+      top: 0 !important;
+      bottom: 0 !important;
+      left: calc((100vw - min(1120px, 100vw)) / 2 + 285px) !important;
+      right: calc((100vw - min(1120px, 100vw)) / 2) !important;
+      inset-block: 0 !important;
+      display: flex !important;
+      width: auto !important;
+      height: 88px !important;
+      min-height: 88px !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      align-items: center !important;
+      justify-content: center !important;
+      border: 0 !important;
+      background: rgb(16 43 62 / 42%) !important;
+      -webkit-backdrop-filter: blur(9px) saturate(125%) !important;
+      backdrop-filter: blur(9px) saturate(125%) !important;
+    }
+
+    .primary-navigation-inner {
+      display: flex !important;
+      width: 100% !important;
+      max-width: none !important;
+      min-width: 0 !important;
+      min-height: 100% !important;
+      margin: 0 !important;
+      padding: 0 .25rem !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 0 !important;
+      border: 0 !important;
+    }
+
+    .primary-navigation-inner > a,
+    .navigation-item,
+    .navigation-trigger,
+    .navigation-search {
+      min-width: 0 !important;
+      border: 0 !important;
+      border-left: 0 !important;
+      border-right: 0 !important;
+      box-shadow: none !important;
+    }
+
+    .primary-navigation-inner > a,
+    .navigation-trigger,
+    .navigation-search {
+      min-height: 46px !important;
+      padding-inline: clamp(.22rem, .42vw, .48rem) !important;
+      color: rgb(255 255 255 / 94%) !important;
+      font-size: clamp(.61rem, .72vw, .72rem) !important;
+      line-height: 1.2 !important;
+      white-space: nowrap !important;
+      background: transparent !important;
+    }
+
+    .navigation-trigger {
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: .22rem !important;
+    }
+
+    .navigation-search {
+      display: grid !important;
+      flex: 0 0 40px !important;
+      width: 40px !important;
+      place-items: center !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      border-left: 0 !important;
+    }
+
+    .navigation-trigger svg { width: 12px; height: 12px; }
+
+    .primary-navigation-inner > a::before,
+    .primary-navigation-inner > a::after,
+    .navigation-item::before,
+    .navigation-item::after,
+    .navigation-trigger::before,
+    .navigation-trigger::after,
+    .navigation-search::before,
+    .navigation-search::after {
+      display: none !important;
+      content: none !important;
+    }
+
+    .mega-menu {
+      top: 100% !important;
+      z-index: 720 !important;
+    }
+  }
+
+  @media (min-width: 901px) and (max-width: 1160px) {
+    .masthead-brand {
+      flex-basis: 250px !important;
+      width: 250px !important;
+      max-width: 250px !important;
+    }
+    .site-header > .primary-navigation {
+      left: calc((100vw - min(1120px, 100vw)) / 2 + 255px) !important;
+    }
+    .primary-navigation-inner > a,
+    .navigation-trigger,
+    .navigation-search {
+      padding-inline: .2rem !important;
+      font-size: .59rem !important;
+    }
+    .wordmark-title { font-size: 1.48rem !important; }
+  }
+
+  /* Photographs remain full-bleed on every route header. */
+  .page-header {
+    background-color: #102b3e !important;
+  }
+  .page-header-photograph {
+    inset: 0 !important;
+    opacity: 1 !important;
+  }
+  .page-header-photograph::after {
+    background:
+      linear-gradient(90deg, rgb(9 28 42 / 78%) 0%, rgb(9 28 42 / 54%) 48%, rgb(9 28 42 / 30%) 100%),
+      linear-gradient(0deg, rgb(9 28 42 / 30%) 0%, transparent 62%) !important;
+  }
+  .page-header-photograph img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center 42% !important;
+    opacity: 1 !important;
+    filter: saturate(1.08) contrast(1.02) brightness(1.04) !important;
+  }
+
+  /* Raise image detail while preserving enough contrast for the hero copy. */
+  .hero-carousel-slide img {
+    filter: saturate(1.02) contrast(1.03) brightness(.92) !important;
+  }
+  .hero-carousel-slide::after {
+    background:
+      linear-gradient(90deg, rgb(0 0 0 / 68%) 0%, rgb(0 0 0 / 42%) 44%, rgb(0 0 0 / 14%) 100%),
+      linear-gradient(0deg, rgb(0 0 0 / 34%) 0%, transparent 58%) !important;
+  }
+
+  @media (max-width: 900px) {
+    .page-header {
+      min-height: clamp(260px, 54vw, 360px) !important;
+      padding-block: 2.4rem 3.5rem !important;
+    }
+    .page-header-photograph {
+      inset: 0 !important;
+      opacity: 1 !important;
+    }
+    .page-header-photograph::after {
+      background:
+        linear-gradient(90deg, rgb(8 25 38 / 65%) 0%, rgb(8 25 38 / 48%) 52%, rgb(8 25 38 / 30%) 100%),
+        linear-gradient(0deg, rgb(8 25 38 / 32%) 0%, transparent 66%) !important;
+    }
+    .page-header-photograph img {
+      object-position: center 38% !important;
+      filter: saturate(1.12) contrast(1.02) brightness(1.1) !important;
+    }
+    .hero-carousel-slide img {
+      object-position: center 42% !important;
+      filter: saturate(1.08) contrast(1.02) brightness(1.08) !important;
+    }
+    .hero-carousel-slide::after {
+      background:
+        linear-gradient(90deg, rgb(0 0 0 / 56%) 0%, rgb(0 0 0 / 36%) 48%, rgb(0 0 0 / 16%) 100%),
+        linear-gradient(0deg, rgb(0 0 0 / 32%) 0%, rgb(0 0 0 / 8%) 70%, transparent 100%) !important;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .page-header {
+      min-height: 285px !important;
+      padding-block: 2rem 4rem !important;
+    }
+    .page-header-photograph img {
+      object-position: center 34% !important;
+    }
+  }
+}
