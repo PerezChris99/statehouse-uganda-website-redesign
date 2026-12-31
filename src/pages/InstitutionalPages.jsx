@@ -509,3 +509,89 @@ export function AboutUgandaPage() {
     </>
   );
 }
+
+export function PrimeMinisterPage() {
+  return (
+    <>
+      <PageIntro>
+        The Prime Minister is a member of the Executive and leads government business in Parliament, as described on the State House Cabinet page. The concept does not cache an officeholder name or appointment detail without a complete current official record.
+      </PageIntro>
+      <section className="content-section">
+        <h2>Office and responsibilities</h2>
+        <p>The Prime Minister’s constitutional and administrative functions are described in the Constitution and official government material. Public appointments and portfolio details should always be checked against the current Cabinet listing.</p>
+        <Link className="text-link" to="/the-government/cabinet">View Cabinet information →</Link>
+      </section>
+      <SourcePanel title="The Cabinet — official State House listing" href="https://statehouse.go.ug/the-cabinet/" />
+    </>
+  );
+}
+
+export function AssentedBillsPage() {
+  return (
+    <>
+      <PageIntro>
+        The State House website provides an Assented Bills section under its Constitution and Government navigation. A complete bill entry must include the exact title, year, assent date and authoritative legislative or Gazette reference.
+      </PageIntro>
+      <section className="content-section">
+        <h2>How the register is organised</h2>
+        <div className="institution-card-grid institution-card-grid-3">
+          <article className="institution-card"><span className="eyebrow">01 · IDENTIFICATION</span><h3>Bill and Act title</h3><p>Use the exact published title and Act number. Do not infer or shorten a legal title.</p></article>
+          <article className="institution-card"><span className="eyebrow">02 · STATUS</span><h3>Assent information</h3><p>Show the date of assent and the corresponding parliamentary or Gazette record.</p></article>
+          <article className="institution-card"><span className="eyebrow">03 · SOURCE</span><h3>Official document</h3><p>Link to the official text and retain the publisher’s version and date.</p></article>
+        </div>
+        <a className="text-link" href="https://www.parliament.go.ug/" target="_blank" rel="noopener noreferrer">Open the Parliament of Uganda website →</a>
+      </section>
+      <SourcePanel title="Assented Bills — State House navigation" href="https://statehouse.go.ug/the-constitution/" />
+    </>
+  );
+}
+
+export function PastPresidentsPage() {
+  return (
+    <>
+      <PageIntro>
+        The State House website lists a Past Presidents page, but the page reviewed on 31 December 2026 does not display individual historical profiles or a structured list. This concept does not invent a presidential archive to fill that gap.
+      </PageIntro>
+      <section className="content-section">
+        <h2>Historical archive</h2>
+        <p>The official history page provides contextual information about Uganda’s early State House residences and selected presidential periods. It is linked below as the available primary source.</p>
+        <Link className="text-link" to="/the-state-house/history">Read State House history →</Link>
+      </section>
+      <SourcePanel title="Past Presidents — official page" href="https://statehouse.go.ug/the-state-house/past-presidents/" />
+    </>
+  );
+}
+
+export function DocumentReferencePage({ kind }) {
+  const documents = {
+    charter: {
+      title: "State House Client Charter",
+      summary: "The Client Charter is the institution’s published statement of service commitments, expected standards and responsibilities towards the public.",
+      href: "https://statehouse.go.ug/state-house-client-charter-2025-2026-2029-2030"
+    },
+    standards: {
+      title: "State House Service Delivery Standards 2025/26–2029/30",
+      summary: "The Service Delivery Standards identify the institution’s services and published standards for delivery over the stated planning period.",
+      href: "https://statehouse.go.ug/state-house-service-delivery-standards-2025-26-2029-30"
+    },
+    strategy: {
+      title: "State House Strategic Plan III 2025/26–2029/30",
+      summary: "The Strategic Plan is the institutional planning document for the stated five-year period. This concept links to the original document rather than reproducing an unverified extract.",
+      href: "https://statehouse.go.ug/state-house-strategic-plan-iii-2025-26-2029-30"
+    }
+  };
+  const document = documents[kind];
+  if (!document) return <SourcePanel />;
+  return (
+    <>
+      <PageIntro>{document.summary}</PageIntro>
+      <section className="document-reference-card">
+        <span className="eyebrow">OFFICIAL DOCUMENT · ORIGINAL PUBLISHER</span>
+        <h2>{document.title}</h2>
+        <p>The source document remains the authoritative version. Confirm the date and current revision before relying on its contents.</p>
+        <a className="button button-primary" href={document.href} target="_blank" rel="noopener noreferrer">Open official document ↗</a>
+      </section>
+      <SourcePanel title="State House official document library" />
+    </>
+  );
+}
