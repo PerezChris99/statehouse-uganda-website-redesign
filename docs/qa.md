@@ -277,3 +277,12 @@ Verification remains: Vitest, ESLint, Stylelint, Playwright, axe, Lighthouse and
 - Made wide data-table scroll regions explicit for responsive overflow regression testing.
 - Expanded Playwright coverage to the route inventory plus parameterised samples and 13 viewport widths through 1920px; added overview-card, bottom-dock and 200% root text-size checks.
 - Execution status for this revision: Playwright, Vitest, ESLint and Stylelint **not run** in this session because no local Node/browser execution environment or available Netlify Agent Runner was exposed. Do not treat the tests as passed until run against this commit.
+
+
+## Homepage slideshow interval correction — 31 December 2026
+- Removed the persisted wall-clock cycle anchor and 500ms polling loop. The carousel now starts on the first approved photograph and holds each displayed image for a full 5,000ms before requesting the next transition.
+- Uses one per-slide timeout. It resets to a full five-second dwell after hover/focus/global-motion pauses and while the document is hidden; no missed-slide catch-up jump occurs on page load or tab return.
+- Preserved eager preload of the next approved image and the rule that the current image remains visible until the next image is ready. An unavailable image is skipped only as a source-failure fallback.
+- The slideshow has no manual fast-skip button or dot/counter navigation; the regression test asserts that controls remain absent.
+- Added tests for the full 4,999ms hold, the 5,000ms transition, first-slide start after reload and the absence of manual controls.
+- Automated test/lint execution and real-browser timing measurement remain **not run** in this GitHub-connected session. A Netlify preview checks the build only.
