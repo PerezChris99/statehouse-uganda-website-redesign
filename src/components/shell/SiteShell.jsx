@@ -140,6 +140,16 @@ function MobileNavigation({ moreOpen, onToggleMore, onCloseMore, onSearch, close
   );
 }
 
+function MobileNavigationPortal(props) {
+  const [portalTarget, setPortalTarget] = useState(null);
+
+  useEffect(() => {
+    setPortalTarget(document.body);
+  }, []);
+
+  return portalTarget ? createPortal(<MobileNavigation {...props} />, portalTarget) : null;
+}
+
 function Header() {
   const [activeMenu, setActiveMenu] = useState(null);
   const [moreOpen, setMoreOpen] = useState(false);
