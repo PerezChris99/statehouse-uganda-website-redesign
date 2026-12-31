@@ -123,8 +123,9 @@ export function HeroCrossfade({ slides = [] }) {
           <button
             type="button"
             onClick={() => setPaused((value) => !value)}
-            aria-label={paused || reducedMotion ? "Resume slideshow" : "Pause slideshow"}
-            aria-pressed={paused}
+            aria-label={reducedMotion ? "Automatic slideshow disabled by reduced motion" : paused ? "Resume slideshow" : "Pause slideshow"}
+            aria-pressed={paused || reducedMotion}
+            disabled={reducedMotion}
           >
             {paused || reducedMotion ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}
           </button>
