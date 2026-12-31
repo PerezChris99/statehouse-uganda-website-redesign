@@ -1916,3 +1916,45 @@
     }
   }
 }
+
+/* Hero kicker and footer column alignment refinement. */
+@layer components {
+  .home-hero .hero-kicker {
+    display: flex !important;
+    width: 100% !important;
+    align-self: stretch !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin-inline: auto !important;
+    text-align: center !important;
+  }
+
+  .site-footer .footer-grid {
+    align-items: start !important;
+  }
+
+  .site-footer .footer-column {
+    align-self: stretch !important;
+    min-width: 0 !important;
+  }
+
+  .site-footer .footer-column h3 {
+    display: flex !important;
+    width: 100% !important;
+    height: 3.35rem !important;
+    min-height: 3.35rem !important;
+    box-sizing: border-box !important;
+    align-items: flex-end !important;
+    margin: 0 0 .7rem !important;
+    padding: 0 0 .55rem !important;
+    border-bottom: 1px solid rgb(255 255 255 / 24%) !important;
+    line-height: 1.35 !important;
+  }
+
+  @media (max-width: 700px) {
+    .site-footer .footer-column h3 {
+      height: 3.35rem !important;
+      min-height: 3.35rem !important;
+    }
+  }
+}

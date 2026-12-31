@@ -227,3 +227,10 @@ Verification remains: Vitest, ESLint, Stylelint, Playwright, axe, Lighthouse and
 - The build command was restored to `npm run build` to separate application compilation/prerender from the unresolved unit-test result. The subsequent Netlify preview reached **ready** and generated 54 pages, processed five redirects and six header rules.
 - Status: Vite production build/prerender **passed on preview**. Vitest/RTL **unverified**. ESLint, Stylelint, Playwright, axe, Lighthouse, real-device screenshots and mobile network-throttling **not run**.
 - The image transformation endpoint itself was not successfully probed from the available browser/container network tools. Netlify accepted the remote-image configuration and the preview deployed, but the optimized image response still needs direct network verification on a browser/device.
+
+
+## Hero kicker and footer alignment — 31 December 2026
+- Centered the "THE REPUBLIC OF UGANDA · INDEPENDENT CONCEPT" kicker across the hero content width. It remains the first element above the main heading.
+- Standardized the footer heading box height, bottom alignment, padding and divider width across all five footer information columns. The divider rules now sit on the same horizontal baseline, with all columns aligned from the same grid start.
+- Applied the same heading alignment rules at tablet and mobile breakpoints.
+- Source-level CSS changes recorded. Screenshot/computed-layout inspection and mobile viewport verification remain outstanding until a browser preview is reviewed.
