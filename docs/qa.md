@@ -125,3 +125,14 @@ The Playwright suite now covers the mobile dock/More sheet at 320px, overflow at
 Netlify reports preview deployment `6b361b7d25d0c589efe7babe` as **ready** for branch `perez`, commit `ee0ed63d9005467c53e35c25382903c514d02a38`. Preview: https://deploy-preview-16--statehouseug-concept.netlify.app. The deployment generated 54 pages and processed five redirect rules and six header rules without errors.
 
 The deploy screenshot endpoint could not be opened for manual visual inspection in this session. Playwright, Vitest, ESLint, Stylelint, axe, Lighthouse, real-device safe-area checks and keyboard/screen-reader review remain **not run**. The new Playwright tests are present but have not been executed.
+
+
+## Premium refinement — 31 December 2026
+
+- The masthead and desktop primary navigation now share one continuous navy/blue/stone surface with restrained gold detailing. The iPhone-style mobile dock remains the small-screen navigation.
+- The homepage slideshow now uses a persisted wall-clock cycle anchor in localStorage, advances every five seconds, and exposes previous/next, pause/resume and ten slide-selection controls. The anchor means reloads and browser reopens resume the same ten-slide cycle instead of resetting to slide one. The ten current source-listed images remain externally hosted Wikimedia Commons images with attribution and licence metadata; they have not been downloaded into the repository.
+- The footer now includes a discreet "Designed by Perez" link opening in a new tab; no raw portfolio URL is displayed.
+- Added premium category-specific visual treatments and responsive layout guards for contact, document, institutional, media and public-information page structures.
+- Netlify deploy preview #17: `6b36221e9867d009d7205362`, state **ready**, branch `perez`, commit `22ec971cec73dd61679d42c2a57961674056c567`. Preview: https://deploy-preview-17--statehouseug-concept.netlify.app. Netlify reports 54 generated pages, three changed assets, five redirects and six header rules processed without deployment errors.
+- Vitest, ESLint, Stylelint, Playwright, axe, Lighthouse and manual desktop/tablet/mobile checks remain **not run** in this session. A ready Netlify deploy verifies build/prerender/publishing only; it does not verify interaction behaviour, accessibility or device rendering.
+- The Netlify Agent Runner was unavailable for this account, so no remote browser automation or coding-agent test session was possible.
