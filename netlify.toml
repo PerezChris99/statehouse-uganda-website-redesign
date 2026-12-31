@@ -2,7 +2,7 @@
   remote_images = ['https://thumb\\.wikimedia\\.org/.*', 'https://upload\\.wikimedia\\.org/.*']
 
 [build]
-  command = "npm run build"
+  command = "npm test && npm run build"
   publish = "dist"
 
 [build.environment]
