@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { Search, X, ChevronDown, Home, Users, Landmark, Building2, MoreHorizontal, ArrowUpRight } from "lucide-react";
+import { Search, X, ChevronDown, Home, Users, Landmark, Building2, MoreHorizontal, ArrowUpRight, ArrowUp } from "lucide-react";
 import { navigation, officialFacts, socialChannels } from "../../content.js";
 import { usePrefs } from "../../store.js";
 import { CookieConsent } from "./consent/CookieConsent.jsx";
@@ -213,9 +213,10 @@ function Header() {
       <div className="masthead container">
         <div className="masthead-brand">
           <Link className="institutional-wordmark" to="/" aria-label="State House Uganda concept homepage" onClick={() => closeMenus()}>
-            <span className="wordmark-kicker">THE REPUBLIC OF UGANDA</span>
+            <img className="statehouse-crest" src="https://www.vicepresident.go.ug/wp-content/uploads/2021/09/arms_0.png" alt="Coat of Arms of the Republic of Uganda" />
+            <span className="wordmark-copy"><span className="wordmark-kicker">THE REPUBLIC OF UGANDA</span>
             <span className="wordmark-title">State House</span>
-            <span className="wordmark-subtitle">The Presidency</span>
+            <span className="wordmark-subtitle">The Presidency</span></span>
           </Link>
           <span className="masthead-concept-label"><span>INDEPENDENT CONCEPT</span>Demonstration only</span>
         </div>
@@ -360,12 +361,36 @@ function Footer() {
   );
 }
 
+
+function BackToTop() {
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const update = () => {
+      const remaining = document.documentElement.scrollHeight - window.innerHeight - window.scrollY;
+      setVisible(window.scrollY > 280 && remaining < 520);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+  if (!visible) return null;
+  return <button className="back-to-top" type="button" onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })} aria-label="Back to top">
+    <img className="back-to-top-crane" src="https://www.vicepresident.go.ug/wp-content/uploads/2021/09/arms_0.png" alt="" />
+    <ArrowUp size={16} aria-hidden="true"/>
+  </button>;
+}
+
 export function SiteShell({ children }) {
   return <>
     <a className="skip-link" href="#main-content">Skip to main content</a>
     <Header />
     <main id="main-content" tabIndex="-1">{children}</main>
     <Footer />
+    <BackToTop />
     <AccessibilityToolbar />
     <CookieConsent />
     <FirstVisitNotice />
