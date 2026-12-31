@@ -45,23 +45,23 @@ export function HeroCrossfade({ slides = [] }) {
 
   const pauseMotion = usePrefs((state) => state.pauseMotion);
 
-  // A small scroll-linked translation gives touch devices the same restrained
-  // depth effect as desktop without relying on background-attachment: fixed.
+  // Scroll-linked translation is active on desktop and touch screens.
+  // It uses requestAnimationFrame, a larger desktop travel range, and no
+  // background-attachment dependency, so it stays smooth during real scroll.
   useEffect(() => {
     if (slideCount === 0 || pauseMotion) return undefined;
 
-    const mobileQuery = window.matchMedia("(max-width: 900px)");
     const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
 
     const clearParallax = () => {
       carouselRef.current?.querySelectorAll(".hero-slide-image").forEach((image) => {
-        image.style.removeProperty("--mobile-parallax-y");
+        image.style.removeProperty("--hero-parallax-y");
       });
     };
 
     const update = () => {
-      if (!mobileQuery.matches || reducedMotionQuery.matches || document.visibilityState !== "visible") {
+      if (reducedMotionQuery.matches || document.visibilityState !== "visible") {
         clearParallax();
         return;
       }
@@ -74,10 +74,16 @@ export function HeroCrossfade({ slides = [] }) {
         const bounds = carousel.getBoundingClientRect();
         const viewportCenter = window.innerHeight / 2;
         const carouselCenter = bounds.top + bounds.height / 2;
-        const displacement = Math.max(-54, Math.min(54, (viewportCenter - carouselCenter) * 0.13));
+        const isNarrowViewport = window.matchMedia("(max-width: 900px)").matches;
+        const travelLimit = isNarrowViewport ? 54 : 88;
+        const sensitivity = isNarrowViewport ? 0.13 : 0.16;
+        const displacement = Math.max(
+          -travelLimit,
+          Math.min(travelLimit, (viewportCenter - carouselCenter) * sensitivity)
+        );
 
         carousel.querySelectorAll(".hero-slide-image").forEach((image) => {
-          image.style.setProperty("--mobile-parallax-y", displacement.toFixed(2) + "px");
+          image.style.setProperty("--hero-parallax-y", displacement.toFixed(2) + "px");
         });
       });
     };
@@ -86,14 +92,12 @@ export function HeroCrossfade({ slides = [] }) {
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
     document.addEventListener("visibilitychange", update);
-    mobileQuery.addEventListener?.("change", update);
     reducedMotionQuery.addEventListener?.("change", update);
 
     return () => {
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
       document.removeEventListener("visibilitychange", update);
-      mobileQuery.removeEventListener?.("change", update);
       reducedMotionQuery.removeEventListener?.("change", update);
       if (frame) window.cancelAnimationFrame(frame);
       clearParallax();
