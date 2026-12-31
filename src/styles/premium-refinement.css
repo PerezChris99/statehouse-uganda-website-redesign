@@ -2250,14 +2250,14 @@
     }
   }
 
-  /* Scroll-linked image movement remains enabled on touch screens. */
-  @media (max-width: 900px) {
-    .home-hero .hero-slide-image,
-    .home-hero .hero-carousel-slide.is-active .hero-slide-image {
-      transform: translate3d(0, var(--mobile-parallax-y, 0px), 0) scale(1.12) !important;
-      transform-origin: center center !important;
-      will-change: transform !important;
-    }
+  /* Scroll-linked image movement is shared by desktop and mobile hero views.
+     The image is oversized slightly so translation never exposes empty edges. */
+  .home-hero .hero-slide-image,
+  .home-hero .hero-carousel-slide.is-active .hero-slide-image {
+    transform: translate3d(0, var(--hero-parallax-y, 0px), 0) scale(1.12) !important;
+    transform-origin: center center !important;
+    will-change: transform !important;
+    transition: filter .55s ease !important;
   }
 
   @media (prefers-reduced-transparency: reduce) {

@@ -252,3 +252,11 @@ Verification remains: Vitest, ESLint, Stylelint, Playwright, axe, Lighthouse and
 - Moved the mobile navigation to a `document.body` portal. This keeps the fixed dock and More sheet outside the sticky header's blur/stacking context.
 - Added scroll-linked hero image movement on touch-sized screens. The translation is capped at 54px, updated in a passive scroll handler via `requestAnimationFrame`, and respects the global motion pause and OS reduced-motion preference.
 - Source-level review completed. Automated build, screenshot comparison, touch-device navigation, orientation changes, and reduced-motion verification are still outstanding.
+
+
+## Desktop hero parallax restoration — 31 December 2026
+
+- Removed the mobile-only viewport gate from the hero parallax handler. Desktop and mobile now update the same CSS custom property as the hero moves through the viewport.
+- Desktop movement is capped at 88px; mobile remains capped at 54px. Updates are frame-coalesced through `requestAnimationFrame` and cleared when motion is paused, the OS requests reduced motion, or the document is not visible.
+- Updated the hero image transform for both viewport families and removed the long transform transition that made scroll-linked movement lag behind the page.
+- Added a regression test for desktop scroll movement and the desktop displacement cap. Tests have not yet been executed in this environment; deployment preview and browser visual verification remain outstanding.
