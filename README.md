@@ -1,8 +1,19 @@
 # State House Uganda — Digital Experience Rebuild (Concept)
 
-An independent, non-commissioned digital experience concept for navigating public information about the Presidency and State House of Uganda.
+An independent, non-commissioned digital experience concept that reorganises public information published by the State House of Uganda into a simpler, more accessible and more visually coherent experience.
 
 > **Concept redesign — demonstration only. Not the official State House website.** This project is not commissioned, operated, affiliated with, approved or endorsed by State House, the Presidency or the Government of Uganda. It is not a government service.
+
+## Experience
+
+- **Light-only design:** whitesmoke canvas, white reading surfaces, black typography and navigation, yellow highlights.
+- **Institutional navigation:** six primary destinations — Presidency, State House, Government, National Direction, Media Centre and Public Information.
+- **Source-led pages:** separate pages for the mandate, State House history and administration, Presidential profiles, Cabinet, Constitution, Executive, Legislature, Judiciary, national priorities and public information.
+- **Ten-image hero:** documentary Uganda photography from Wikimedia Commons, with photographer/source/licence attribution, a seven-second slideshow, pause, next/previous and slide-selection controls.
+- **Mobile-first layout:** responsive grids, readable type, keyboard navigation and reduced-motion handling.
+- **Original sources:** key pages link to the exact official source. Summaries are paraphrases and do not replace the publisher’s authoritative record.
+
+See the [live State House source audit](docs/source-audit-2026-12-31.md), [information architecture](docs/information-architecture.md), [route inventory](docs/route-inventory.md), [design system](docs/design-system.md) and [photo credits](docs/credits.md).
 
 ## Technology
 
@@ -11,45 +22,47 @@ An independent, non-commissioned digital experience concept for navigating publi
 | Frontend | React 18, JavaScript JSX, Vite 8 |
 | Routing | React Router 6 |
 | Interface state | Zustand |
-| Localisation | i18next + react-i18next (English, Luganda, Kiswahili resources) |
-| Styling | Hand-authored CSS, CSS Modules, custom properties, cascade layers and responsive layout |
-| Demo API | FastAPI / Python 3.11 under `mock-api/` |
+| Localisation | i18next + react-i18next (English, Luganda, Kiswahili) |
+| Styling | Hand-authored CSS, CSS Modules, custom properties and cascade layers |
+| Demo API | FastAPI / Python 3.11 under mock-api/ |
 | Frontend verification | Vitest, React Testing Library, Playwright, axe-core |
 | Source quality | ESLint, Stylelint |
 | Static hosting | Netlify |
-| API hosting | Separate Python host required; not yet selected |
+| API hosting | Separate Python host required; not selected |
 
 No TypeScript, Tailwind, UI component framework, CSS-in-JS, Redux, AI-generated human imagery or CI workflow is used.
 
-## Product scope
+## Content and source policy
 
-The application contains the supplied route inventory for About Uganda, the State House, the Presidency, Government, National Priorities, Presidential Initiatives, the Media Centre, contact and protocol information, service documents, FAQs, sitemap, search and legal pages.
+The live State House website is the starting source for the institutional page structure. The concept reduces the number of top-level navigation choices but keeps the original subject areas reachable. The source audit records page-by-page subject mapping and a source-site integrity issue; unrelated injected footer links are not reproduced.
 
-Static routes are pre-rendered for direct loading and no-JavaScript first content. Parameterised routes receive pre-rendered demonstration templates. Shared templates support articles, media archives, galleries, historical profiles, bills and initiatives. Cabinet and Assented Bills have accessible data-table templates.
+Source-sensitive content is treated carefully:
+- Every institutional summary links to its original publisher.
+- Cabinet composition, officeholders, appointments, profiles and programme details are dated and rechecked before release.
+- The current Cabinet composition shown in the concept is explicitly labelled as source-reported; the official roster remains at the publisher.
+- Media items retain their original PPU byline and date. Homepage headlines link to the original State House publication and do not republish full article text.
+- Political-party manifestos are labelled separately from official government plans.
+- Past Presidents page limitations are disclosed rather than filled with invented biographies.
 
-The mock API returns demonstration envelopes with `source`, `lastUpdated` and `isDemo: true`. The people, Cabinet, bills, initiative and media arrays are intentionally empty until authorised, source-verified records are available.
+## Imagery and identity
 
-## Interface and imagery
+- Ten real Wikimedia Commons images appear in the hero slideshow with source and CC licence links.
+- The State House Nakasero building photograph is a community-contributed photograph, not official State House/PPU media or endorsement.
+- The National Flag, Coat of Arms, State House logo, official portraits and event photography remain withheld pending exact assets, relevant rights/authority and legal review.
+- No synthetic portraits, AI-generated images of real people or generic political stock photographs are used.
 
-- The site is light-only, using a whitesmoke canvas, white surfaces, black text and navigation, and yellow highlights.
-- The homepage uses a CC BY-SA 4.0 community photograph of State House Nakasero, identified as third-party photography and not official State House/PPU media.
-- Kampala and Queen Elizabeth National Park photographs are also attributed to their creators and linked to source/licence pages.
-- The National Flag and Coat of Arms are intentionally omitted pending the authority and legal review required for a business/professional use that could imply official authorization.
-
-See [design system](docs/design-system.md), [brand and symbols](docs/brand-and-symbols.md), and [photo credits](docs/credits.md).
+Read [Brand and symbols](docs/brand-and-symbols.md), [Asset credits](docs/credits.md) and [Legal safeguards](docs/legal-safeguards.md).
 
 ## Non-negotiable safeguards
 
+- Keep the independent-concept notice on every public route.
 - Do not invent names, offices, Cabinet records, appointments, dates, laws, statistics, initiatives, PPU publications or quotations.
-- Every future news article, speech, statement and press release must display **By PPU**, its original publication date and authoritative source.
-- Statistics require a current authoritative source and a last-updated date. Unverified or stale figures are omitted.
-- Official portraits, Coat of Arms, State House identity, National Flag and official photographs require exact source files and the appropriate written authorization. No AI-generated images of real people or generic stock portraits.
+- Do not present the concept as an official government website or government transaction channel.
 - No visitor accounts, real-data contact submissions, protocol requests, payments, bookings or citizen case processing.
 - Demo forms are disabled. API POST routes return HTTP 410 and confirm that nothing is accepted, stored or transmitted.
-- Translations are not represented as complete until human-reviewed in Luganda and Kiswahili.
-- Keep the independent-concept notice and crawl block in place until the content, legal, identity and rights gates are approved.
-
-Read [Safety guardrails](docs/04-governance/SAFETY_GUARDRAILS.md), [Brand and symbols](docs/brand-and-symbols.md), [Legal safeguards](docs/legal-safeguards.md) and [Privacy](PRIVACY.md).
+- Do not collect NINs, passwords, financial details, health information or citizen case data.
+- No National Flag, Coat of Arms or official identity marks without necessary authority and legal review.
+- Keep noindex/nofollow and the concept notice in place until content, legal, identity, privacy, security and accessibility gates are passed.
 
 ## Architecture
 
@@ -57,14 +70,17 @@ Read [Safety guardrails](docs/04-governance/SAFETY_GUARDRAILS.md), [Brand and sy
 flowchart TD
   Visitor[Visitor] --> Pages[Pre-rendered React pages]
   Pages --> Shell[Shared responsive shell]
-  Shell --> Routes[React Router route templates]
+  Shell --> Routes[Institutional route catalogue]
+  Routes --> Content[Source-linked page summaries]
+  Routes --> Media[PPU and image record templates]
   Routes --> State[Zustand display preferences]
-  Routes --> Locale[i18next language resources]
   Routes --> Adapter[Demo API adapter]
   Adapter --> API[FastAPI mock service]
   API --> Envelope[isDemo + source + lastUpdated]
-  Envelope --> Templates[Verified-only content templates]
-  Templates --> Visitor
+  Envelope --> Collections[Verified-only record collections]
+  Content --> Visitor
+  Media --> Visitor
+  Collections --> Visitor
 ```
 
 Official source records remain with their publishers. The concept links outward and does not impersonate or proxy government services.
@@ -73,44 +89,41 @@ Official source records remain with their publishers. The concept links outward 
 
 | Area | Status |
 |---|---|
-| React/Vite/JSX frontend | Implemented on `perez`; fresh build/test run pending |
-| Supplied route catalogue | Route patterns represented; browser verification not yet run |
-| Shared shell and page templates | Implemented; visual/keyboard audit pending |
-| Demo API contract | Implemented; final combined test run not confirmed |
-| Real official content | Blocked on source verification and content-owner review |
-| Official identity / National Flag / Coat of Arms | Blocked on necessary authority and rights review |
-| Official event photos and portraits | Blocked on written rights-holder permission |
-| CC BY-SA 4.0 documentary photos | Added with attribution and source records; browser/CSP verification pending |
-| Luganda / Kiswahili | UI labels exist; full route translations require human review |
-| Netlify | Preview deployment required for latest commit; production remains gated |
-| Legacy 301 redirects | Blocked on complete live WordPress URL export |
-| Accessibility / performance | Engineering patterns present; full axe, manual and Lighthouse audits not run |
+| Light-only visual system | Implemented in source; browser visibility audit pending |
+| Six-section navigation | Implemented in source |
+| Institutional pages | Implemented as source-linked summaries; some full records remain linked to original publisher |
+| Ten-image hero slideshow | Implemented with attribution, pause/manual controls and reduced-motion support; browser test pending |
+| Cabinet | Source-reported composition displayed; official roster linked, not mirrored as a live database |
+| PPU news | Selected dated source links; full articles remain with original publisher |
+| Wikimedia hero photographs | Ten sources and licences recorded |
+| Official State House identity | Blocked on approval and exact official files |
+| National Flag / Coat of Arms | Withheld pending legal authority and review |
+| Luganda / Kiswahili | UI labels exist; full-page translations need human review |
+| Build, tests, lint and browser QA | Pending for current branch head |
 
 The code has not been declared production-ready. See [QA report](docs/qa.md), [problems](docs/problems.md) and [backlog](docs/backlog.md).
 
 ## Development and release policy
 
-- `perez` is the development branch.
-- `main` is the production branch and is changed only through an approved release.
+- perez is the development branch.
+- main is the production branch and is changed only through an approved release.
 - No CI pipeline or GitHub Actions workflow is used.
 - Manual test results must identify the exact code revision and method. A check not run is marked **not run**.
-- Every decision belongs in [docs/decisions.md](docs/decisions.md); every defect in [docs/problems.md](docs/problems.md); each deferral in [docs/backlog.md](docs/backlog.md).
-
-## Netlify hosting
-
-Netlify build configuration uses `npm run build`, publishes `dist/`, pre-renders route HTML, and generates content-security policy hashes for JSON-LD metadata. The Python API runs separately. See [Netlify hosting preparation](docs/netlify-hosting.md). No production deployment is made as part of this change.
+- Keep content/source changes, visual changes and verification evidence documented.
+- Do not lift noindex or publish to production without explicit release approval and completion of the release gates.
 
 ## Key documents
 
+- [Live State House source audit](docs/source-audit-2026-12-31.md)
 - [Route inventory](docs/route-inventory.md)
 - [Information architecture](docs/information-architecture.md)
 - [Design system](docs/design-system.md)
 - [Brand and symbols](docs/brand-and-symbols.md)
 - [Media and asset credits](docs/credits.md)
+- [Source register](docs/references/SOURCE_REGISTER.md)
 - [Mock API contract](docs/mock-api.md)
 - [Redirect migration](docs/redirects.md)
 - [SEO and structured data](docs/seo-and-structured-data.md)
-- [Performance targets](docs/performance.md)
 - [Accessibility](docs/accessibility.md)
 - [Legal safeguards](docs/legal-safeguards.md)
 - [QA report](docs/qa.md)
