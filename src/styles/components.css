@@ -819,6 +819,7 @@
   .home-hero-content {
     position: relative;
     z-index: 3;
+    pointer-events: none;
     display: flex;
     min-height: inherit;
     flex-direction: column;
@@ -826,6 +827,7 @@
     justify-content: center;
     padding-block: clamp(5rem, 8vw, 7.5rem) clamp(8rem, 12vw, 10rem);
   }
+  .home-hero-content > * { pointer-events: auto; }
   .hero-kicker {
     display: inline-flex;
     align-items: center;
@@ -882,6 +884,7 @@
   }
   .home-hero .hero-carousel {
     display: block;
+    pointer-events: auto;
     position: absolute;
     z-index: 2;
     inset: 0;
