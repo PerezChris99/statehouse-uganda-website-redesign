@@ -13,7 +13,7 @@
 |---|---|---|
 | Visual language | Implemented in source | Warm ivory, near-black, deep red and restrained yellow; editorial system-serif headings, system sans-serif body; selective frosted-glass surfaces for the hero, navigation, overlays and reading panels. |
 | Decorative noise | Reduced | Removed repeated homepage content, icon-heavy cards, numeric treatment and decorative components that did not add information. No generic gradients, neon or glassmorphism added. |
-| Hero slideshow | Implemented in source | Exactly ten approved images; seven-second crossfade; no visible play button, slide dots, arrows or numeric counter. Motion pause is available in the global accessibility panel. |
+| Hero slideshow | Implemented in source | Seven approved State House / presidential images; five-second automatic sequence; no manual controls, dots or numeric counter. Motion pause is available in the global accessibility panel. |
 | Hero parallax | Implemented as progressive enhancement | CSS scroll-driven image transform, feature-detected with `@supports`; no JavaScript scroll handler or scroll-jacking. Disabled for reduced-motion users. Unsupported browsers retain a static hero. |
 | Hero motion/accessibility | Source updated; automated tests updated | Auto-advance stops for reduced motion, global pause, hidden tabs, off-screen hero, pointer hover and keyboard focus. Active-slide alt text and attribution remain. Focus leaving the carousel resumes eligible rotation. |
 | Viewport composition | Implemented in source | Desktop hero and homepage panels use viewport-aware minimum heights and can grow when content requires it. Tablet/mobile sections use natural page flow rather than fixed-height clipping or nested scroll panels. |
@@ -28,13 +28,13 @@
 ## Source-level checks performed
 
 - Verified the updated slideshow source contains no previous/next controls and no numeric counter.
-- Verified the slideshow still requires exactly ten approved photographs.
+- Verified the slideshow still requires exactly seven approved State House/presidential photographs.
 - Verified the shared component stylesheet has balanced opening and closing braces.
 - Verified the shared component stylesheet no longer contains the old Google Fonts host or an `unsafe-inline` policy reference.
 - Verified the preference bootstrap no longer writes `root.style.colorScheme` inline.
 - Verified `public/_headers` no longer allows inline scripts/styles or a localhost connection.
 - Verified `netlify.toml` no longer suppresses npm audit.
-- Updated a slideshow test to check ten images, source links, pause/direct-selection controls and absence of arrows/counter.
+- Updated a slideshow test to check seven relevant images, source/licence links and absence of controls, dots and counter.
 
 Netlify confirms the Vite build and prerender for commit `7649b34ac4d5f0ab7ef9ad8bdc180b566ad50c97` reached ready state: 52 generated pages, three changed assets, five redirects and six header rules processed without errors. This is build/deploy evidence only, not browser QA.
 
@@ -82,7 +82,7 @@ If the project gains authentication, uploads, citizen forms, payments, APIs or o
 
 The current visual pass also adds the following code-level checks and safeguards:
 
-- The ten-image hero contains no visible controls or image counter in its rendered markup. Its global pause control is part of the persistent accessibility preferences.
+- The seven-image State House hero contains no visible controls or image counter in its rendered markup. Its global pause control is part of the persistent accessibility preferences.
 - Hero and article/gallery/Cabinet image sources preserve their original alternative text and source metadata. Only approved/licensed photographs continue to be used.
 - The search dialog can be opened with Ctrl/Cmd + K; the existing visible search trigger remains available.
 - Selective glass surfaces are paired with opaque high-contrast fallback and reduced-transparency handling.
@@ -157,3 +157,15 @@ The GitHub-connected editing session does not expose a checked-out Node environm
 Netlify deploy preview `6b36259dccbe6bf9f1f80b9a` reached **ready** for branch `perez` at commit `f9c891fd4c4f5c887da238f0a5baa016137df872`. Preview: https://deploy-preview-18--statehouseug-concept.netlify.app. GitHub reports the Netlify deploy-preview status as **success**. This verifies the hosted build and prerender for this revision only. It does not verify visual quality, browser interactions, viewport behaviour or accessibility.
 
 The PR is open and GitHub currently reports it as mergeable. It has not been merged into `main`. Production remains on the previous merged revision. Vitest, ESLint, Stylelint, Playwright, axe, Lighthouse and manual viewport checks remain **not run**.
+
+## Institutional hero imagery, site blue and interaction refinement — 31 December 2026
+
+- Replaced general Uganda scenery with seven State House / presidential-context photographs. Every slide carries photographer/publisher credit, source URL, licence identifier and licence URL. The three Nakasero views are delivered as 2,560px wide Commons thumbnails from 7,936–8,256px originals under CC BY-SA 4.0. The State House activity photographs are CC0 1.0 and GODL-India; the 2024 summit photograph is CC BY 4.0. Captions identify community/foreign-publisher media and do not imply official State House/PPU ownership.
+- Hero sequence remains automatic at five-second intervals and resumes from its persisted cycle anchor. The slide counter and decorative dots have been removed entirely.
+- The site header, primary links, page header, primary buttons and institutional blue accents now use the deep blue sampled from the homepage Institution section (#102B3E). Existing hero CTA markup and glass styling were not changed.
+- Removed the hard rectangular hero backing; the centre treatment is now a borderless, radial feathered lens.
+- Search is rendered into a document.body portal with a restrained glassmorphic fixed overlay to prevent header/page layout reflow.
+- Footer uses six desktop categories (concept identity plus five content columns) spanning the footer width. Categories stay in one desktop grid row; tablet/mobile columns change only at responsive breakpoints.
+- Official document and source buttons now use the institutional blue with white labels.
+
+Verification remains: Vitest, ESLint, Stylelint, Playwright, axe, Lighthouse and manual responsive screenshots have not been run in this GitHub editing session. A deploy-preview success confirms the static build/prerender only.
