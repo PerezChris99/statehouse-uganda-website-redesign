@@ -18,7 +18,7 @@ export function CookieConsent(){
   if(manage)firstDialogControl.current?.focus();
   else manageTrigger.current?.focus();
  },[manage]);
- if(choice&&!manage)return <button className="cookie-settings-trigger" type="button" onClick={()=>{setDraft(preferences);setManage(true);}}>Cookie settings</button>;
+ if(choice&&!manage)return null;
  const essential={necessary:true,analytics:false,marketing:false};
  const save=(kind,prefs)=>{setChoice(kind,prefs);setManage(false);};
  const onDialogKeyDown=(event)=>{

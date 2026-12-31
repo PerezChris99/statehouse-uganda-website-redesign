@@ -985,3 +985,224 @@
     .page-header-credit { max-width: 84vw; }
   }
 }
+
+
+/* Final header, hero and responsive-dock corrections. */
+@layer components {
+  .site-header {
+    background: linear-gradient(
+      108deg,
+      rgb(13 38 56 / 93%) 0%,
+      rgb(23 70 90 / 91%) 48%,
+      rgb(41 75 89 / 89%) 76%,
+      rgb(72 71 61 / 91%) 100%
+    ) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(145%);
+    backdrop-filter: blur(16px) saturate(145%);
+    border-bottom-color: rgb(216 185 104 / 36%);
+  }
+
+  .masthead {
+    min-height: 88px !important;
+    height: 88px;
+    padding-block: 0 !important;
+    align-items: center;
+  }
+
+  .masthead-brand {
+    display: flex;
+    width: min(270px, 25vw);
+    max-width: 270px;
+    min-width: 0;
+    align-items: center;
+    gap: 0 !important;
+  }
+
+  .institutional-wordmark {
+    display: flex !important;
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 250px;
+    align-items: center;
+    color: #fff !important;
+    line-height: 1;
+    text-decoration: none;
+  }
+
+  .wordmark-copy {
+    display: grid;
+    min-width: 0;
+    gap: .08rem;
+    align-content: center;
+  }
+
+  .wordmark-kicker {
+    display: block;
+    color: #e6d5a6 !important;
+    font-size: .53rem !important;
+    font-weight: 750;
+    letter-spacing: .115em !important;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  .wordmark-title {
+    display: block;
+    color: #fff !important;
+    font-size: clamp(1.5rem, 2.15vw, 2rem) !important;
+    line-height: 1.02 !important;
+    white-space: nowrap;
+  }
+
+  .wordmark-subtitle {
+    display: block;
+    margin-top: .08rem !important;
+    color: rgb(255 255 255 / 76%) !important;
+    font-size: .62rem !important;
+    letter-spacing: .12em !important;
+    line-height: 1.2;
+  }
+
+  /* Keep the wordmark clear of the navigation and utility controls. */
+  .masthead-concept-label {
+    display: none !important;
+  }
+
+  .home-hero-content {
+    width: min(100%, 1240px);
+    padding: clamp(1.4rem, 4vw, 3.5rem) clamp(1rem, 3vw, 2.5rem) !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  .home-hero-content::before,
+  .home-hero-content::after {
+    display: none !important;
+    content: none !important;
+  }
+
+  .back-to-top > .back-to-top-building {
+    position: relative !important;
+    z-index: 1;
+    inset: auto !important;
+    width: 32px;
+    height: 32px;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: #e4ca8b !important;
+  }
+
+  .back-to-top > .back-to-top-arrow {
+    position: absolute !important;
+    z-index: 2;
+    right: 7px !important;
+    bottom: 6px !important;
+    width: 20px;
+    height: 20px;
+    padding: 3px !important;
+    border: 1px solid rgb(16 43 62 / 20%);
+    border-radius: 50% !important;
+    background: #e4ca8b !important;
+    color: #102b3e !important;
+  }
+
+  @media (max-width: 900px) {
+    /* The phone layout has one navigation surface: the fixed bottom dock. */
+    .site-header {
+      position: static !important;
+      z-index: auto !important;
+      isolation: auto !important;
+      width: 100%;
+      height: 0 !important;
+      min-height: 0 !important;
+      overflow: visible !important;
+      border: 0 !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      -webkit-backdrop-filter: none !important;
+      backdrop-filter: none !important;
+    }
+
+    .site-header > .masthead,
+    .site-header > .primary-navigation {
+      display: none !important;
+    }
+
+    .mobile-navigation {
+      position: fixed !important;
+      z-index: 850 !important;
+      inset: auto 0 0 !important;
+      display: block !important;
+      width: 100%;
+      height: 0 !important;
+      overflow: visible !important;
+      pointer-events: none;
+    }
+
+    .mobile-tabbar {
+      position: fixed !important;
+      z-index: 852 !important;
+      right: max(10px, env(safe-area-inset-right, 0px)) !important;
+      bottom: max(10px, env(safe-area-inset-bottom, 0px)) !important;
+      left: max(10px, env(safe-area-inset-left, 0px)) !important;
+      display: grid !important;
+      width: min(540px, calc(100vw - 20px)) !important;
+      margin-inline: auto !important;
+      pointer-events: auto !important;
+    }
+
+    .mobile-more-scrim {
+      position: fixed !important;
+      z-index: 850 !important;
+      inset: 0 !important;
+      pointer-events: auto !important;
+    }
+
+    .mobile-more-sheet {
+      z-index: 851 !important;
+      pointer-events: auto !important;
+    }
+
+    .back-to-top {
+      right: 14px !important;
+      bottom: calc(88px + env(safe-area-inset-bottom, 0px)) !important;
+      width: 58px !important;
+      height: 58px !important;
+    }
+
+    .back-to-top > .back-to-top-building {
+      width: 29px;
+      height: 29px;
+    }
+
+    body,
+    #root {
+      padding-bottom: 0 !important;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .home-hero-content {
+      width: 100% !important;
+      padding: 1.1rem .9rem 7.5rem !important;
+    }
+
+    .home-hero-content > * {
+      text-align: center;
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    .site-header {
+      background: #102b3e !important;
+      -webkit-backdrop-filter: none !important;
+      backdrop-filter: none !important;
+    }
+  }
+}
