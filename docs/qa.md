@@ -27,7 +27,7 @@
 
 ## Source-level checks performed
 
-- Verified the updated slideshow source contains no previous/next controls and no numeric counter.
+- Verified the updated slideshow source contains no manual controls, dots or numeric counter.
 - Verified the slideshow still requires exactly seven approved State House/presidential photographs.
 - Verified the shared component stylesheet has balanced opening and closing braces.
 - Verified the shared component stylesheet no longer contains the old Google Fonts host or an `unsafe-inline` policy reference.
@@ -82,7 +82,7 @@ If the project gains authentication, uploads, citizen forms, payments, APIs or o
 
 The current visual pass also adds the following code-level checks and safeguards:
 
-- The seven-image State House hero contains no visible controls or image counter in its rendered markup. Its global pause control is part of the persistent accessibility preferences.
+- The seven-image State House hero contains no visible controls, slide dots or image counter in its rendered markup. The global motion preference remains in the accessibility controls.
 - Hero and article/gallery/Cabinet image sources preserve their original alternative text and source metadata. Only approved/licensed photographs continue to be used.
 - The search dialog can be opened with Ctrl/Cmd + K; the existing visible search trigger remains available.
 - Selective glass surfaces are paired with opaque high-contrast fallback and reduced-transparency handling.
@@ -130,7 +130,7 @@ The deploy screenshot endpoint could not be opened for manual visual inspection 
 ## Premium refinement — 31 December 2026
 
 - The masthead and desktop primary navigation now share one continuous navy/blue/stone surface with restrained gold detailing. The iPhone-style mobile dock remains the small-screen navigation.
-- The homepage slideshow now uses a persisted wall-clock cycle anchor in localStorage, advances every five seconds, and exposes previous/next, pause/resume and ten slide-selection controls. The anchor means reloads and browser reopens resume the same ten-slide cycle instead of resetting to slide one. The ten current source-listed images remain externally hosted Wikimedia Commons images with attribution and licence metadata; they have not been downloaded into the repository.
+- The homepage slideshow uses seven State House and presidential-context images, a persisted wall-clock cycle anchor in localStorage and an automatic five-second interval. It shows no arrows, pause/play controls, dots or slide counter. The cycle resumes from the same point after reload.
 - The footer now includes a discreet "Designed by Perez" link opening in a new tab; no raw portfolio URL is displayed.
 - Added premium category-specific visual treatments and responsive layout guards for contact, document, institutional, media and public-information page structures.
 - Netlify deploy preview #17: `6b36221e9867d009d7205362`, state **ready**, branch `perez`, commit `22ec971cec73dd61679d42c2a57961674056c567`. Preview: https://deploy-preview-17--statehouseug-concept.netlify.app. Netlify reports 54 generated pages, three changed assets, five redirects and six header rules processed without deployment errors.
@@ -140,7 +140,7 @@ The deploy screenshot endpoint could not be opened for manual visual inspection 
 
 ## Navigation, hero, footer and route-page refinement — 31 December 2026
 
-- Removed all manual hero carousel buttons (previous, next, pause/resume and slide-selection controls). The ten-image sequence remains automatic at five-second intervals; the remaining position indicator is decorative and non-interactive. Existing global motion and reduced-motion preferences still govern animation.
+- Removed all manual hero carousel buttons, slide dots and the image counter. The seven-image sequence remains automatic at five-second intervals, respecting global motion and reduced-motion preferences.
 - Replaced the dark low-contrast desktop navigation treatment with a clearer medium blue surface, white navigation/wordmark text, stronger hover/active/focus states and a blue-toned dropdown surface.
 - Reworked the central hero content backing into a translucent, feathered optical-lens treatment. Existing hero CTA markup and styling were left unchanged.
 - Rebuilt the footer as a compact horizontal information band on desktop, with inline institutional links, public-information links, source/contact references, legal navigation and the external "Designed by Perez" credit. Small screens intentionally wrap the same information to avoid horizontal overflow.
