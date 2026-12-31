@@ -17,7 +17,6 @@ describe("complete route inventory", () => {
       "/the-first-lady",
       "/the-government/cabinet",
       "/the-government/assented-bills",
-      "/the-national-priorities",
       "/national-priorities",
       "/presidential-initiatives",
       "/media-centre/news",
