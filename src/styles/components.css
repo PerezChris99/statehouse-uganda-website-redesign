@@ -815,19 +815,10 @@
     color: #ffffff;
     border-bottom: 7px solid var(--sh-flag-yellow);
   }
-  .home-hero::after {
-    position: absolute;
-    z-index: 1;
-    inset: 0;
-    background:
-      linear-gradient(90deg, rgb(0 0 0 / 88%) 0%, rgb(0 0 0 / 67%) 42%, rgb(0 0 0 / 18%) 100%),
-      linear-gradient(0deg, rgb(0 0 0 / 48%) 0%, transparent 44%);
-    content: "";
-    pointer-events: none;
-  }
+  .home-hero::after { display: none; }
   .home-hero-content {
     position: relative;
-    z-index: 2;
+    z-index: 3;
     display: flex;
     min-height: inherit;
     flex-direction: column;
@@ -891,7 +882,7 @@
   }
   .hero-carousel {
     position: absolute;
-    z-index: 0;
+    z-index: 2;
     inset: 0;
     overflow: hidden;
     pointer-events: auto;
@@ -920,8 +911,19 @@
     object-position: center;
     filter: saturate(.9) contrast(1.04);
   }
+  .hero-carousel-slide::after {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    background:
+      linear-gradient(90deg, rgb(0 0 0 / 82%) 0%, rgb(0 0 0 / 57%) 42%, rgb(0 0 0 / 8%) 100%),
+      linear-gradient(0deg, rgb(0 0 0 / 48%) 0%, transparent 52%);
+    content: "";
+    pointer-events: none;
+  }
   .hero-slide-caption {
     position: absolute;
+    z-index: 2;
     right: clamp(1rem, 4vw, 3rem);
     bottom: clamp(5.5rem, 8vw, 7rem);
     display: grid;
