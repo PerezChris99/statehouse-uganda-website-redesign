@@ -1,38 +1,39 @@
 @layer tokens {
   :root {
     color-scheme: light;
-    --sh-black: #000000;
+    --sh-black: #10100f;
     --sh-white: #ffffff;
-    --sh-offwhite: #f5f5f5;
-    --sh-ink: #111111;
-    --sh-charcoal: #080808;
-    --sh-ivory: #f5f5f5;
-    --sh-paper: #ffffff;
-    --sh-paper-muted: #ededed;
-    --sh-muted: #4b4b4b;
-    --sh-border: #d0d0d0;
-    --sh-control-bg: #ffffff;
-    --sh-control-border: #666666;
-    --sh-inverse: #ffffff;
-    --sh-inverse-muted: #e6e6e6;
-    --sh-on-lake: #000000;
-    --sh-footer: #080808;
-    --sh-focus: #000000;
+    --sh-offwhite: #f5f2ea;
+    --sh-ink: #171614;
+    --sh-charcoal: #11100f;
+    --sh-ivory: #f5f2ea;
+    --sh-paper: #fffefa;
+    --sh-paper-muted: #ebe5da;
+    --sh-muted: #514d47;
+    --sh-border: #d6cfc3;
+    --sh-control-bg: #fffefa;
+    --sh-control-border: #746b60;
+    --sh-inverse: #fffefa;
+    --sh-inverse-muted: #e7e0d4;
+    --sh-on-lake: #ffffff;
+    --sh-footer: #11100f;
+    --sh-focus: #a52130;
     --sh-flag-yellow: #fcdc04;
-    --sh-flag-red: #111111;
-    --sh-crane-green: #111111;
-    --sh-lake-blue: #111111;
-    --sh-success: #111111;
-    --sh-warning: #111111;
-    --sh-danger: #111111;
-    --sh-dark-surface: #080808;
-    --sh-dark-raised: #252525;
-    --sh-display: "Source Serif 4", Georgia, serif;
-    --sh-body: "DM Sans", "Noto Sans", Arial, sans-serif;
+    --sh-flag-red: #a52130;
+    --sh-accent-red: #a52130;
+    --sh-accent-red-soft: #f4e7e7;
+    --sh-accent-gold: #80600a;
+    --sh-success: #315d45;
+    --sh-warning: #80600a;
+    --sh-danger: #a52130;
+    --sh-dark-surface: #11100f;
+    --sh-dark-raised: #24211e;
+    --sh-display: "Iowan Old Style", "Baskerville", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+    --sh-body: "Aptos", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
     --sh-content-width: 1280px;
-    --sh-gutter: clamp(1rem, 3vw, 2rem);
-    --sh-radius: 10px;
-    --sh-shadow: 0 18px 50px color-mix(in srgb, #000000 12%, transparent);
+    --sh-gutter: clamp(1rem, 3vw, 2.25rem);
+    --sh-radius: 2px;
+    --sh-shadow: 0 16px 42px rgb(25 20 14 / 8%);
     --sh-scale: 1;
   }
 
@@ -46,17 +47,17 @@
   :root[data-text-scale="1.25"] { --sh-scale: 1.25; }
 
   :root[data-contrast="high"] {
-    --sh-muted: #111111;
-    --sh-border: #777777;
-    --sh-control-border: #333333;
-    --sh-focus: #000000;
+    --sh-muted: #171614;
+    --sh-border: #71695e;
+    --sh-control-border: #3e3933;
+    --sh-focus: #7e1523;
   }
 
   @media (prefers-contrast: more) {
     :root:not([data-contrast="high"]) {
       --sh-muted: var(--sh-ink);
-      --sh-border: #777777;
-      --sh-control-border: #444444;
+      --sh-border: #71695e;
+      --sh-control-border: #3e3933;
     }
   }
 }

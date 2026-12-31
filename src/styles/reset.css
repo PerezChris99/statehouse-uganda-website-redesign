@@ -8,5 +8,9 @@
   button { cursor: pointer; }
   button:disabled { cursor: not-allowed; opacity: .6; }
   :focus { outline: none; }
-  :focus-visible { outline: 3px solid var(--sh-lake-blue); outline-offset: 3px; }
+  :focus-visible { outline: 3px solid var(--sh-focus); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  }
 }

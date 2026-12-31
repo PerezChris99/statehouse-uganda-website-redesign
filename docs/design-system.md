@@ -2,74 +2,71 @@
 
 ## Design character
 
-Institutional editorial design with high-end tourism photography: formal, composed, accessible and visually confident. The site is light-only. It uses a whitesmoke canvas, white reading surfaces, black typography and navigation, and restrained yellow highlights. Documentary photography provides richness; it is not used to simulate official identity.
+The visual language is editorial and institutional: quiet confidence, disciplined typography, deliberate whitespace, documentary photography and strong reading contrast. It should feel considered rather than decorative.
+
+The interface uses a warm ivory canvas, off-white paper surfaces, near-black typography, a deep red accent and a small amount of warm yellow. Red and yellow are interface accents only. This is not an official identity system and must not be presented as a literal reproduction of the National Flag.
+
+Avoid:
+- Generic gradients, neon glows and glassmorphism.
+- Excessive rounded cards, floating pills, decorative icon grids and gratuitous shadows.
+- Animated counters, scroll-jacking, parallax that moves page content, and motion that competes with reading.
+- Repeated labels, filler copy, fake data, stock imagery presented as official media, and decorative components without a clear information purpose.
 
 ## Colour system
 
-All colour values are defined in src/styles/tokens.css. The document forces color-scheme: light; a visitor's dark OS preference does not change the interface.
+All design values are defined in `src/styles/tokens.css`.
 
 | Token | Value | Purpose |
 |---|---|---|
-| --sh-ivory | #F5F5F5 | Whitesmoke page canvas |
-| --sh-paper | #FFFFFF | Cards, dialogs and raised surfaces |
-| --sh-paper-muted | #EDEDED | Alternate sections |
-| --sh-ink | #111111 | Primary text |
-| --sh-muted | #4B4B4B | Secondary text |
-| --sh-border | #D0D0D0 | Dividers and card borders |
-| --sh-control-border | #666666 | Form-field boundaries |
-| --sh-charcoal | #080808 | Utility, navigation and footer |
-| --sh-flag-yellow | #FCDC04 | Primary actions and highlights |
-| --sh-focus | #000000 | Keyboard focus |
+| `--sh-ivory` | `#F5F2EA` | Warm page canvas |
+| `--sh-paper` | `#FFFEFA` | Primary reading surface |
+| `--sh-paper-muted` | `#EBE5DA` | Alternate surface |
+| `--sh-ink` | `#171614` | Main text |
+| `--sh-muted` | `#514D47` | Secondary text |
+| `--sh-border` | `#D6CFC3` | Quiet separators |
+| `--sh-charcoal` | `#11100F` | Header, navigation and dark panels |
+| `--sh-flag-yellow` | `#FCDC04` | Restrained warm highlight |
+| `--sh-accent-red` | `#A52130` | Editorial accent, links and focus |
+| `--sh-accent-gold` | `#80600A` | Supporting text on pale surfaces |
 
-Pale surfaces use near-black headings and body text. Secondary copy uses a dark neutral rather than low-opacity grey. Links on pale surfaces remain dark and underlined; yellow is not used as body text on whitesmoke. Dark black panels use white text and yellow accents.
+The palette prioritises readable foreground/background combinations. Yellow is not used for small text on pale surfaces. Red is not used as low-contrast decoration. Dark panels use off-white text; small secondary copy remains legible.
 
-High-contrast overrides remain available through the accessibility panel. Text size and link underline preferences persist locally. There is no theme selector or theme toggle.
-
-## Homepage and hero slideshow
-
-The homepage follows this order: ten-image Uganda hero; six primary information destinations; institutional mandate and vision/mission; selected source-linked PPU publications; national direction; public documents; verified contact details; concept/legal notice.
-
-The hero slideshow contains exactly ten real Wikimedia Commons photographs with direct attribution, source and licence links. It rotates every seven seconds, uses a restrained crossfade and responsive crop, and provides previous/next, pause/resume and direct slide controls. It stops auto-advancing when:
-- the visitor pauses it;
-- the browser requests reduced motion;
-- the document is hidden;
-- the carousel is outside the viewport.
-
-The first image loads eagerly with high priority; the other images are lazy loaded. No State House/PPU event photos, portraits or synthetic depictions of public figures are used. The State House building photograph is a community-contributed image and is labelled as such.
-
-## Official symbols and imagery
-
-No National Flag, Coat of Arms, official State House logo or redrawn seal is used. The National Flag and Armorial Ensigns Act restricts certain business/professional uses that could imply official authority. Use of either symbol in this concept remains withheld pending written authority and legal review. See docs/brand-and-symbols.md and docs/legal-safeguards.md.
+High-contrast, text-size and link-underline preferences remain available. The interface is light-only. The operating system's dark preference does not switch the site to an unreviewed dark palette.
 
 ## Typography
 
-- Editorial headlines, mission/vision and quoted material: Source Serif 4.
-- Interface and body: DM Sans.
-- Luganda/Kiswahili fallback: Noto Sans.
-- Display sizing uses clamp(); text scale is adjustable through the accessibility toolbar.
-- Remote Google Fonts are currently used; see docs/credits.md and PRIVACY.md.
+- Display: system serif stack led by Iowan Old Style / Baskerville / Palatino / Georgia.
+- Body and interface: system sans-serif stack led by Aptos / Segoe UI / Helvetica Neue / Arial.
+- Use size and weight to establish hierarchy; avoid uppercase labels for every component.
+- Keep body copy at comfortable reading sizes and line heights. Do not use thin weights for utility text.
+- No third-party font service is loaded by default. This reduces an external request and removes the font provider from the content-security-policy allowlist.
 
-## Layout and readability
+## Homepage and hero
 
-- Content maximum width: 1280px.
-- Responsive gutter: CSS custom property --sh-gutter.
-- White/whitesmoke surfaces with clear dividers and consistent card contrast.
-- Six top-level navigation categories with grouped mega-menu links.
-- Mobile navigation collapses into a vertical menu.
-- Institutional hub pages use a consistent source-first card system.
-- Data tables scroll horizontally inside a labelled wrapper on narrow viewports.
-- Cookie and accessibility controls reserve space for safe-area insets.
-- The demonstration ribbon stays in document flow instead of covering page content.
-- Hero photography and captions adapt to desktop, tablet and mobile without horizontal overflow.
+The homepage uses distinct, content-led sections: full-bleed photographic hero; primary information directory; institutional mandate and vision/mission; source-linked PPU publications; national direction; public documents and verified contact information.
+
+The hero slideshow has exactly ten approved photographs. It advances every seven seconds when motion is allowed and provides pause/resume plus direct slide selection. Previous/next arrows and the numeric slide counter are intentionally absent. Each active image retains alternative text, photographer, source and licence attribution.
+
+The slideshow stops or pauses when reduced motion is requested, the tab is hidden, the hero is outside the viewport, the pointer is over the hero, or keyboard focus enters the controls. Only the active and adjacent images are requested. The scroll parallax is progressive enhancement using CSS scroll-driven animations; browsers without support retain a static hero. It changes the image transform, not scroll position or page content, and is disabled for reduced-motion preferences.
+
+## Viewport and responsive rules
+
+- Header, hero and information panels use viewport-aware sizing where it improves first-screen orientation.
+- A minimum height is a floor, not a fixed height: sections may grow to fit text, translation, larger text preferences and narrow widths.
+- At tablet/mobile breakpoints, layout becomes natural document flow. Do not impose fixed heights or nested scroll regions on homepage sections.
+- Common mobile widths, landscape phones, tablets, laptops and wide desktops must not create horizontal page overflow.
+- Text is allowed to wrap. Grid children use `min-width: 0`; images use responsive sizing and intentional crops.
+- No content is hidden to achieve a one-screen appearance. On short or narrow screens, vertical page scrolling is expected; the objective is that each section is composed as a complete viewport-level panel where the available space permits it.
+
+## Interaction and accessibility
+
+- Semantic landmarks, descriptive headings, keyboard-operable navigation and visible focus are required.
+- Controls must have accessible names and visible focus states.
+- Reduced-motion preferences disable the parallax and non-essential transitions.
+- Never use scroll-jacking or require pointer hover for essential information.
+- The carousel's pause and direct-selection controls remain keyboard accessible.
+- WCAG 2.2 AA is a target, not a conformance statement. Automated checks and manual assistive-technology review are still required.
 
 ## CSS architecture
 
-src/styles/index.css declares cascade layers: reset, tokens, base, layout, components and utilities. Hand-authored CSS remains the source of truth.
-
-## Responsive and accessibility rules
-
-- 320px minimum supported viewport.
-- Visible focus, semantic landmarks, keyboard menus, reduced-motion, forced-colours and high-contrast preferences.
-- Text-size changes, contrast and underline controls remain keyboard operable.
-- The carousel provides a pause control and responds to reduced-motion settings.
-- WCAG 2.2 AA is a target, not a conformance claim; browser and manual assistive-technology checks remain required.
+The stylesheet uses hand-authored CSS and cascade layers declared in `src/styles/index.css`: reset, tokens, base, layout, components and utilities. New presentation rules should extend these systems rather than introducing a competing UI framework or isolated inline styles.

@@ -6,12 +6,15 @@ An independent, non-commissioned digital experience concept that reorganises pub
 
 ## Experience
 
-- **Light-only design:** whitesmoke canvas, white reading surfaces, black typography and navigation, yellow highlights.
+- **Editorial design:** warm ivory, paper, near-black, deep red and measured yellow accents; system typography and restrained surfaces.
 - **Institutional navigation:** six primary destinations — Presidency, State House, Government, National Direction, Media Centre and Public Information.
 - **Source-led pages:** separate pages for the mandate, State House history and administration, Presidential profiles, Cabinet, Constitution, Executive, Legislature, Judiciary, national priorities and public information.
-- **Ten-image hero:** documentary Uganda photography from Wikimedia Commons, with photographer/source/licence attribution, a seven-second slideshow, pause, next/previous and slide-selection controls.
-- **Mobile-first layout:** responsive grids, readable type, keyboard navigation and reduced-motion handling.
+- **Ten-image hero:** documentary Uganda photography from Wikimedia Commons, with photographer/source/licence attribution, a seven-second slideshow, pause/resume and direct selection; no arrows or numeric counter.
+- **Responsive layout:** viewport-aware desktop sections that grow with content, natural mobile/tablet flow, keyboard navigation, reduced-motion handling and progressive CSS scroll parallax.
+- **Security baseline:** restrictive CSP and browser security headers, no production localhost access, same-origin styles/scripts/fonts, a documented image allowlist and static asset caching.
 - **Original sources:** key pages link to the exact official source. Summaries are paraphrases and do not replace the publisher’s authoritative record.
+
+See [security posture and release gates](docs/security-posture.md).
 
 See the [live State House source audit](docs/source-audit-2026-12-31.md), [information architecture](docs/information-architecture.md), [route inventory](docs/route-inventory.md), [design system](docs/design-system.md) and [photo credits](docs/credits.md).
 
