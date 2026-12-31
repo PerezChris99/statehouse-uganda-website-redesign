@@ -1548,3 +1548,117 @@
     box-shadow: none !important;
   }
 }
+
+/* Full-width single-tone desktop header; nested navigation surfaces stay transparent. */
+@layer components {
+  @media (min-width: 901px) {
+    html body .site-header,
+    html body .site-header > .masthead,
+    html body .site-header > .primary-navigation,
+    html body .site-header .primary-navigation-inner,
+    html body .site-header .masthead-brand,
+    html body .site-header .institutional-wordmark,
+    html body .site-header .wordmark-copy,
+    html body .site-header .navigation-item,
+    html body .site-header .navigation-trigger,
+    html body .site-header .primary-navigation-inner > a,
+    html body .site-header .navigation-search {
+      background: transparent !important;
+      background-color: transparent !important;
+      background-image: none !important;
+      box-shadow: none !important;
+      border-top: 0 !important;
+      border-right: 0 !important;
+      border-bottom: 0 !important;
+      border-left: 0 !important;
+    }
+
+    html body .site-header {
+      background: rgb(16 43 62 / 94%) !important;
+      background-color: rgb(16 43 62 / 94%) !important;
+      background-image: none !important;
+      -webkit-backdrop-filter: blur(14px) saturate(130%) !important;
+      backdrop-filter: blur(14px) saturate(130%) !important;
+      border: 0 !important;
+      box-shadow: none !important;
+    }
+
+    html body .site-header::before,
+    html body .site-header::after,
+    html body .site-header > .masthead::before,
+    html body .site-header > .masthead::after,
+    html body .site-header > .primary-navigation::before,
+    html body .site-header > .primary-navigation::after,
+    html body .site-header .primary-navigation-inner::before,
+    html body .site-header .primary-navigation-inner::after,
+    html body .site-header .navigation-item::before,
+    html body .site-header .navigation-item::after,
+    html body .site-header .navigation-search::before,
+    html body .site-header .navigation-search::after {
+      display: none !important;
+      content: none !important;
+      background: transparent !important;
+      border: 0 !important;
+      box-shadow: none !important;
+    }
+
+    html body .site-header .mega-menu {
+      background: #102b3e !important;
+      border: 1px solid rgb(255 255 255 / 22%) !important;
+    }
+  }
+
+  /* Do not decorate the hero kicker with the former gold dash. */
+  .hero-kicker::before {
+    display: none !important;
+    content: none !important;
+  }
+
+  /* A navy fallback is visible while the first photograph or a slow slide loads. */
+  .home-hero {
+    background: #102b3e !important;
+  }
+  .home-hero .hero-carousel {
+    background: linear-gradient(115deg, #102b3e 0%, #183c50 56%, #244453 100%);
+  }
+  .hero-carousel-slide {
+    transition: opacity 560ms cubic-bezier(.22, .61, .36, 1) !important;
+  }
+  .hero-carousel-slide.is-active {
+    opacity: 1 !important;
+  }
+  .hero-carousel-slide img {
+    filter: saturate(1.02) contrast(1.02) brightness(.98) !important;
+  }
+  .hero-carousel-slide::after {
+    background:
+      linear-gradient(90deg, rgb(4 20 31 / 62%) 0%, rgb(4 20 31 / 36%) 48%, rgb(4 20 31 / 12%) 100%),
+      linear-gradient(0deg, rgb(4 20 31 / 28%) 0%, transparent 58%) !important;
+  }
+
+  @media (max-width: 900px) {
+    .hero-carousel-slide {
+      transition: opacity 460ms ease-out !important;
+    }
+    .hero-carousel-slide img {
+      animation: none !important;
+      transform: none !important;
+      filter: saturate(1.06) contrast(1.02) brightness(1.04) !important;
+      object-position: center 42% !important;
+    }
+    .hero-carousel-slide::after {
+      background:
+        linear-gradient(90deg, rgb(4 20 31 / 42%) 0%, rgb(4 20 31 / 25%) 52%, rgb(4 20 31 / 10%) 100%),
+        linear-gradient(0deg, rgb(4 20 31 / 24%) 0%, transparent 64%) !important;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-carousel-slide,
+    .hero-carousel-slide img {
+      transition: none !important;
+      animation: none !important;
+      transform: none !important;
+    }
+  }
+}
