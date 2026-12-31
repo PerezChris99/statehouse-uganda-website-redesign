@@ -42,10 +42,18 @@ describe("ten-image hero slideshow", () => {
     expect(slideLinks.filter((link) => link.tabIndex === -1)).toHaveLength(18);
     expect(slideLinks.filter((link) => link.tabIndex === 0)).toHaveLength(2);
 
+    const images = [...container.querySelectorAll(".hero-carousel-slide img")];
+    expect(images).toHaveLength(10);
+    expect(images[0].getAttribute("src")).toBe(slides[0].url);
+    expect(images[1].getAttribute("src")).toBe(slides[1].url);
+    expect(images[9].getAttribute("src")).toBe(slides[9].url);
+    expect(images.slice(2, 9).every((image) => !image.hasAttribute("src"))).toBe(true);
+
     fireEvent.click(screen.getByRole("button", { name: "Next image" }));
 
     expect(screen.getByText("02 / 10")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Show slide 2: Uganda scene 2" })).toHaveAttribute("aria-current", "true");
+    expect(images[2].getAttribute("src")).toBe(slides[2].url);
   });
 
   it("does not render an incomplete or unapproved slideshow", () => {
