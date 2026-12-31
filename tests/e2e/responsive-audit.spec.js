@@ -81,14 +81,14 @@ test("primary navigation overview tiles stay two-up on phones and stack only at 
     await expect(grid, `${route} overview grid should render`).toBeVisible();
 
     const phoneColumns = await grid.evaluate((element) =>
-      getComputedStyle(element).gridTemplateColumns.trim().split(/\\s+/).length
+      getComputedStyle(element).gridTemplateColumns.trim().split(/\s+/).length
     );
     expect(phoneColumns, `${route} should show two compact columns at 390px`).toBe(2);
 
     await page.setViewportSize({ width: 320, height: 844 });
     await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(resolve)));
     const narrowColumns = await grid.evaluate((element) =>
-      getComputedStyle(element).gridTemplateColumns.trim().split(/\\s+/).length
+      getComputedStyle(element).gridTemplateColumns.trim().split(/\s+/).length
     );
     expect(narrowColumns, `${route} should use one column at 320px`).toBe(1);
   }

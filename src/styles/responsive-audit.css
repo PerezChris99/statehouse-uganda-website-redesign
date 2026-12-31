@@ -61,6 +61,7 @@
      * widths instead of the earlier one-column override.
      */
     .route-content[data-route] .institution-card-grid,
+    .route-content[data-route] .institution-card-grid-3,
     .route-content[data-route="/the-government/cabinet"] .record-list,
     .route-content[data-route="/the-government/assented-bills"] .record-list,
     .route-content[data-route="/presidential-initiatives"] .record-list,
@@ -126,6 +127,7 @@
 
   @media (max-width: 340px) {
     .route-content[data-route] .institution-card-grid,
+    .route-content[data-route] .institution-card-grid-3,
     .route-content[data-route="/the-government/cabinet"] .record-list,
     .route-content[data-route="/the-government/assented-bills"] .record-list,
     .route-content[data-route="/presidential-initiatives"] .record-list,
