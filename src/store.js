@@ -8,6 +8,7 @@ export const usePrefs = create(persist((set) => ({
   scale: 1,
   contrast: false,
   underline: false,
+  pauseMotion: false,
   saved: [],
   cookieChoice: null,
   cookieChoiceAt: null,
@@ -16,7 +17,8 @@ export const usePrefs = create(persist((set) => ({
   setScale: (scale) => set({ scale: clampScale(scale) }),
   toggleContrast: () => set((state) => ({ contrast: !state.contrast })),
   toggleUnderline: () => set((state) => ({ underline: !state.underline })),
-  resetDisplayPreferences: () => set({ scale: 1, contrast: false, underline: false }),
+  togglePauseMotion: () => set((state) => ({ pauseMotion: !state.pauseMotion })),
+  resetDisplayPreferences: () => set({ scale: 1, contrast: false, underline: false, pauseMotion: false }),
   toggleSaved: (item) => set((state) => ({
     saved: state.saved.some((saved) => saved.path === item.path)
       ? state.saved.filter((saved) => saved.path !== item.path)
@@ -40,6 +42,7 @@ export const usePrefs = create(persist((set) => ({
     scale: state.scale,
     contrast: state.contrast,
     underline: state.underline,
+    pauseMotion: state.pauseMotion,
     saved: state.saved,
     cookieChoice: state.cookieChoice,
     cookieChoiceAt: state.cookieChoiceAt,
@@ -56,6 +59,7 @@ export const usePrefs = create(persist((set) => ({
       scale: clampScale(persisted.scale),
       contrast: Boolean(persisted.contrast),
       underline: Boolean(persisted.underline),
+      pauseMotion: Boolean(persisted.pauseMotion),
       saved: Array.isArray(persisted.saved) ? persisted.saved : []
     };
   }
