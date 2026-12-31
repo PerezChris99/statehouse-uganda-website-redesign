@@ -57,7 +57,7 @@ export function HomePage() {
               Explore the State House <ArrowRight size={17} />
             </Link>
             <Link className="button button-outline-light" to="/media-centre">
-              Latest public information
+              PPU archive
             </Link>
           </div>
           <p className="hero-independence-note">
@@ -112,14 +112,14 @@ export function HomePage() {
         <div className="section-heading">
           <div>
             <span className="eyebrow">PRESIDENTIAL PRESS UNIT</span>
-            <h2>Latest official updates</h2>
+            <h2>Selected recent PPU publications</h2>
           </div>
-          <Link className="text-link" to="/media-centre">Explore the Media Centre <ArrowRight size={16} /></Link>
+          <Link className="text-link" to="/media-centre">Open the Media Centre <ArrowRight size={16} /></Link>
         </div>
         <div className="updates-layout">
           <div className="updates-feature">
             <span className="updates-label">OFFICIAL SOURCE</span>
-            <h3>Public information, speeches and statements</h3>
+            <h3>News, speeches, statements and press releases</h3>
             <p>Read the original publication with its byline, date, image credits and full context on the official State House website.</p>
             <a href="https://statehouse.go.ug/ppu/" target="_blank" rel="noopener noreferrer">Open the State House PPU archive ↗</a>
           </div>
@@ -133,7 +133,7 @@ export function HomePage() {
             ))}
           </div>
         </div>
-        <p className="updates-source-note">Headlines and dates are linked to the original State House publications. The concept does not republish the article text or official photographs.</p>
+        <p className="updates-source-note">Selected headlines and dates are linked to the original State House publications; they are not represented as a live news feed. The concept does not republish article text or official photographs.</p>
       </section>
 
       <section className="section-dark section-space direction-section">
