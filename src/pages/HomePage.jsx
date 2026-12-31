@@ -78,6 +78,30 @@ export function HomePage() {
         </div>
       </section>
 
+      <section className="container section-space strategy-pathways screen-section" aria-labelledby="strategy-pathways-title">
+        <div className="section-heading">
+          <div><span className="eyebrow">EXPLORE IN CONTEXT</span><h2 id="strategy-pathways-title">Go deeper into the record</h2></div>
+          <p>Three focused tools connect institutional structure, history and original-publisher documents.</p>
+        </div>
+        <div className="strategy-pathway-grid">
+          <Link className="strategy-pathway" to="/the-government/institutional-atlas">
+            <span className="strategy-pathway-index">01 · GOVERNMENT</span><h3>Institutional Atlas</h3>
+            <p>Understand the Executive, Legislature and Judiciary, with a readable text equivalent.</p>
+            <span className="strategy-pathway-link">Explore the structure <ArrowUpRight size={17} /></span>
+          </Link>
+          <Link className="strategy-pathway" to="/the-state-house/history">
+            <span className="strategy-pathway-index">02 · STATE HOUSE</span><h3>History Explorer</h3>
+            <p>Filter historical milestones already described by the State House source.</p>
+            <span className="strategy-pathway-link">Explore the chronology <ArrowUpRight size={17} /></span>
+          </Link>
+          <Link className="strategy-pathway" to="/public-information/documents">
+            <span className="strategy-pathway-index">03 · PUBLIC INFORMATION</span><h3>Public Documents</h3>
+            <p>Search source-linked document references without moving files away from their publishers.</p>
+            <span className="strategy-pathway-link">Browse references <ArrowUpRight size={17} /></span>
+          </Link>
+        </div>
+      </section>
+
       <section className="section-muted section-space mandate-band screen-section" aria-labelledby="mandate-title">
         <div className="container mandate-editorial">
           <div className="mandate-editorial-copy">

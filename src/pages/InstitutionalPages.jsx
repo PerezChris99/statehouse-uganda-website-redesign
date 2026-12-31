@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { HistoryExplorer } from "../components/content/HistoryExplorer.jsx";
 
 const officialStateHouse = "https://statehouse.go.ug/";
 const officialOp = "https://op.go.ug/about";
@@ -145,15 +146,7 @@ export function StateHouseHistoryPage() {
         <p>The official history identifies Entebbe as the location of the first State House, constructed before Uganda’s Independence. It served as the residence of the colonial Governor, with Sir Walter Coutts identified as its last Governor-occupant.</p>
         <p>The current Nakasero residence was previously known as State Lodge, Nakasero.</p>
       </section>
-      <section className="content-section">
-        <h2>Institutional timeline</h2>
-        <div className="history-timeline">
-          <article><time>Before 1962</time><div><h3>Entebbe residence</h3><p>The official history describes the Entebbe residence as predating Independence and serving as the colonial Governor’s residence.</p></div></article>
-          <article><time>1962</time><div><h3>Independence</h3><p>Uganda became independent. The Entebbe residence and the Nakasero State Lodge continued to form part of the history of the presidential residences.</p></div></article>
-          <article><time>1966</time><div><h3>Entebbe as State House</h3><p>The source records that Milton Obote occupied State House Entebbe after becoming President.</p></div></article>
-          <article><time>Today</time><div><h3>Two principal residences</h3><p>The current State House history page identifies principal residences in Entebbe and Nakasero, alongside State Lodges around the country.</p></div></article>
-        </div>
-      </section>
+      <HistoryExplorer />
       <p className="record-meta">This is a concise paraphrase of the official history page. It does not attempt to reconstruct a complete national political chronology.</p>
       <SourcePanel title="State House History" href="https://statehouse.go.ug/the-state-house/history/" />
     </>
@@ -279,7 +272,8 @@ export function GovernmentHubPage() {
         { title: "Assented Bills", to: "/the-government/assented-bills", description: "A public index for legislation assented to by the President." },
         { title: "The Executive", to: "/the-government/executive", description: "The President, Vice President, Prime Minister and Cabinet." },
         { title: "The Legislature", to: "/the-government/legislature", description: "Parliament and its legislative and oversight functions." },
-        { title: "The Judiciary", to: "/the-government/judiciary", description: "The courts and administration of justice." }
+        { title: "The Judiciary", to: "/the-government/judiciary", description: "The courts and administration of justice." },
+        { title: "Institutional Atlas", to: "/the-government/institutional-atlas", description: "A visual and text explanation of the three constitutional arms." }
       ]} />
       <SourcePanel title="Office of the President — institutional overview" href={officialOp} />
     </>
@@ -483,6 +477,7 @@ export function PublicInformationHubPage() {
         { title: "Client Charter", to: "/client-charter", description: "Service commitments and client responsibilities." },
         { title: "Service Delivery Standards", to: "/service-delivery-standards", description: "Published service standards and timeframes." },
         { title: "Strategic Development Plan", to: "/strategic-development-plan", description: "The institution’s published strategic plan." },
+        { title: "Public Documents", to: "/public-information/documents", description: "Search source-linked document references already recorded in this concept." },
         { title: "Frequently Asked Questions", to: "/faqs", description: "Answers about this concept and how to reach official State House channels." }
       ]} />
       <SourcePanel title="State House Uganda — official website" />

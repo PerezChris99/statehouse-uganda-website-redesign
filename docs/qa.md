@@ -89,3 +89,27 @@ The current visual pass also adds the following code-level checks and safeguards
 - No new government identity marks, portraits, fabricated source records or service transactions were introduced.
 
 The new branch build, Vitest, ESLint, Stylelint, browser/device checks, axe, Lighthouse, live CSP inspection and manual visual review remain **not run** until results are tied to the final preview commit. A Netlify-ready state confirms a build/deploy only; it is not proof of browser-level visual, accessibility or security conformance.
+
+## Civic Atlas implementation — 31 December 2026
+
+The development revision adds:
+- an Institutional Atlas with three constitutional-arm cards, text equivalent, internal links and original-publisher source links; State House support is deliberately separate;
+- a History Explorer with keyboard-operable period filters over the four existing source-described entries, retaining the complete chronology by default;
+- a Public Documents index with local search, type/period filters, result count, reset and empty state for four source URLs already in the repository;
+- homepage, Government and Public Information hub, primary navigation and footer pathways to these tools;
+- automated test cases for route inventory, Atlas relationships, chronology filtering and document search/filter behaviour;
+- an ordered CSS module manifest replacing the imported 79KB append-only component stylesheet. Historical cascade precedence is retained; full property-level duplicate-selector cleanup remains deferred until visual screenshots are available.
+
+No document file is hosted or previewed. No new official media, current officeholder records, statistics or unpublished dates are invented.
+
+## Verification for this revision
+
+The GitHub-connected editing workflow does not provide a checked-out Node environment. Vitest, ESLint, Stylelint and Playwright were therefore not run locally. The Vite production build still requires a Netlify preview tied to the final commit. Until that deployment is reported ready, the build is **not verified**. Desktop/tablet/mobile screenshot checks, axe, Lighthouse, keyboard/screen-reader review and live CSP/header inspection also remain **not run**.
+
+## Final Netlify preview check — 31 December 2026
+
+The corrected development revision `200a7cdf544d92bca2ef6d40ccce4f65feb79231` was deployed successfully by Netlify preview deployment `6b3618f68a7a06dd7caf69e6` on branch `perez`. Netlify reported the deployment as **ready** and the GitHub deploy-preview status as **success**. Preview: https://deploy-preview-15--statehouseug-concept.netlify.app
+
+The first preview attempt failed because the newly split institutional stylesheet included an extra closing layer brace. The stylesheet boundary was corrected in the development branch and the subsequent preview completed successfully. The successful deployment confirms the Vite build, prerender and Netlify deploy; it does not establish browser-level rendering, responsive behaviour, WCAG conformance, or lint/test results.
+
+Vitest, ESLint, Stylelint and Playwright remain **not run**. Manual desktop/tablet/mobile screenshots, axe, Lighthouse, screen-reader review, reduced-motion testing and live response-header/CSP inspection also remain **not run**.

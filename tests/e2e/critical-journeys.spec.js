@@ -38,3 +38,27 @@ test("mobile navigation opens at 320px without horizontal overflow", async ({ pa
   const width = await page.evaluate(() => document.documentElement.scrollWidth);
   expect(width).toBeLessThanOrEqual(320);
 });
+
+test("visitor can explore the constitutional atlas", async ({ page }) => {
+  await page.goto("/the-government/institutional-atlas");
+  await expect(page.getByRole("heading", { name: "Institutional Atlas" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Executive" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Legislature" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Judiciary" })).toBeVisible();
+});
+
+test("visitor can search original-publisher document references", async ({ page }) => {
+  await page.goto("/public-information/documents");
+  await page.getByLabel("Search references").fill("client charter");
+  await expect(page.getByRole("heading", { name: "State House Client Charter" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Strategic Plan III/i })).toHaveCount(0);
+  await page.getByRole("button", { name: "Reset filters" }).click();
+  await expect(page.getByRole("heading", { name: /Strategic Plan III/i })).toBeVisible();
+});
+
+test("history explorer filters a source-backed timeline", async ({ page }) => {
+  await page.goto("/the-state-house/history");
+  await page.getByRole("button", { name: "1966" }).click();
+  await expect(page.getByRole("heading", { name: "Entebbe as State House" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Independence" })).toHaveCount(0);
+});

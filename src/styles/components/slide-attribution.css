@@ -1,0 +1,2 @@
+/* Keep active-slide attribution links clickable while inactive slides remain inert. */
+.home-hero .hero-carousel-slide.is-active .hero-slide-caption { pointer-events: auto; }

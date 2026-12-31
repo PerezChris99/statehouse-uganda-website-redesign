@@ -1,0 +1,131 @@
+@layer components {
+  .strategy-pathways { border-top: 1px solid var(--sh-border); border-bottom: 1px solid var(--sh-border); background: var(--sh-paper); }
+  .strategy-pathway-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--sh-border); }
+  .strategy-pathway { display: flex; min-width: 0; min-height: 270px; flex-direction: column; padding: clamp(1.25rem, 2.7vw, 2rem); border-right: 1px solid var(--sh-border); color: var(--sh-ink); transition: background-color .18s ease; }
+  .strategy-pathway:last-child { border-right: 0; }
+  .strategy-pathway:hover { background: var(--sh-ivory); text-decoration: none; }
+  .strategy-pathway:focus-visible { outline: 3px solid var(--sh-accent-red); outline-offset: -3px; }
+  .strategy-pathway-index { color: var(--sh-accent-red); font-size: .72rem; font-weight: 750; letter-spacing: .12em; }
+  .strategy-pathway h3 { margin: 1.6rem 0 .6rem; font-size: clamp(1.3rem, 2vw, 1.8rem); font-weight: 500; }
+  .strategy-pathway p { font-size: .9rem; }
+  .strategy-pathway-link { display: inline-flex; align-items: center; gap: .45rem; margin-top: auto; padding-top: 1.5rem; color: var(--sh-accent-red); font-size: .84rem; font-weight: 700; }
+
+  .institutional-atlas-page, .public-document-archive { min-width: 0; }
+  .atlas-introduction, .document-archive-intro { margin-bottom: 1.7rem; padding: 1.25rem 1.4rem; border-left: 3px solid var(--sh-accent-red); background: var(--sh-paper); }
+  .atlas-introduction p, .document-archive-intro p { margin-top: .4rem; color: var(--sh-ink); }
+  .atlas-diagram { margin: 2rem 0; padding: clamp(1rem, 3vw, 2rem); border: 1px solid var(--sh-border); background: var(--sh-paper); }
+  .atlas-constitution { width: min(680px, 100%); margin-inline: auto; padding: 1.35rem; border: 1px solid var(--sh-accent-red); background: var(--sh-ivory); text-align: center; }
+  .atlas-constitution h2 { margin: .5rem 0; font-size: clamp(1.35rem, 2.6vw, 2rem); }
+  .atlas-constitution p { margin-inline: auto; font-size: .9rem; }
+  .atlas-constitution a { display: inline-block; margin-top: .8rem; font-size: .88rem; font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
+  .atlas-connector { width: 1px; height: 2.25rem; margin-inline: auto; background: var(--sh-border); }
+  .atlas-branches { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .atlas-branch { min-width: 0; padding: 1.25rem; border: 1px solid var(--sh-border); border-top: 3px solid var(--sh-accent-red); background: var(--sh-paper); }
+  .atlas-branch--legislature { border-top-color: var(--sh-flag-yellow); }
+  .atlas-branch--judiciary { border-top-color: var(--sh-ink); }
+  .atlas-branch-number { color: var(--sh-muted); font-size: .72rem; font-weight: 750; letter-spacing: .14em; }
+  .atlas-branch h3 { margin: .5rem 0 .7rem; font-size: clamp(1.3rem, 2vw, 1.7rem); }
+  .atlas-branch p { font-size: .88rem; }
+  .atlas-branch ul { display: grid; gap: .35rem; margin-top: 1rem; padding-top: .85rem; border-top: 1px solid var(--sh-border); list-style: none; }
+  .atlas-branch li { overflow-wrap: anywhere; }
+  .atlas-branch li a { display: inline-block; min-height: 38px; padding-block: .45rem; font-size: .88rem; font-weight: 650; text-decoration: underline; text-underline-offset: .18em; }
+  .atlas-diagram figcaption { margin-top: 1.2rem; padding-top: 1rem; border-top: 1px solid var(--sh-border); color: var(--sh-muted); font-size: .82rem; }
+  .atlas-text-guide { margin: 2rem 0; padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid var(--sh-border); background: var(--sh-ivory); }
+  .atlas-text-guide h2, .atlas-sources h2, .atlas-support-note h2 { margin: .5rem 0 .8rem; font-size: clamp(1.55rem, 2.5vw, 2.15rem); }
+  .atlas-text-guide ol { display: grid; gap: .85rem; padding-left: 1.3rem; }
+  .atlas-text-guide li { padding-left: .2rem; color: var(--sh-muted); }
+  .atlas-text-guide li strong { color: var(--sh-ink); }
+  .atlas-support-note { margin: 2rem 0; padding: clamp(1.3rem, 3vw, 2rem); border-left: 4px solid var(--sh-flag-yellow); background: var(--sh-charcoal); color: var(--sh-inverse); }
+  .atlas-support-note .eyebrow { color: var(--sh-flag-yellow); }
+  .atlas-support-note h2 { color: #fff; }
+  .atlas-support-note p { color: var(--sh-inverse-muted); }
+  .atlas-support-note a { display: inline-block; margin-top: .8rem; color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
+  .atlas-sources { margin-top: 2rem; padding-top: 1.2rem; border-top: 1px solid var(--sh-border); }
+  .atlas-sources ul { display: grid; gap: .45rem; margin-top: .8rem; padding-left: 1.2rem; }
+  .atlas-sources a { text-decoration: underline; text-underline-offset: .18em; }
+
+  .history-explorer { margin: 2rem 0; padding: clamp(1rem, 3vw, 1.8rem); border: 1px solid var(--sh-border); background: var(--sh-paper); }
+  .history-explorer-heading h2 { margin: .5rem 0 .6rem; }
+  .history-explorer-heading p { max-width: 70ch; }
+  .history-filter-group { display: flex; flex-wrap: wrap; gap: .45rem; margin: 1.2rem 0 .7rem; }
+  .history-filter-group button { min-height: 42px; padding: .55rem .8rem; border: 1px solid var(--sh-border); background: var(--sh-ivory); color: var(--sh-ink); font: inherit; font-size: .82rem; cursor: pointer; }
+  .history-filter-group button[aria-pressed="true"] { border-color: var(--sh-accent-red); background: var(--sh-charcoal); color: #fff; }
+  .history-filter-group button:focus-visible { outline: 3px solid var(--sh-accent-red); outline-offset: 2px; }
+  .history-result-count { margin: .7rem 0; color: var(--sh-muted); font-size: .82rem; }
+  .history-explorer-timeline { display: grid; gap: 0; margin: 1.2rem 0 0; padding: 0; border-top: 1px solid var(--sh-border); list-style: none; }
+  .history-explorer-timeline > li { margin: 0; }
+  .history-explorer-event { display: grid; grid-template-columns: minmax(110px, .3fr) minmax(0, 1fr); gap: 1rem; padding: 1.15rem 0; border-bottom: 1px solid var(--sh-border); }
+  .history-explorer-event > .history-date-label { padding-top: .2rem; color: var(--sh-accent-red); font-size: .8rem; font-weight: 750; }
+  .history-explorer-event > div { min-width: 0; }
+  .history-event-index { color: var(--sh-muted); font-size: .7rem; letter-spacing: .12em; }
+  .history-explorer-event h3 { margin: .25rem 0 .4rem; font-size: clamp(1.15rem, 1.7vw, 1.5rem); }
+  .history-explorer-event p { font-size: .9rem; }
+
+  .document-archive-controls { margin: 1.6rem 0; padding: 1.2rem; border: 1px solid var(--sh-border); background: var(--sh-paper); }
+  .document-filters { display: grid; grid-template-columns: minmax(220px, 1.5fr) minmax(170px, 1fr) minmax(170px, 1fr) auto; align-items: end; gap: .8rem; }
+  .document-filters label { display: grid; min-width: 0; gap: .35rem; color: var(--sh-ink); font-size: .82rem; font-weight: 700; }
+  .document-filters input, .document-filters select { width: 100%; min-width: 0; min-height: 44px; padding: .6rem .7rem; border: 1px solid var(--sh-border); background: var(--sh-ivory); color: var(--sh-ink); font: inherit; font-size: .88rem; }
+  .document-filters button { min-height: 44px; }
+  .document-filters .button-secondary { border: 1px solid var(--sh-control-border); background: var(--sh-ivory); color: var(--sh-ink); font-size: .84rem; font-weight: 700; }
+  .document-filters .button-secondary:hover { border-color: var(--sh-accent-red); color: var(--sh-accent-red); }
+  .document-results-count { margin-top: .9rem; font-size: .84rem; }
+  .document-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .document-card { display: flex; min-width: 0; flex-direction: column; padding: 1.25rem; border: 1px solid var(--sh-border); background: var(--sh-paper); }
+  .document-card-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem; color: var(--sh-accent-red); font-size: .75rem; font-weight: 750; }
+  .document-card h2 { margin: .8rem 0 .55rem; font-size: clamp(1.25rem, 2vw, 1.65rem); }
+  .document-card > p { font-size: .9rem; }
+  .document-card dl { display: grid; gap: .55rem; margin-top: 1rem; padding-top: .8rem; border-top: 1px solid var(--sh-border); }
+  .document-card dl > div { display: grid; grid-template-columns: 105px minmax(0, 1fr); gap: .65rem; }
+  .document-card dt { color: var(--sh-ink); font-size: .78rem; font-weight: 750; }
+  .document-card dd { min-width: 0; color: var(--sh-muted); font-size: .8rem; overflow-wrap: anywhere; }
+  .document-card-actions { display: grid; gap: .5rem; margin-top: auto; padding-top: 1rem; }
+  .document-card-actions a { width: fit-content; max-width: 100%; font-size: .85rem; font-weight: 700; overflow-wrap: anywhere; text-decoration: underline; text-underline-offset: .2em; }
+  .document-empty-state { margin-top: 1.2rem; padding: 1.5rem; border: 1px dashed var(--sh-border); background: var(--sh-paper); }
+  .document-empty-state h2 { margin: .5rem 0; font-size: 1.5rem; }
+  .document-empty-state .button { margin-top: 1rem; }
+
+  .route-content[data-page-kind="profile"] > .page-intro + .content-section,
+  .route-content[data-page-kind="profile"] > .page-intro + .empty-collection {
+    margin-top: 1.8rem;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border: 1px solid var(--sh-border);
+    border-left: 3px solid var(--sh-accent-red);
+    background: var(--sh-paper);
+  }
+  .route-content[data-page-kind="profile"] .profile-summary h2 { font-size: clamp(1.8rem, 3vw, 2.8rem); }
+  .route-content[data-page-kind="profile"] .profile-summary p { max-width: 68ch; }
+  .route-content[data-route="/the-state-house/administration"] .institution-card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .route-content[data-route="/the-government/executive"],
+  .route-content[data-route="/the-government/legislature"],
+  .route-content[data-route="/the-government/judiciary"] { max-width: 100%; }
+
+  @media (max-width: 980px) {
+    .strategy-pathway-grid { grid-template-columns: 1fr; }
+    .strategy-pathway { min-height: 210px; border-right: 0; border-bottom: 1px solid var(--sh-border); }
+    .strategy-pathway:last-child { border-bottom: 0; }
+    .atlas-branches { grid-template-columns: 1fr; }
+    .document-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .route-content[data-route="/the-state-house/administration"] .institution-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 620px) {
+    .atlas-diagram { padding: .7rem; }
+    .atlas-branch { padding: 1rem; }
+    .history-explorer-event { grid-template-columns: 1fr; gap: .35rem; }
+    .document-filters, .document-grid, .document-card dl > div,
+    .route-content[data-route="/the-state-house/administration"] .institution-card-grid { grid-template-columns: 1fr; }
+    .document-filters .button { width: 100%; }
+    .strategy-pathway { min-height: 0; padding: 1.2rem 1rem; }
+    .atlas-support-note { padding: 1.25rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .strategy-pathway { transition: none; } }
+  @media (prefers-contrast: more) {
+    .atlas-branch, .atlas-diagram, .history-explorer, .document-card, .document-archive-controls { border-color: var(--sh-border); }
+    .history-filter-group button[aria-pressed="true"] { outline: 2px solid currentColor; }
+  }
+  @media (forced-colors: active) {
+    .atlas-constitution, .atlas-branch, .atlas-text-guide, .atlas-support-note,
+    .history-explorer, .document-archive-controls, .document-card, .document-empty-state,
+    .strategy-pathway { forced-color-adjust: auto; border: 1px solid CanvasText; }
+    .history-filter-group button[aria-pressed="true"] { outline: 2px solid Highlight; }
+  }
+}
