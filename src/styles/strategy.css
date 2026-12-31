@@ -55,7 +55,7 @@
   .history-explorer-timeline { display: grid; gap: 0; margin: 1.2rem 0 0; padding: 0; border-top: 1px solid var(--sh-border); list-style: none; }
   .history-explorer-timeline > li { margin: 0; }
   .history-explorer-event { display: grid; grid-template-columns: minmax(110px, .3fr) minmax(0, 1fr); gap: 1rem; padding: 1.15rem 0; border-bottom: 1px solid var(--sh-border); }
-  .history-explorer-event > time { padding-top: .2rem; color: var(--sh-accent-red); font-size: .8rem; font-weight: 750; }
+  .history-explorer-event > .history-date-label { padding-top: .2rem; color: var(--sh-accent-red); font-size: .8rem; font-weight: 750; }
   .history-explorer-event > div { min-width: 0; }
   .history-event-index { color: var(--sh-muted); font-size: .7rem; letter-spacing: .12em; }
   .history-explorer-event h3 { margin: .25rem 0 .4rem; font-size: clamp(1.15rem, 1.7vw, 1.5rem); }
