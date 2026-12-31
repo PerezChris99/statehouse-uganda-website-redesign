@@ -1,7 +1,7 @@
 @layer components {
   :root {
     --sh-luxe-ink: #102638;
-    --sh-luxe-blue: #17475b;
+    --sh-luxe-blue: #102b3e;
     --sh-luxe-gold: #d8b968;
     --sh-luxe-ivory: #f5f2e9;
   }
@@ -101,10 +101,10 @@
     box-shadow: 0 12px 32px rgb(16 38 56 / 5%);
   }
   .access-card { position: relative; min-height: 225px; padding: clamp(1.25rem, 2.3vw, 2rem); border-radius: 2px; }
-  .access-card::before { position: absolute; inset: 0 auto 0 0; width: 3px; background: linear-gradient(#d8b968, #17475b); content: ""; }
+  .access-card::before { position: absolute; inset: 0 auto 0 0; width: 3px; background: linear-gradient(#d8b968, #102b3e); content: ""; }
   .access-card-number, .strategy-pathway-index { color: #98773b; }
   .access-card h3, .strategy-pathway h3 { letter-spacing: -.025em; }
-  .access-card-link { color: #17475b; }
+  .access-card-link { color: #102b3e; }
   .strategy-pathway { min-height: 270px; padding: clamp(1.4rem, 2.5vw, 2.2rem); border-top: 2px solid #d8b968; }
   .mandate-band { position: relative; overflow: hidden; background: #102b3e; color: #fff; }
   .mandate-band::after { position: absolute; right: -8rem; bottom: -12rem; width: 32rem; height: 32rem; border: 1px solid rgb(216 185 104 / 22%); border-radius: 50%; box-shadow: 0 0 0 32px rgb(216 185 104 / 4%), 0 0 0 64px rgb(216 185 104 / 3%); content: ""; pointer-events: none; }
@@ -113,7 +113,7 @@
   .mandate-editorial-copy .eyebrow, .mandate-editorial-facts .eyebrow { color: #e5c77c; }
   .mandate-editorial-facts article { padding: 1.2rem 0 1.2rem 1.4rem; border-left: 1px solid rgb(216 185 104 / 60%); }
   .mandate-editorial-facts p { font-size: clamp(1rem, 1.5vw, 1.25rem); }
-  .home-direction { position: relative; overflow: hidden; padding: clamp(1.6rem, 3vw, 2.5rem); background: linear-gradient(150deg, #173d52 0%, #0c2639 100%); color: #fff; }
+  .home-direction { position: relative; overflow: hidden; padding: clamp(1.6rem, 3vw, 2.5rem); background: linear-gradient(150deg, #102b3e 0%, #102b3e 100%); color: #fff; }
   .home-direction h2, .home-direction p { color: #fff; }
   .home-direction h2 { font-size: clamp(2rem, 3.2vw, 3rem); }
   .home-direction-links a { border-top-color: rgb(255 255 255 / 25%); color: #fff; }
@@ -125,7 +125,7 @@
   .resources-contact { padding: clamp(1.4rem, 2.8vw, 2.4rem); border: 1px solid rgb(16 38 56 / 12%); background: #fffefa; }
 
   /* Route pages: clear editorial hierarchy and distinct document/contact surfaces. */
-  .page-header { position: relative; overflow: hidden; background: linear-gradient(112deg, #102b3e 0%, #1a4a5c 66%, #455047 100%); color: #fff; }
+  .page-header { position: relative; overflow: hidden; background: linear-gradient(112deg, #102b3e 0%, #102b3e 66%, #455047 100%); color: #fff; }
   .page-header h1, .page-header p, .page-header a { color: #fff; }
   .page-header .eyebrow { color: #e8ca83; }
   .route-layout { padding-block: clamp(2.3rem, 5vw, 4.8rem) clamp(4rem, 7vw, 6.5rem); }
@@ -257,7 +257,7 @@
 /* Requested visual corrections: legible blue navigation, optical hero lens and compact footer. */
 @layer components {
   .site-header {
-    background: linear-gradient(108deg, #1767a6 0%, #155b96 48%, #174d7b 100%);
+    background: linear-gradient(108deg, #102b3e 0%, #102b3e 48%, #102b3e 100%);
     border-bottom-color: rgb(255 255 255 / 22%);
     box-shadow: 0 8px 28px rgb(10 49 87 / 20%);
   }
@@ -278,7 +278,7 @@
     background: rgb(255 255 255 / 16%);
   }
   .navigation-trigger svg { color: #ffe5a2 !important; }
-  .mega-menu { background: #103e69; border-color: rgb(255 255 255 / 25%); }
+  .mega-menu { background: #102b3e; border-color: rgb(255 255 255 / 25%); }
   .mega-menu-links a { color: #f5f9ff; }
   .mega-menu-links a:hover, .mega-menu-heading > a { color: #ffe5a2; }
   .primary-navigation-inner :focus-visible,
@@ -380,7 +380,7 @@
   .route-content[data-route="/the-state-house"] .institution-card-grid,
   .route-content[data-route="/the-government"] .institution-card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .route-content[data-route="/the-presidency"] .institution-card,
-  .route-content[data-route="/the-government"] .institution-card { border-top: 3px solid #2874a8; }
+  .route-content[data-route="/the-government"] .institution-card { border-top: 3px solid #102b3e; }
   .route-content[data-route="/the-state-house"] .institution-card { border-top: 3px solid #b69a5c; }
   .route-content[data-route="/the-state-house/history"] .history-explorer,
   .route-content[data-route="/the-state-house/history"] .history-timeline { border-left: 2px solid #b69a5c; }
@@ -394,7 +394,7 @@
     box-shadow: 0 18px 48px rgb(16 38 56 / 7%);
   }
   .route-content[data-route="/the-government/institutional-atlas"] .atlas-layout,
-  .route-content[data-route="/the-government/institutional-atlas"] .institutional-atlas { border-top: 3px solid #2674a8; }
+  .route-content[data-route="/the-government/institutional-atlas"] .institutional-atlas { border-top: 3px solid #102b3e; }
   .route-content[data-route="/the-government/cabinet"] .record-list,
   .route-content[data-route="/the-government/assented-bills"] .record-list,
   .route-content[data-route="/presidential-initiatives"] .record-list,
@@ -402,13 +402,13 @@
     display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem;
   }
   .route-content[data-route="/the-government/cabinet"] .record-card,
-  .route-content[data-route="/the-government/assented-bills"] .record-card { border-left: 3px solid #2674a8; }
+  .route-content[data-route="/the-government/assented-bills"] .record-card { border-left: 3px solid #102b3e; }
   .route-content[data-route="/presidential-initiatives"] .record-card { border-left: 3px solid #b69a5c; }
   .route-content[data-route="/national-priorities"] .record-card { border-left: 3px solid #477d6e; }
-  .route-content[data-route^="/media-centre"] .page-intro { border-left-color: #377e9e; background: linear-gradient(115deg, #edf4f6, #fffefa); }
+  .route-content[data-route^="/media-centre"] .page-intro { border-left-color: #102b3e; background: linear-gradient(115deg, #edf4f6, #fffefa); }
   .route-content[data-route^="/media-centre"] .media-category-links { display: flex; flex-wrap: wrap; gap: .55rem; margin-block: 1.5rem; }
-  .route-content[data-route^="/media-centre"] .media-category-links a { padding: .65rem .9rem; border: 1px solid rgb(39 103 139 / 22%); background: #fffefa; color: #174e70; font-size: .82rem; text-decoration: none; }
-  .route-content[data-route^="/media-centre"] .media-requirements { margin-top: 2.5rem; padding: 1.4rem; border-left: 3px solid #377e9e; background: #edf4f6; }
+  .route-content[data-route^="/media-centre"] .media-category-links a { padding: .65rem .9rem; border: 1px solid rgb(16 43 62 / 22%); background: #fffefa; color: #102b3e; font-size: .82rem; text-decoration: none; }
+  .route-content[data-route^="/media-centre"] .media-requirements { margin-top: 2.5rem; padding: 1.4rem; border-left: 3px solid #102b3e; background: #edf4f6; }
   .route-content[data-route="/public-information/documents"] .document-reference-card,
   .route-content[data-route="/client-charter"] .document-reference-card,
   .route-content[data-route="/service-delivery-standards"] .document-reference-card,
@@ -423,8 +423,8 @@
   .route-content[data-route="/faqs"] .faq-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
   .route-content[data-route="/faqs"] .faq-list details { padding: 1.1rem 1.2rem; border: 1px solid rgb(16 38 56 / 13%); border-top: 2px solid #c7a75e; background: #fffefa; }
   .route-content[data-route="/sitemap"] .sitemap-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; }
-  .route-content[data-route="/sitemap"] .sitemap-grid > section { padding: 1.2rem; border-top: 3px solid #2674a8; background: #fffefa; }
-  .route-content[data-route^="/legal/"] .legal-toc { padding: 1.2rem 1.4rem; border-left: 3px solid #2674a8; background: #fffefa; }
+  .route-content[data-route="/sitemap"] .sitemap-grid > section { padding: 1.2rem; border-top: 3px solid #102b3e; background: #fffefa; }
+  .route-content[data-route^="/legal/"] .legal-toc { padding: 1.2rem 1.4rem; border-left: 3px solid #102b3e; background: #fffefa; }
   .route-content[data-route^="/legal/"] .content-section { max-width: 78ch; }
   @media (max-width: 760px) {
     .route-content[data-route="/the-presidency"] .institution-card-grid,
@@ -455,7 +455,7 @@
     min-width: 0;
     padding: clamp(1rem, 2vw, 1.5rem);
     border: 1px solid rgb(16 38 56 / 13%);
-    border-top: 3px solid #2874a8;
+    border-top: 3px solid #102b3e;
     background: #fffefa;
     box-shadow: 0 12px 30px rgb(16 38 56 / 4%);
   }
@@ -492,7 +492,7 @@
   .route-content[data-route="/the-government/judiciary"] .institutional-list > *,
   .route-content[data-route="/the-government/legislature"] .institutional-list > * {
     padding: 1.2rem;
-    border-left: 3px solid #2874a8;
+    border-left: 3px solid #102b3e;
     background: #fffefa;
   }
   .route-content[data-route="/the-government/prime-minister"] .official-source-panel,
@@ -521,7 +521,7 @@
   .route-content[data-route="/media-centre"] .record-card:hover,
   .route-content[data-route^="/media-centre/"] .record-card:hover {
     transform: translateY(-2px);
-    border-color: rgb(39 116 168 / 42%);
+    border-color: rgb(16 43 62 / 42%);
     box-shadow: 0 18px 36px rgb(16 38 56 / 9%);
   }
   .route-content[data-route^="/legal/"] .content-section {
@@ -542,5 +542,256 @@
     .route-content[data-route="/the-government/legislature"] .institutional-list {
       grid-template-columns: minmax(0, 1fr);
     }
+  }
+}
+
+
+/* Final institutional blue, glass search layer, soft-focus hero and categorical footer. */
+@layer components {
+  :root {
+    --sh-luxe-blue: #102b3e;
+    --sh-institution-blue: #102b3e;
+    --sh-institution-blue-dark: #0b2130;
+    --sh-institution-blue-soft: #edf2f3;
+  }
+
+  .site-header {
+    background: #102b3e !important;
+    border-bottom: 1px solid rgb(255 255 255 / 14%);
+    box-shadow: 0 8px 24px rgb(6 24 37 / 13%);
+  }
+  .primary-navigation { background: transparent !important; }
+  .primary-navigation-inner > a,
+  .navigation-trigger,
+  .navigation-search { color: #fff !important; }
+  .primary-navigation-inner > a:hover,
+  .primary-navigation-inner > a.active,
+  .navigation-trigger:hover,
+  .navigation-trigger[aria-expanded="true"],
+  .navigation-search:hover { background: rgb(255 255 255 / 12%) !important; color: #fff !important; }
+  .navigation-trigger svg { color: #d8b968 !important; }
+  .mega-menu {
+    border: 1px solid rgb(255 255 255 / 18%);
+    border-top: 2px solid #d8b968;
+    background: rgb(16 43 62 / 97%) !important;
+    color: #fff;
+    box-shadow: 0 22px 54px rgb(5 18 29 / 22%);
+  }
+  .mega-menu-heading, .mega-menu-heading > a { color: #fff; }
+  .mega-menu-links a { color: rgb(255 255 255 / 88%) !important; border-bottom-color: rgb(255 255 255 / 14%); }
+  .mega-menu-links a:hover { color: #e6cb88 !important; }
+  .masthead-concept-label > span { color: #e6cb88 !important; }
+  .masthead-actions .masthead-contact { border-left-color: #d8b968; }
+
+  .access-card-link, .text-link, .card-link { color: #102b3e !important; }
+  .home-direction, .page-header { background: #102b3e !important; }
+  .route-content[data-route="/the-government/institutional-atlas"] .atlas-layout,
+  .route-content[data-route="/the-government/institutional-atlas"] .institutional-atlas,
+  .route-content[data-route="/the-government/executive"] .institutional-list > *,
+  .route-content[data-route="/the-government/judiciary"] .institutional-list > *,
+  .route-content[data-route="/the-government/legislature"] .institutional-list > *,
+  .route-content[data-route="/about-uganda"] .institutional-list > *,
+  .route-content[data-route="/the-state-house/past-presidents"] .institutional-list > *,
+  .route-content[data-route="/the-government/constitution"] .constitutional-reference-grid > * {
+    border-top-color: #102b3e !important;
+    border-left-color: #102b3e !important;
+  }
+  .route-content[data-route^="/media-centre"] .media-category-links a {
+    border-color: rgb(16 43 62 / 22%);
+    color: #102b3e !important;
+  }
+  .route-content[data-route^="/media-centre"] .media-requirements {
+    border-left-color: #102b3e;
+    background: #edf2f3;
+  }
+  .route-content .official-source-panel {
+    border-left-color: #102b3e !important;
+    background: #edf2f3 !important;
+  }
+
+  .button-primary,
+  .document-open-button,
+  .official-source-button {
+    border: 1px solid #102b3e !important;
+    border-bottom: 3px solid #d8b968 !important;
+    background: #102b3e !important;
+    color: #fff !important;
+    box-shadow: 0 6px 16px rgb(16 43 62 / 12%);
+  }
+  .button-primary:hover,
+  .document-open-button:hover,
+  .official-source-button:hover {
+    border-color: #0b2130 !important;
+    background: #0b2130 !important;
+    color: #fff !important;
+  }
+  .document-card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem .9rem; }
+  .document-open-button, .official-source-button { text-decoration: none !important; }
+  .document-context-link { color: #102b3e !important; font-weight: 650; text-underline-offset: .22em; }
+
+  .search-overlay[data-search-overlay] {
+    position: fixed !important;
+    z-index: 10000 !important;
+    inset: 0 !important;
+    display: grid !important;
+    place-items: center !important;
+    overflow-y: auto;
+    padding: clamp(1rem, 7vh, 4.5rem) 1rem;
+    background: rgb(8 22 32 / 24%) !important;
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+    animation: search-overlay-enter .16s ease-out both;
+  }
+  .search-overlay[data-search-overlay] .search-dialog {
+    position: relative;
+    width: min(640px, 100%);
+    max-height: min(78vh, 680px);
+    overflow: auto;
+    margin: auto;
+    padding: clamp(1.2rem, 3vw, 2rem);
+    border: 1px solid rgb(255 255 255 / 72%);
+    border-radius: 17px;
+    background: rgb(250 251 249 / 91%);
+    color: #102b3e;
+    box-shadow: 0 24px 72px rgb(5 17 27 / 22%), inset 0 1px 0 rgb(255 255 255 / 82%);
+    -webkit-backdrop-filter: blur(24px) saturate(145%);
+    backdrop-filter: blur(24px) saturate(145%);
+  }
+  .search-overlay[data-search-overlay] .search-dialog h2 { margin: .4rem 0 1rem; color: #102b3e; font-size: clamp(1.5rem, 3vw, 2rem); }
+  .search-overlay[data-search-overlay] .search-dialog > p { color: #425561; font-size: .82rem; line-height: 1.55; }
+  .search-overlay[data-search-overlay] .search-dialog form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: .55rem;
+    margin: 1rem 0 .7rem;
+  }
+  .search-overlay[data-search-overlay] .search-dialog input {
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    border: 1px solid rgb(16 43 62 / 20%);
+    border-radius: 8px;
+    background: rgb(255 255 255 / 84%);
+    color: #102b3e;
+    padding: .7rem .85rem;
+  }
+  .search-overlay[data-search-overlay] .search-dialog input:focus-visible {
+    outline: 2px solid #102b3e;
+    outline-offset: 2px;
+  }
+  .search-overlay[data-search-overlay] .search-dialog .button-primary { min-height: 48px; border-radius: 8px; }
+  .search-overlay[data-search-overlay] .search-dialog-close {
+    top: .75rem;
+    right: .75rem;
+    width: 38px;
+    height: 38px;
+    border: 1px solid rgb(16 43 62 / 12%);
+    border-radius: 50%;
+    background: rgb(255 255 255 / 72%);
+    color: #102b3e;
+  }
+  .search-overlay[data-search-overlay] .search-suggestions { gap: .45rem; }
+  .search-overlay[data-search-overlay] .search-suggestions > span { color: #5d6d76; }
+  .search-overlay[data-search-overlay] .search-suggestions button {
+    border: 1px solid rgb(16 43 62 / 14%);
+    border-radius: 999px;
+    background: rgb(255 255 255 / 75%);
+    color: #102b3e;
+  }
+  .search-overlay[data-search-overlay] .search-suggestions button:hover { background: #e9eff1; }
+  @keyframes search-overlay-enter { from { opacity: 0; } to { opacity: 1; } }
+  @media (max-width: 480px) {
+    .search-overlay[data-search-overlay] { place-items: center; padding: .75rem; }
+    .search-overlay[data-search-overlay] .search-dialog { padding: 1.1rem; border-radius: 14px; }
+    .search-overlay[data-search-overlay] .search-dialog form { grid-template-columns: minmax(0, 1fr) auto; gap: .4rem; }
+    .search-overlay[data-search-overlay] .search-dialog input { font-size: .82rem; padding-inline: .65rem; }
+    .search-overlay[data-search-overlay] .search-dialog form .button { padding-inline: .7rem; font-size: .75rem; }
+  }
+
+  .home-hero-content { background: transparent !important; isolation: isolate; }
+  .home-hero-content::before {
+    inset: -3% -10% 1% !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: radial-gradient(ellipse at 50% 48%, rgb(7 27 43 / 50%) 0%, rgb(7 27 43 / 38%) 43%, rgb(7 27 43 / 16%) 65%, transparent 82%) !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: blur(11px) saturate(112%) !important;
+    backdrop-filter: blur(11px) saturate(112%) !important;
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 48%, rgb(0 0 0 / 72%) 68%, transparent 84%) !important;
+    mask-image: radial-gradient(ellipse at center, #000 48%, rgb(0 0 0 / 72%) 68%, transparent 84%) !important;
+    pointer-events: none;
+  }
+  .hero-carousel-ui, .hero-carousel-dots, .hero-slide-count { display: none !important; }
+
+  .site-footer { background: #102b3e !important; color: rgb(255 255 255 / 84%); }
+  .site-footer .footer-grid {
+    display: grid !important;
+    grid-template-columns: minmax(150px, 1.1fr) repeat(5, minmax(0, 1fr));
+    align-items: start;
+    gap: clamp(.8rem, 1.6vw, 1.5rem);
+    padding-block: clamp(1.8rem, 3vw, 2.6rem);
+  }
+  .site-footer .footer-brand { min-width: 0; }
+  .site-footer .footer-brand h2 { margin: .25rem 0 .5rem; color: #fff; font-size: 1.45rem; }
+  .site-footer .footer-brand p { max-width: 26ch; margin: 0; color: rgb(255 255 255 / 74%); font-size: .72rem; line-height: 1.55; }
+  .site-footer .footer-kicker { color: #e4ca8b; font-size: .58rem; letter-spacing: .12em; }
+  .site-footer .footer-column { display: block !important; min-width: 0; align-self: stretch; }
+  .site-footer .footer-column h3 {
+    margin: 0 0 .7rem !important;
+    padding: 0 0 .55rem;
+    border-bottom: 1px solid rgb(255 255 255 / 24%);
+    color: #e4ca8b;
+    font-size: .67rem;
+    font-weight: 800;
+    letter-spacing: .075em;
+    line-height: 1.35;
+    text-transform: uppercase;
+  }
+  .site-footer .footer-column a {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    margin: .28rem 0;
+    padding: 0;
+    color: rgb(255 255 255 / 82%) !important;
+    font-size: .72rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+    text-decoration: none;
+  }
+  .site-footer .footer-column a:hover { color: #fff !important; text-decoration: underline; text-underline-offset: .2em; }
+  .site-footer .footer-contact p { margin: .3rem 0; color: rgb(255 255 255 / 76%); font-size: .68rem; line-height: 1.45; overflow-wrap: anywhere; }
+  .site-footer .footer-contact strong { color: #fff; }
+  .site-footer .footer-contact .footer-social-note { margin-top: .6rem; color: rgb(255 255 255 / 68%); font-size: .64rem; }
+  .site-footer .footer-legal { border-top: 1px solid rgb(255 255 255 / 20%); background: rgb(6 23 34 / 35%); }
+  .site-footer .footer-legal-inner {
+    display: flex;
+    min-height: 48px;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .5rem 1rem;
+    padding-block: .65rem;
+  }
+  .site-footer .footer-legal-inner > span { color: rgb(255 255 255 / 68%); font-size: .66rem; }
+  .site-footer .footer-legal nav { display: flex; flex-wrap: wrap; gap: .3rem .85rem; }
+  .site-footer .footer-legal nav a { margin: 0; color: #fff !important; font-size: .66rem; }
+  .site-footer .footer-designed-by { margin-left: 0; color: #e4ca8b !important; font-size: .68rem; white-space: nowrap; }
+
+  @media (max-width: 900px) {
+    .site-footer .footer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .site-footer .footer-brand { grid-column: span 3; }
+  }
+  @media (max-width: 700px) {
+    .site-footer .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem .9rem; }
+    .site-footer .footer-brand { grid-column: 1 / -1; }
+    .site-footer .footer-legal-inner { align-items: flex-start; }
+    .site-footer .footer-legal nav { gap: .35rem .75rem; }
+  }
+  @media (max-width: 420px) {
+    .site-footer .footer-grid { grid-template-columns: minmax(0, 1fr); }
+    .site-footer .footer-brand { grid-column: auto; }
+    .site-footer .footer-legal-inner { display: grid; }
   }
 }
