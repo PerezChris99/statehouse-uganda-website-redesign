@@ -72,3 +72,23 @@ Automatic changes pause when the visitor requests reduced motion, the tab is hid
 ## CSS architecture
 
 The stylesheet uses hand-authored CSS and cascade layers declared in `src/styles/index.css`: reset, tokens, base, layout, components and utilities. New presentation rules should extend these systems rather than introducing a competing UI framework or isolated inline styles.
+
+## Ordered component stylesheet modules
+
+The former append-only component stylesheet is no longer imported. Its rules now live in ordered files under `src/styles/components/`; `src/styles/index.css` is the single import manifest. The original cascade-layer order is intentionally preserved so reorganising the files does not silently alter existing page treatments:
+
+- `shell-and-controls.css` and `shared-surfaces.css` — header, navigation, controls, overlays and common surfaces.
+- `heritage-and-editorial.css`, `palette.css` and `media-and-collections.css` — existing hero treatments, palette refinements, media, article, archive and collection patterns.
+- `homepage.css`, `accessibility-and-contrast.css` and `institutional-pages.css` — homepage composition, accessibility states, institutional cards, source panels and histories.
+- `editorial-refinements.css` — the final editorial refinement layer retained after the earlier component rules.
+- `experience.css` and `strategy.css` — hero/parallax/glass behaviour and the Civic Atlas feature systems.
+- `slide-attribution.css` — the final unlayered attribution-link interaction rule.
+
+This is a structural modularisation, not a claim that every repeated legacy selector has been property-level deduplicated. Some earlier and later selector definitions remain as documented cascade refinements because their visual precedence has not yet been validated with desktop/tablet/mobile screenshots. Complete that cleanup only with rendered regression evidence; do not remove an override solely because its selector appears elsewhere.
+
+## Civic Atlas page systems
+
+- **Institutional Atlas:** an explanatory three-arm map, a text-equivalent summary, source references and a separate State House support note. State House is not presented as a fourth arm.
+- **History Explorer:** a filterable chronology limited to the four historical entries already present on the State House history page. The all-events chronology renders by default.
+- **Public Documents:** local search and type/period filters over four publisher references already present in the repository. The archive hosts no files and invents no publication dates or download links.
+- **Distinct compositions:** profile, institutional, government-arm, media, history and document patterns have separate semantic page classes and responsive layouts. Existing approved imagery keeps its recorded credit and alternative text.

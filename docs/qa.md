@@ -89,3 +89,19 @@ The current visual pass also adds the following code-level checks and safeguards
 - No new government identity marks, portraits, fabricated source records or service transactions were introduced.
 
 The new branch build, Vitest, ESLint, Stylelint, browser/device checks, axe, Lighthouse, live CSP inspection and manual visual review remain **not run** until results are tied to the final preview commit. A Netlify-ready state confirms a build/deploy only; it is not proof of browser-level visual, accessibility or security conformance.
+
+## Civic Atlas implementation — 31 December 2026
+
+The development revision adds:
+- an Institutional Atlas with three constitutional-arm cards, text equivalent, internal links and original-publisher source links; State House support is deliberately separate;
+- a History Explorer with keyboard-operable period filters over the four existing source-described entries, retaining the complete chronology by default;
+- a Public Documents index with local search, type/period filters, result count, reset and empty state for four source URLs already in the repository;
+- homepage, Government and Public Information hub, primary navigation and footer pathways to these tools;
+- automated test cases for route inventory, Atlas relationships, chronology filtering and document search/filter behaviour;
+- an ordered CSS module manifest replacing the imported 79KB append-only component stylesheet. Historical cascade precedence is retained; full property-level duplicate-selector cleanup remains deferred until visual screenshots are available.
+
+No document file is hosted or previewed. No new official media, current officeholder records, statistics or unpublished dates are invented.
+
+## Verification for this revision
+
+The GitHub-connected editing workflow does not provide a checked-out Node environment. Vitest, ESLint, Stylelint and Playwright were therefore not run locally. The Vite production build still requires a Netlify preview tied to the final commit. Until that deployment is reported ready, the build is **not verified**. Desktop/tablet/mobile screenshot checks, axe, Lighthouse, keyboard/screen-reader review and live CSP/header inspection also remain **not run**.

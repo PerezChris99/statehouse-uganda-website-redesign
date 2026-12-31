@@ -25,10 +25,10 @@ Search, language selection, accessibility preferences, contact and the independe
 |---|---|
 | The Presidency | President, Vice President, First Lady, constitutional context |
 | State House | Overview, history, administration, past presidents, published functions and administrative units |
-| Government | Cabinet, Prime Minister, Constitution, Assented Bills, Executive, Legislature, Judiciary |
+| Government | Institutional Atlas, Cabinet, Prime Minister, Constitution, Assented Bills, Executive, Legislature, Judiciary |
 | National Direction | NDP IV, Uganda Vision 2040, Tenfold Growth, source-labelled party manifesto, Presidential Initiatives directory |
 | Media Centre | News, speeches, statements, press releases, photos, videos, category and article templates |
-| Public Information | Contact, protocol, Client Charter, Service Delivery Standards, Strategic Plan III, FAQs, sitemap |
+| Public Information | Searchable Public Documents index, contact, protocol, Client Charter, Service Delivery Standards, Strategic Plan III, FAQs, sitemap |
 | Legal | Privacy, terms, cookies, accessibility, copyright, disclaimer, data protection and official-site verification |
 
 The route catalogue is src/routes.js. Institutional page compositions are in src/pages/InstitutionalPages.jsx; page rendering and legacy route handling are in src/pages/RoutePage.jsx.
@@ -48,7 +48,7 @@ The route catalogue is src/routes.js. Institutional page compositions are in src
 
 The homepage leads with the ten-image Uganda editorial carousel, then presents direct access to the six primary destinations, institutional mandate, selected source-linked PPU headlines, national frameworks, published documents and verified contact information.
 
-The carousel is automatic every seven seconds, but pauses for reduced-motion users, when the visitor pauses it, when the page is hidden and when it is outside the viewport. Previous/next and direct slide controls are provided. Every slide has alternative text, an image-source link and a licence link.
+The carousel crossfades automatically every seven seconds when motion is permitted. It has no visible play/pause button, dots, arrows or numeric counter. The global accessibility panel provides the motion-pause preference. Rotation pauses for reduced-motion users, when the preference is enabled, when the page is hidden, when the hero is outside the viewport, and while pointer hover or keyboard focus is within the hero. Every slide retains alternative text and source/licence attribution.
 
 ## Content provenance
 
@@ -69,3 +69,9 @@ The old website’s injected external spam links are not reproduced. They do not
 ## Information architecture ownership
 
 Keep this document, src/routes.js, the route inventory and the sitemap page aligned in the same commit. A route is not evidence that authoritative current content exists for that page.
+
+## Focused discovery tools
+
+- `/the-government/institutional-atlas` explains the Executive, Legislature and Judiciary through a navigable diagram and text equivalent. State House support is shown separately.
+- `/the-state-house/history` includes a filterable History Explorer. Its default chronology contains only the four source-described entries already present in the history content.
+- `/public-information/documents` indexes the Client Charter, Service Delivery Standards, Strategic Plan III and Constitution reference page already recorded in the repository. Search and filters run locally; each record links to its original publisher page. The concept does not host or preview files.

@@ -91,3 +91,12 @@ Contact and protocol demonstration controls are disabled. No submission is accep
 - /legal/verify-official-site
 
 The sitemap page is generated from src/routes.js. Dynamic detail routes are labelled as templates rather than represented as a verified catalogue.
+
+## Added discovery routes — 31 December 2026
+
+| Route | Section | Purpose |
+|---|---|---|
+| `/the-government/institutional-atlas` | The Government | Responsive explanatory diagram and text equivalent of the three constitutional arms. |
+| `/public-information/documents` | Public Information | Searchable/filterable index of the original-publisher document references already held in the repository. |
+
+Both routes are included in the static route inventory and sitemap generation. They do not introduce a citizen transaction or personal-data workflow.

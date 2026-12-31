@@ -18,3 +18,11 @@
 | BL-014 | P2 | Screenshot report at 320, 768, 1440 light/dark | Browser and preview environment available |
 | BL-015 | P2 | Search highlighting and richer content-index results | Verified PPU/media records loaded into API fixture index |
 | BL-016 | P2 | Self-host approved Source Serif 4, DM Sans and Noto Sans fonts | Font licence review and host asset policy approved |
+
+## Additional engineering follow-up
+
+| ID | Priority | Item | Re-entry condition |
+|---|---|---|---|
+| BL-017 | P2 | Property-level consolidation of remaining repeated CSS selectors | Desktop/tablet/mobile screenshots and regression comparisons are available |
+| BL-018 | P1 | Run current Vitest, ESLint, Stylelint and Playwright suites against the final preview commit | Node 22.18+ environment and deployed preview are available |
+| BL-019 | P1 | Manual 280px–desktop responsive and accessibility review of Atlas, History Explorer and Public Documents | Browser and assistive-technology review is available |

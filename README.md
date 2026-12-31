@@ -7,8 +7,9 @@ An independent, non-commissioned digital experience concept that reorganises pub
 ## Experience
 
 - **Editorial design:** warm ivory, paper, near-black, deep red and measured yellow accents; system typography and restrained surfaces.
-- **Institutional navigation:** six primary destinations — Presidency, State House, Government, National Direction, Media Centre and Public Information.
+- **Institutional navigation:** six primary destinations — Presidency, State House, Government, National Direction, Media Centre and Public Information — with direct pathways to the Institutional Atlas and Public Documents archive.
 - **Source-led pages:** separate pages for the mandate, State House history and administration, Presidential profiles, Cabinet, Constitution, Executive, Legislature, Judiciary, national priorities and public information.
+- **Civic Atlas tools:** a constitutional Institutional Atlas with text equivalent, a filterable source-backed History Explorer, and a searchable index of four original-publisher document references.
 - **Ten-image hero:** documentary Uganda photography from Wikimedia Commons, with photographer/source/licence attribution and a seven-second crossfade. No visible play button, slide dots, arrows or numeric counter; the global accessibility panel provides a persistent motion pause.
 - **Parallax and glass:** desktop hero photography uses fixed attachment; article, gallery, Cabinet and editorial images use progressive scroll-linked parallax. Frosted glass is reserved for the hero panel, navigation, overlays and selected reading surfaces.
 - **Responsive layout:** centred full-width hero copy, viewport-aware desktop sections that grow with content, natural mobile/tablet flow, keyboard search (Ctrl/Cmd + K) and reduced-motion/reduced-transparency handling.
@@ -96,6 +97,10 @@ Official source records remain with their publishers. The concept links outward 
 | Light-only visual system | Implemented in source; browser visibility audit pending |
 | Six-section navigation | Implemented in source |
 | Institutional pages | Implemented as source-linked summaries; some full records remain linked to original publisher |
+| Institutional Atlas | Three-arm explainer with text equivalent and separate State House support note |
+| History Explorer | Four existing source-backed entries with keyboard-operable filters |
+| Public Documents | Searchable/filterable index of four existing publisher reference pages; no hosted files |
+| CSS architecture | Ordered component modules; historical refinements retained pending visual regression review |
 | Ten-image hero slideshow | Implemented with attribution, no visible controls, global accessibility pause and reduced-motion support; browser test pending |
 | Cabinet | Source-reported composition displayed; official roster linked, not mirrored as a live database |
 | PPU news | Selected dated source links; full articles remain with original publisher |
