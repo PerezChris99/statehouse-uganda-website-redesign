@@ -398,7 +398,7 @@ export function NationalPrioritiesPage() {
       <LinkCards items={[
         { title: "National Development Plan IV", href: "https://www.npa.go.ug/", description: "Uganda’s current medium-term national development planning framework. Confirm the latest approved plan and publication version with the National Planning Authority." },
         { title: "Uganda Vision 2040", href: "https://www.npa.go.ug/", description: "The long-term national development vision, maintained by the National Planning Authority." },
-        { title: "Tenfold Growth Strategy", href: "https://www.statehouse.go.ug/", description: "A national growth policy reference. Its current approved source and version should be confirmed before republishing detail." },
+        { title: "Tenfold Growth Strategy", href: "https://statehouse.go.ug/", description: "A national growth policy reference. Its current approved source and version should be confirmed before republishing detail." },
         { title: "NRM Manifesto 2026–2031", href: "https://statehouse.go.ug/wp-content/uploads/2025/09/NRM-Manifesto-2026-2031-Protecting-The-Gains.pdf", description: "The manifesto PDF is hosted on the State House website. It is a political-party publication, not a neutral government strategy document." }
       ]} />
       <section className="safety-callout">
