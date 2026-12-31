@@ -113,3 +113,13 @@ The homepage slideshow contains ten source-attributed Wikimedia Commons images. 
 The footer uses a dark institutional surface, grouped navigation, source/contact references, legal routes and a "Designed by Perez" link that opens in a new tab. The portfolio URL is not printed in the footer.
 
 Small-screen layout retains the fixed iPhone-style bottom dock and safe-area spacing. Use fluid grids, min-width:0, responsive tables, wrapping long URLs, single-column form layouts and reduced-motion/forced-colour fallbacks. Visual verification is still required at real device widths before describing the site as fully responsive or accessible.
+
+## Institutional blue and State House hero imagery — 31 December 2026
+
+The primary blue is the exact deep blue used by the homepage Institution / mandate section: #102B3E. Do not introduce brighter generic blues for navigation, primary links or document actions. Official-source buttons use this blue with white type and a restrained gold lower rule.
+
+The homepage hero is limited to State House Nakasero photographs, documented official/presidential activity at State House Entebbe, and the Uganda-hosted Third South Summit. The source metadata in src/data/heroSlides.js records author, source, licence and contextual date. The Nakasero images are Wikimedia Commons files delivered at 2,560px wide from original 7,936–8,256px photographs under CC BY-SA 4.0. The activity photographs are CC0 1.0 and GODL-India; the summit image is CC BY 4.0 from the President's Office, Maldives. Keep source links and licence links visible in the hero caption, and do not imply that community or foreign-government images are official State House/PPU assets.
+
+Hero content backing uses a radial, feathered glass effect without a rectangular outline. Do not show the slide dots or slide counter. Hero CTAs remain on their existing water-glass treatment.
+
+Search opens through a body-level portal and overlays the page rather than occupying layout space. The desktop footer uses fixed category columns across the full container width; fewer columns are permitted only at tablet and phone breakpoints.
