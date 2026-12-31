@@ -68,7 +68,7 @@ export function HeroCrossfade({ slides = [] }) {
     if (!slide || typeof window === "undefined") return Promise.resolve(false);
 
     const promise = new Promise((resolve) => {
-      const image = new window.Image();
+      const image = new Image();
       let finished = false;
       const finish = async (loaded) => {
         if (finished) return;
