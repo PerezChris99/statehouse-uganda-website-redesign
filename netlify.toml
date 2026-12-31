@@ -1,5 +1,5 @@
 [images]
-  remote_images = ['https://thumb\\.wikimedia\\.org/.*', 'https://upload\\.wikimedia\\.org/.*']
+  remote_images = ['https://thumb\.wikimedia\.org/.*', 'https://upload\.wikimedia\.org/.*']
 
 [build]
   command = "npm test && npm run build"
