@@ -32,13 +32,15 @@ describe("ten-image hero slideshow", () => {
       }))
     });
 
-    render(<HeroCrossfade slides={slides} />);
+    const { container } = render(<HeroCrossfade slides={slides} />);
 
     expect(screen.getByRole("region", { name: "Ten photographs of Uganda" })).toBeInTheDocument();
     expect(screen.getAllByRole("button", { name: /^Show slide / })).toHaveLength(10);
     expect(screen.getByText("01 / 10")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Image source" })).toHaveAttribute("tabindex", "0");
-    expect(screen.getAllByRole("link").filter((link) => link.getAttribute("tabindex") === "-1")).toHaveLength(18);
+    const slideLinks = [...container.querySelectorAll(".hero-carousel-slide a")];
+    expect(slideLinks).toHaveLength(20);
+    expect(slideLinks.filter((link) => link.tabIndex === -1)).toHaveLength(18);
+    expect(slideLinks.filter((link) => link.tabIndex === 0)).toHaveLength(2);
 
     fireEvent.click(screen.getByRole("button", { name: "Next image" }));
 
