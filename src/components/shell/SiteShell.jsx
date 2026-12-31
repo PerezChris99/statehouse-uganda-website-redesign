@@ -213,7 +213,7 @@ function Header() {
       <div className="masthead container">
         <div className="masthead-brand">
           <Link className="institutional-wordmark" to="/" aria-label="State House Uganda concept homepage" onClick={() => closeMenus()}>
-            <svg className="statehouse-crest" viewBox="0 0 64 72" role="img" aria-label="Crested crane emblem" focusable="false"><path d="M31 5c-2-3 0-5 2-4l1 4 3-3 1 5 4-2-1 6-5 3-3-2-3 3-2-4 3-6Z" fill="#d8b968"/><path d="M29 15c-5 2-7 7-5 12 2 4 7 5 11 3 3-2 5-6 4-10-1-4-5-7-10-5Z" fill="#e4ca8b"/><path d="M37 18c7 0 10 4 10 9 0 4-3 7-7 8l-4-3c4-1 6-3 6-6 0-2-2-4-5-4l-3 1-2-3 5-2Z" fill="#d8b968"/><path d="m45 25 9 2-9 2-3-1 3-3Z" fill="#e4ca8b"/><path d="M25 28c-7 3-11 8-12 14 5 6 15 9 25 5 6-2 9-7 9-12-4 2-9 2-13-1-3-2-5-4-9-6Z" fill="#d8b968"/><path d="M31 34c-2 8-1 14 4 18 4 3 7 2 10-1-5 1-7-2-8-6-1-4 0-7 2-10l-3-2-5 1Z" fill="#e4ca8b"/><path d="M34 49 30 65m9-13 2 13m-14-1h7m5 0h7" fill="none" stroke="#e4ca8b" strokeWidth="2.2" strokeLinecap="round"/><path d="M9 65h47" stroke="#d8b968" strokeWidth="2"/></svg>
+            <img className="statehouse-crest" src="https://www.vicepresident.go.ug/wp-content/uploads/2021/09/arms_0.png" alt="Coat of Arms of the Republic of Uganda" />
             <span className="wordmark-copy"><span className="wordmark-kicker">THE REPUBLIC OF UGANDA</span>
             <span className="wordmark-title">State House</span>
             <span className="wordmark-subtitle">The Presidency</span></span>
@@ -379,7 +379,7 @@ function BackToTop() {
   }, []);
   if (!visible) return null;
   return <button className="back-to-top" type="button" onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })} aria-label="Back to top">
-    <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M31 8 34 3l2 5 4-3-1 7-5 4-3-3-3 4-2-5 5-4Z" fill="currentColor"/><path d="M31 17c-7 1-10 7-8 12 2 4 6 5 10 3 4-2 5-6 4-10-1-3-3-5-6-5Z" fill="currentColor"/><path d="M37 19c7-1 11 3 11 8 0 4-3 7-8 8l-3-3c4-1 6-3 6-5 0-2-2-4-5-4l-3 1-2-3 4-2Z" fill="currentColor"/><path d="m45 26 10 1-10 3-4-2 4-2Z" fill="currentColor"/><path d="M25 30c-7 3-11 8-12 14 7 7 18 9 27 4 5-3 8-7 8-12-5 2-10 1-14-2-3-2-5-3-9-4Z" fill="currentColor"/><path d="M33 36c-2 8-1 13 4 17 4 3 7 2 10-1-5 1-7-2-8-6-1-4 0-7 2-10l-3-2-5 2Z" fill="currentColor"/><path d="m34 51-4 12m9-11 2 11m-14 0h7m5 0h7" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"/></svg>
+    <img className="back-to-top-crane" src="https://www.vicepresident.go.ug/wp-content/uploads/2021/09/arms_0.png" alt="" />
     <ArrowUp size={16} aria-hidden="true"/>
   </button>;
 }
