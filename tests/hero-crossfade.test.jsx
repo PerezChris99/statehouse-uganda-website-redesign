@@ -22,11 +22,11 @@ afterEach(() => {
 });
 
 describe("ten-image hero slideshow", () => {
-  it("renders ten approved slides and exposes manual controls", () => {
+  it("renders ten approved slides with pause and direct-selection controls, without arrows or a count", () => {
     Object.defineProperty(window, "matchMedia", {
       configurable: true,
       value: vi.fn().mockImplementation(() => ({
-        matches: true,
+        matches: false,
         addEventListener: vi.fn(),
         removeEventListener: vi.fn()
       }))
@@ -34,9 +34,12 @@ describe("ten-image hero slideshow", () => {
 
     const { container } = render(<HeroCrossfade slides={slides} />);
 
-    expect(screen.getByRole("region", { name: "Ten photographs of Uganda" })).toBeInTheDocument();
-    expect(screen.getAllByRole("button", { name: /^Show slide / })).toHaveLength(10);
-    expect(screen.getByText("01 / 10")).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Photographs of Uganda" })).toBeInTheDocument();
+    expect(screen.getAllByRole("button", { name: /^Show photograph:/ })).toHaveLength(10);
+    expect(screen.getByRole("button", { name: "Pause slideshow" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /previous image|next image/i })).not.toBeInTheDocument();
+    expect(screen.queryByText(/\b\d{2} \/ 10\b/)).not.toBeInTheDocument();
+
     const slideLinks = [...container.querySelectorAll(".hero-carousel-slide a")];
     expect(slideLinks).toHaveLength(20);
     expect(slideLinks.filter((link) => link.tabIndex === -1)).toHaveLength(18);
@@ -49,10 +52,9 @@ describe("ten-image hero slideshow", () => {
     expect(images[9].getAttribute("src")).toBe(slides[9].url);
     expect(images.slice(2, 9).every((image) => !image.hasAttribute("src"))).toBe(true);
 
-    fireEvent.click(screen.getByRole("button", { name: "Next image" }));
+    fireEvent.click(screen.getByRole("button", { name: "Show photograph: Uganda scene 2" }));
 
-    expect(screen.getByText("02 / 10")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Show slide 2: Uganda scene 2" })).toHaveAttribute("aria-current", "true");
+    expect(screen.getByRole("button", { name: "Show photograph: Uganda scene 2" })).toHaveAttribute("aria-current", "true");
     expect(images[2].getAttribute("src")).toBe(slides[2].url);
   });
 
