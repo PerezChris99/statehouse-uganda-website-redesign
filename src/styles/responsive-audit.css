@@ -72,6 +72,7 @@
     .access-card-grid,
     .direction-grid,
     .document-shortcuts,
+    .route-content[data-route] .constitutional-reference-grid,
     .constitutional-reference-grid,
     .image-story-grid,
     .gallery-grid {
@@ -138,6 +139,7 @@
     .access-card-grid,
     .direction-grid,
     .document-shortcuts,
+    .route-content[data-route] .constitutional-reference-grid,
     .constitutional-reference-grid,
     .image-story-grid,
     .gallery-grid {
