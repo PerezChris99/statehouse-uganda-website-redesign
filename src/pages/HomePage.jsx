@@ -40,7 +40,8 @@ export function HomePage() {
           <span className="hero-kicker">THE REPUBLIC OF UGANDA · INDEPENDENT CONCEPT</span>
           <h1 id="home-hero-title">The Presidency of the Republic of Uganda</h1>
           <p>
-            Institutional information, public statements and reference material, organised around authoritative sources.
+            <span>Institutional information, public statements and reference material,</span>
+            <span>organised around authoritative sources.</span>
           </p>
           <div className="hero-actions">
             <Link className="button button-gold" to="/the-state-house">
@@ -51,7 +52,8 @@ export function HomePage() {
             </Link>
           </div>
           <p className="hero-independence-note">
-            Demonstration concept only. Not the official State House website or a government service.
+            <span>Demonstration concept only.</span>
+            <span>Not the official State House website or a government service.</span>
           </p>
         </div>
       </section>
