@@ -1,46 +1,71 @@
 # Information architecture
 
-## Global navigation
+## Design objective
 
-The primary navigation follows the specified sections:
-1. Home
-2. About Uganda
-3. The State House
-4. The President
-5. The Vice President
-6. The First Lady
-7. The Government
-8. National Priorities
-9. Presidential Initiatives
-10. Media Centre
-11. Contact Us
+This concept reorganises the official State House information into a smaller set of clear destinations while keeping the complete public-facing subject matter reachable. The primary source of truth is https://statehouse.go.ug/. Source review date: 31 December 2026.
 
-The utility bar includes the concept notice, English/Luganda/Kiswahili selector, official contact number, Contact Us and Report corruption route. Search is available from the main navigation. The footer groups institutional links, public information, official contact facts, legal routes and social-channel names provided in the brief.
+The concept is independent, not commissioned or endorsed. It links to original official records for current information, does not present mock records as official, and does not provide government transactions.
 
-## Menu parents
+## Primary navigation
 
-| Parent | Child routes |
+Six destinations replace the original long menu:
+
+1. **The Presidency** — President, Vice President and First Lady.
+2. **State House** — overview, history, administration and past presidents.
+3. **Government** — Cabinet, Prime Minister, Constitution, Assented Bills and the three arms of government.
+4. **National Direction** — national priorities and Presidential initiatives.
+5. **Media Centre** — news, speeches, statements, press releases, photos and videos.
+6. **Public Information** — contact, protocol, charter, service standards, strategic plan and FAQs.
+
+Search, language selection, accessibility preferences, contact and the independent-concept notice remain available from the shell. All legacy concept URLs remain in the route catalogue so existing links can continue to resolve.
+
+## Page inventory
+
+| Destination | Pages and content |
 |---|---|
-| The State House | Overview, History, Past Presidents, Administration |
-| The Government | Cabinet, Prime Minister, Constitution, Assented Bills, Executive, Judiciary, Legislature |
-| Media Centre | News, Speeches, Presidential Statements, Press Releases, Photos, Videos |
-| Presidential Initiatives | Initiative list and parameterised detail route |
-| Public information | Contact, Protocol, Client Charter, SDS, Strategic Plan, FAQs, Sitemap |
+| The Presidency | President, Vice President, First Lady, constitutional context |
+| State House | Overview, history, administration, past presidents, published functions and administrative units |
+| Government | Cabinet, Prime Minister, Constitution, Assented Bills, Executive, Legislature, Judiciary |
+| National Direction | NDP IV, Uganda Vision 2040, Tenfold Growth, source-labelled party manifesto, Presidential Initiatives directory |
+| Media Centre | News, speeches, statements, press releases, photos, videos, category and article templates |
+| Public Information | Contact, protocol, Client Charter, Service Delivery Standards, Strategic Plan III, FAQs, sitemap |
+| Legal | Privacy, terms, cookies, accessibility, copyright, disclaimer, data protection and official-site verification |
 
-## Page patterns
+The route catalogue is src/routes.js. Institutional page compositions are in src/pages/InstitutionalPages.jsx; page rendering and legacy route handling are in src/pages/RoutePage.jsx.
 
-- **PageTemplate:** institutional static pages and public information.
-- **ArticleTemplate:** PPU news, speeches, statements and press releases.
-- **CategoryTemplate:** date/search filters and URL-persistent pagination.
-- **PastPresidentTemplate:** source-verified neutral biography.
-- **BillTemplate:** source-verified assented bill.
-- **InitiativeTemplate:** source-verified programme description and progress.
-- **GalleryTemplate:** approved photographs and accessible official videos.
-- **LegalTemplate:** legal summary, on-page contents, dated sections.
-- **Government tables:** searchable Cabinet listing and sourced Assented Bills table.
+## Reusable page patterns
 
-All page patterns currently use no-content states when verified records are not available. No fabricated record is inserted for visual completeness.
+- **Institutional hub:** a short lead, clear links to child pages and a source panel.
+- **Institutional detail:** structured sections, key facts, related routes and a direct source.
+- **People/profile:** role and biography from an official source; no portrait until rights are recorded.
+- **Government directory:** current roster / official document, dated and source-linked.
+- **Public register:** exact source title, identifier, publication date, status and authoritative attachment.
+- **Media archive:** By PPU, original publication date, source and rights metadata for each record.
+- **Gallery:** authentic media, source, credit, licence, alt text and caption/transcript.
+- **Document reference:** concise description and link to the original official document.
 
-## Route and content ownership
+## Editorial treatment
 
-The route catalogue is `src/routes.js`. Shared content descriptions and supplied official facts are in `src/content.js`. API-backed collections are loaded via `src/services/api.js` and `src/hooks/useDemoResource.js`. Route data must not be added unless its source owner, date, review date and rights status can be recorded.
+The homepage leads with the ten-image Uganda editorial carousel, then presents direct access to the six primary destinations, institutional mandate, selected source-linked PPU headlines, national frameworks, published documents and verified contact information.
+
+The carousel is automatic every seven seconds, but pauses for reduced-motion users, when the visitor pauses it, when the page is hidden and when it is outside the viewport. Previous/next and direct slide controls are provided. Every slide has alternative text, an image-source link and a licence link.
+
+## Content provenance
+
+Every time-sensitive record must carry:
+- exact original source URL;
+- publisher / owner;
+- original publication date, when available;
+- last checked date;
+- rights / licence basis for any media;
+- next review trigger.
+
+A source panel is an entry point, not proof that all surrounding summary text remains current. Cabinet composition, appointments, biographies, officeholders, plans and programme progress must be re-checked against the latest official source before production use.
+
+## Deliberate omissions
+
+The old website’s injected external spam links are not reproduced. They do not form part of State House content. The concept also excludes operational security details, unapproved Coat of Arms / flag use, synthetic portraits, non-public contact information, personal data collection, payments, appointment booking and citizen case workflows.
+
+## Information architecture ownership
+
+Keep this document, src/routes.js, the route inventory and the sitemap page aligned in the same commit. A route is not evidence that authoritative current content exists for that page.
