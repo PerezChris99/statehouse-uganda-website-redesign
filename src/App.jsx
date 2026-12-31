@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Route, Routes, useLocation } from "react-router-dom";
+import { Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import { SiteShell } from "./components/shell/SiteShell.jsx";
 import { HomePage } from "./pages/HomePage.jsx";
 import { RoutePage } from "./pages/RoutePage.jsx";
@@ -8,6 +8,23 @@ import { InstitutionalMotion } from "./components/motion/InstitutionalMotion.jsx
 
 function RouteEffects() {
   const location = useLocation();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (location.pathname !== "/" && !location.pathname.endsWith("/")) {
+      navigate(
+        {
+          pathname: `${location.pathname}/`,
+          search: location.search,
+          hash: location.hash
+        },
+        {
+          replace: true,
+          state: location.state
+        }
+      );
+    }
+  }, [location.hash, location.pathname, location.search, location.state, navigate]);
 
   useEffect(() => {
     window.scrollTo(0, 0);
