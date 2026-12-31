@@ -150,3 +150,10 @@ The deploy screenshot endpoint could not be opened for manual visual inspection 
 ### Verification status
 
 The GitHub-connected editing session does not expose a checked-out Node environment. Vitest, ESLint, Stylelint, Playwright, axe, Lighthouse and visual screenshot/device checks have **not been run** for this revision. The Netlify Agent Runner is unavailable for this account plan/credit state. A Netlify preview is required to verify the production build; browser and device verification remain separate gates. Do not describe the pages as fully tested or accessibility-certified until those checks are completed.
+
+
+### Latest preview — revision `f9c891fd`
+
+Netlify deploy preview `6b36259dccbe6bf9f1f80b9a` reached **ready** for branch `perez` at commit `f9c891fd4c4f5c887da238f0a5baa016137df872`. Preview: https://deploy-preview-18--statehouseug-concept.netlify.app. GitHub reports the Netlify deploy-preview status as **success**. This verifies the hosted build and prerender for this revision only. It does not verify visual quality, browser interactions, viewport behaviour or accessibility.
+
+The PR is open and GitHub currently reports it as mergeable. It has not been merged into `main`. Production remains on the previous merged revision. Vitest, ESLint, Stylelint, Playwright, axe, Lighthouse and manual viewport checks remain **not run**.
