@@ -213,7 +213,7 @@ function Header() {
       <div className="masthead container">
         <div className="masthead-brand">
           <Link className="institutional-wordmark" to="/" aria-label="State House Uganda concept homepage" onClick={() => closeMenus()}>
-            <img className="statehouse-crest" src="https://www.vicepresident.go.ug/wp-content/uploads/2021/09/arms_0.png" alt="Coat of Arms of the Republic of Uganda" />
+            
             <span className="wordmark-copy"><span className="wordmark-kicker">THE REPUBLIC OF UGANDA</span>
             <span className="wordmark-title">State House</span>
             <span className="wordmark-subtitle">The Presidency</span></span>
@@ -379,8 +379,8 @@ function BackToTop() {
   }, []);
   if (!visible) return null;
   return <button className="back-to-top" type="button" onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })} aria-label="Back to top">
-    <img className="back-to-top-crane" src="https://www.vicepresident.go.ug/wp-content/uploads/2021/09/arms_0.png" alt="" />
-    <ArrowUp size={16} aria-hidden="true"/>
+    <Landmark className="back-to-top-building" size={30} strokeWidth={1.8} aria-hidden="true" />
+    <ArrowUp className="back-to-top-arrow" size={15} aria-hidden="true" />
   </button>;
 }
 
