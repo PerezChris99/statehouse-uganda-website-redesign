@@ -138,3 +138,34 @@ Findings are kept open until the fix is in the branch and the required re-audit 
 - **Fix:** Removed the persisted cycle anchor and polling interval. A per-slide 5,000ms timeout now controls every transition, pauses while the user is interacting or the page is hidden, and restarts a full five seconds when resumed. The next image remains preloaded; source failures still advance to another available approved slide.
 - **Controls:** The hero slideshow renders no manual fast-skip button, slide dots or counter.
 - **Re-audit:** Regression tests now verify that the first slide remains visible through 4,999ms, advances at 5,000ms, starts from the first slide after reload and exposes no manual skip controls. Test execution and real-browser timing verification remain open.
+
+
+## APP-022 — Intermittent browser refresh failure and inconsistent route URLs
+
+- **Priority:** P2
+- **Reported:** 31 December 2026
+- **Symptom:** A refresh or hard refresh may briefly show the browser's “This site can't be reached” page before the site subsequently loads.
+
+### Diagnosis
+
+The production host was checked over the preceding three-hour edge-observability window (31 December 2026, approximately 14:01–15:01 UTC). Netlify recorded 126 HTTP 200 responses, 22 HTTP 304 responses, 27 HTTP 404 responses and four HTTP 301 responses. No HTTP 5xx responses were recorded. The sampled 404s were exposure-probe requests for paths such as `/.env`, `/.env.local`, `/.env.production`, `/.git/config`, `/config.js`, `/env.js` and `/env-config.js`, plus a deliberate non-existent-route check; they were not failures of real application pages.
+
+The production homepage, State House overview/history and Cabinet page all returned HTTP 200 when requested at their canonical trailing-slash paths. The Cabinet path without its trailing slash returned a Netlify HTTP 301 to the trailing-slash URL. This is Netlify Pretty URLs behaviour for directory-backed prerendered pages. The production TLS certificate validation also passed and returned HTTP 200.
+
+The source of the avoidable redirect was inconsistent URL format: React Router links and route definitions use paths without a trailing slash, while Netlify serves the generated `<route>/index.html` pages at slash-terminated URLs. On a hard refresh, the directory request is normalized by Netlify before the page is served. This adds an unnecessary network hop, but an HTTP 301 by itself does **not** explain a browser-level “site can't be reached” interstitial. A DNS, TCP, TLS or local-network interruption can occur before a request reaches Netlify and therefore would not appear as a 5xx in the site's edge logs. No such browser-side failure was independently reproduced from the available remote checks; the precise Chrome `ERR_*` code and the user's resolver/network remain unknown.
+
+### Implemented correction
+
+- Added a central React Router location normalizer in `src/App.jsx`. Every non-root client-side route is changed to the slash-terminated canonical path using `navigate(..., { replace: true })`.
+- The normalizer preserves the query string, fragment and navigation state. It uses history replacement rather than adding an extra Back-button entry.
+- The homepage root `/` is left unchanged.
+- Added application-shell regression tests for canonical nested paths, query/fragment preservation and the unchanged homepage root in `tests/home.test.jsx`.
+
+This ensures normal in-app navigation settles on the same URL format Netlify serves directly, so subsequent refreshes of those internally visited pages do not need the directory-slash redirect. A first visit from an external non-canonical URL may still receive Netlify's standard 301 before the application runs.
+
+### Verification and limits
+
+- **Confirmed on production before this fix:** HTTPS reachable; certificate valid; homepage and representative canonical routes returned 200; the non-canonical Cabinet route returned 301 then its canonical URL returned 200; no 5xx responses in the sampled edge window.
+- **Authored:** regression tests for slash normalization and query/hash preservation. The GitHub-connected editing session does not provide a local Node runtime, so Vitest has not been executed here.
+- **Required after merge:** Netlify preview build, direct 200 checks for canonical routes, navigation from an internal link followed by refresh, and browser hard-refresh checks on a real browser/device.
+- **Important limitation:** If Chrome still displays “This site can't be reached” after the route-normalization deployment, capture the exact browser error code (for example, `ERR_NAME_NOT_RESOLVED`, `ERR_CONNECTION_TIMED_OUT` or `ERR_SSL_PROTOCOL_ERROR`). Those indicate different DNS/network/TLS failure layers and cannot be fixed by React route code alone. The present server evidence does not establish an origin outage.
