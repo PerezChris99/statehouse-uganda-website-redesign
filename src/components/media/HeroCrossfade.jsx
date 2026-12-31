@@ -7,19 +7,6 @@ import {
 } from "./optimizedHeroImage.js";
 
 const HERO_INTERVAL = 5000;
-const STORAGE_KEY = "statehouse-hero-cycle-anchor-v1";
-
-function readCycleAnchor() {
-  try {
-    const stored = Number(window.localStorage.getItem(STORAGE_KEY));
-    if (Number.isFinite(stored) && stored > 0) return stored;
-    const created = Date.now();
-    window.localStorage.setItem(STORAGE_KEY, String(created));
-    return created;
-  } catch {
-    return Date.now();
-  }
-}
 
 export function HeroCrossfade({ slides = [] }) {
   const approvedSlides = useMemo(() => slides.filter((slide) => (
@@ -28,20 +15,16 @@ export function HeroCrossfade({ slides = [] }) {
     && Number.isInteger(slide.width) && Number.isInteger(slide.height)
   )), [slides]);
   const slideCount = approvedSlides.length;
-  const [cycleAnchor, setCycleAnchor] = useState(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [loadedIndexes, setLoadedIndexes] = useState(() => new Set());
   const [failedIndexes, setFailedIndexes] = useState(() => new Set());
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const [pageVisible, setPageVisible] = useState(true);
-  const [reducedMotion, setReducedMotion] = useState(true);
   const carouselRef = useRef(null);
-  const activeIndexRef = useRef(0);
   const loadedIndexesRef = useRef(new Set());
   const failedIndexesRef = useRef(new Set());
   const preloadPromisesRef = useRef(new Map());
-  const pendingTargetRef = useRef(null);
 
   const pauseMotion = usePrefs((state) => state.pauseMotion);
 
@@ -150,7 +133,6 @@ export function HeroCrossfade({ slides = [] }) {
   }, [approvedSlides, markFailed, markLoaded]);
 
   const activateIndex = useCallback((index) => {
-    activeIndexRef.current = index;
     setActiveIndex(index);
   }, []);
 
@@ -169,22 +151,11 @@ export function HeroCrossfade({ slides = [] }) {
 
   useEffect(() => {
     if (slideCount === 0) return undefined;
-    const anchor = readCycleAnchor();
-    setCycleAnchor(anchor);
-    const motionQuery = window.matchMedia?.("(prefers-reduced-motion: reduce)") || {
-      matches: true, addEventListener: () => {}, removeEventListener: () => {}
-    };
-    const updateMotion = () => setReducedMotion(motionQuery.matches);
     const updateVisibility = () => setPageVisible(document.visibilityState === "visible");
-    updateMotion();
     updateVisibility();
-    motionQuery.addEventListener?.("change", updateMotion);
     document.addEventListener("visibilitychange", updateVisibility);
-    return () => {
-      motionQuery.removeEventListener?.("change", updateMotion);
-      document.removeEventListener("visibilitychange", updateVisibility);
-    };
-  }, [approvedSlides.length]);
+    return () => document.removeEventListener("visibilitychange", updateVisibility);
+  }, [slideCount]);
 
   useEffect(() => {
     if (slideCount === 0) return;
@@ -193,41 +164,21 @@ export function HeroCrossfade({ slides = [] }) {
   }, [activeIndex, approvedSlides.length, preloadSlide]);
 
   useEffect(() => {
-    if (cycleAnchor === null || slideCount === 0) return undefined;
+    if (
+      slideCount < 2 || pauseMotion || hovered || focused || !pageVisible
+    ) return undefined;
 
-    const syncSlide = () => {
-      const scheduledIndex = Math.floor(Math.max(0, Date.now() - cycleAnchor) / HERO_INTERVAL) % slideCount;
-      let targetIndex = scheduledIndex;
+    // Give every displayed photograph a full five seconds. A per-slide
+    // timeout avoids wall-clock catch-up jumps after reloads or long pauses.
+    // The next image is already being preloaded by the effect above.
+    const timer = window.setTimeout(() => {
+      void activateNextAvailable((activeIndex + 1) % slideCount);
+    }, HERO_INTERVAL);
 
-      for (let offset = 0; offset < slideCount; offset += 1) {
-        const candidate = (scheduledIndex + offset) % slideCount;
-        if (!failedIndexesRef.current.has(candidate)) {
-          targetIndex = candidate;
-          break;
-        }
-      }
-
-      if (targetIndex === activeIndexRef.current || pendingTargetRef.current === targetIndex) return;
-      pendingTargetRef.current = targetIndex;
-      void preloadSlide(targetIndex).then((ready) => {
-        pendingTargetRef.current = null;
-        if (!ready) {
-          void activateNextAvailable((targetIndex + 1) % slideCount);
-          return;
-        }
-        if (pauseMotion || hovered || focused || !pageVisible) return;
-        activateIndex(targetIndex);
-      });
-    };
-
-    syncSlide();
-    if (pauseMotion || hovered || focused || !pageVisible) return undefined;
-
-    const timer = window.setInterval(syncSlide, 500);
-    return () => window.clearInterval(timer);
+    return () => window.clearTimeout(timer);
   }, [
-    activeIndex, activateIndex, activateNextAvailable, approvedSlides.length,
-    cycleAnchor, focused, hovered, pageVisible, pauseMotion, preloadSlide, reducedMotion
+    activeIndex, activateNextAvailable, focused, hovered,
+    pageVisible, pauseMotion, slideCount
   ]);
 
   if (slideCount === 0) return null;
@@ -240,6 +191,7 @@ export function HeroCrossfade({ slides = [] }) {
       className="hero-carousel"
       data-hero-crossfade
       data-active-index={activeIndex}
+      data-interval-ms={HERO_INTERVAL}
       data-loaded-count={loadedIndexes.size}
       data-failed-count={failedIndexes.size}
       role="region"
