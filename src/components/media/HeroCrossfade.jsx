@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Pause, Play } from "lucide-react";
+import { usePrefs } from "../../store.js";
 
 const HERO_INTERVAL = 7000;
 const REQUIRED_SLIDES = 10;
@@ -19,11 +19,12 @@ export function HeroCrossfade({ slides = [] }) {
   )), [slides]);
 
   const [activeIndex, setActiveIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
   const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
   const [pageVisible, setPageVisible] = useState(true);
   const [reducedMotion, setReducedMotion] = useState(true);
+  const pauseMotion = usePrefs((state) => state.pauseMotion);
 
   useEffect(() => {
     if (approvedSlides.length !== REQUIRED_SLIDES) return undefined;
@@ -62,8 +63,9 @@ export function HeroCrossfade({ slides = [] }) {
     if (
       approvedSlides.length !== REQUIRED_SLIDES
       || reducedMotion
-      || paused
+      || pauseMotion
       || hovered
+      || focused
       || !isVisible
       || !pageVisible
     ) return undefined;
@@ -73,7 +75,7 @@ export function HeroCrossfade({ slides = [] }) {
     }, HERO_INTERVAL);
 
     return () => window.clearInterval(timer);
-  }, [approvedSlides.length, hovered, isVisible, pageVisible, paused, reducedMotion]);
+  }, [approvedSlides.length, focused, hovered, isVisible, pageVisible, pauseMotion, reducedMotion]);
 
   if (approvedSlides.length !== REQUIRED_SLIDES) return null;
 
@@ -81,12 +83,16 @@ export function HeroCrossfade({ slides = [] }) {
     <div
       className="hero-carousel"
       data-hero-crossfade
+      data-active-index={activeIndex}
       role="region"
       aria-roledescription="carousel"
       aria-label="Photographs of Uganda"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      onFocusCapture={() => setPaused(true)}
+      onFocusCapture={() => setFocused(true)}
+      onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
+      }}
     >
       <div className="hero-carousel-slides" aria-live="off">
         {approvedSlides.map((slide, index) => {
@@ -101,6 +107,7 @@ export function HeroCrossfade({ slides = [] }) {
               aria-hidden={index !== activeIndex}
             >
               <img
+                className="parallax-photo"
                 src={isNearby ? slide.url : undefined}
                 alt={index === activeIndex ? slide.alt : ""}
                 width={slide.width}
@@ -121,33 +128,6 @@ export function HeroCrossfade({ slides = [] }) {
             </figure>
           );
         })}
-      </div>
-
-      <div className="hero-carousel-ui">
-        {!reducedMotion && (
-          <div className="hero-carousel-controls">
-            <button
-              type="button"
-              onClick={() => setPaused((value) => !value)}
-              aria-label={paused ? "Resume slideshow" : "Pause slideshow"}
-              aria-pressed={paused}
-            >
-              {paused ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}
-            </button>
-          </div>
-        )}
-        <div className="hero-carousel-dots" role="group" aria-label="Choose a photograph">
-          {approvedSlides.map((slide, index) => (
-            <button
-              key={slide.id}
-              type="button"
-              className={index === activeIndex ? "is-active" : ""}
-              onClick={() => setActiveIndex(index)}
-              aria-label={`Show photograph: ${slide.caption}`}
-              aria-current={index === activeIndex ? "true" : undefined}
-            />
-          ))}
-        </div>
       </div>
     </div>
   );
