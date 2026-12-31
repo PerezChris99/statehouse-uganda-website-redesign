@@ -176,3 +176,11 @@ This ensures normal in-app navigation settles on the same URL format Netlify ser
 ### Build correction during APP-022 implementation
 
 The first PR #38 preview attempt exited during Vite build with code 2. Source inspection found the path-normalizer expression had an incorrectly escaped regular-expression literal, which made the JSX module fail to parse. Replaced the expression with a direct `pathname.endsWith("/")` check and string append. The corrected PR preview subsequently reached ready. The original failed preview is retained in the incident record and is not counted as passing verification.
+
+
+### Final production verification — 31 December 2026
+
+- PR #38 was merged as `b61325972903da8dc961562153457c1efef0f3c6`; Netlify production deploy `6b366f934d7763fcd795b5db` reached **ready**.
+- Live production checks returned HTTP 200 for `/`, `/the-state-house/history/`, `/the-government/cabinet/` and `/contact-us/`.
+- A direct request to `/the-state-house/history` without the slash still returns Netlify's standard 301 to the slash-terminated page. This is expected for an external/direct non-canonical URL; React Router now normalizes in-app navigation to the slash-terminated version before the visitor refreshes.
+- The preview and production static routes are reachable. No browser automation or real-device hard-refresh was executed, and the test suite remains unrun. The original intermittent Chrome network error is therefore not proven resolved at the user's device/network layer.
