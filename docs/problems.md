@@ -169,3 +169,8 @@ This ensures normal in-app navigation settles on the same URL format Netlify ser
 - **Authored:** regression tests for slash normalization and query/hash preservation. The GitHub-connected editing session does not provide a local Node runtime, so Vitest has not been executed here.
 - **Required after merge:** Netlify preview build, direct 200 checks for canonical routes, navigation from an internal link followed by refresh, and browser hard-refresh checks on a real browser/device.
 - **Important limitation:** If Chrome still displays “This site can't be reached” after the route-normalization deployment, capture the exact browser error code (for example, `ERR_NAME_NOT_RESOLVED`, `ERR_CONNECTION_TIMED_OUT` or `ERR_SSL_PROTOCOL_ERROR`). Those indicate different DNS/network/TLS failure layers and cannot be fixed by React route code alone. The present server evidence does not establish an origin outage.
+
+
+### Build correction during APP-022 implementation
+
+The first PR #38 preview attempt exited during Vite build with code 2. Source inspection found the path-normalizer expression had an incorrectly escaped regular-expression literal, which made the JSX module fail to parse. Replaced the expression with a direct `pathname.endsWith("/")` check and string append. The preview must be rebuilt against this corrected commit before merge. The original failed preview is not counted as passing verification.
