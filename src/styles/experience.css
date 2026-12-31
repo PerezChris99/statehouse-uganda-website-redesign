@@ -14,7 +14,7 @@
   }
 
   .home-hero-content {
-    width: min(100%, 1120px);
+    width: min(100%, 1240px);
     min-height: 0;
     align-items: center;
     margin-inline: auto;
@@ -40,6 +40,8 @@
     width: 100%;
     max-width: none;
     margin: .7rem auto .9rem;
+    font-size: clamp(2.15rem, 3.8vw, 3.4rem);
+    letter-spacing: -.035em;
     text-align: center;
     text-wrap: balance;
   }
