@@ -105,8 +105,9 @@ export function HeroCrossfade({ slides = [] }) {
             <figcaption className="hero-slide-caption">
               <strong>{slide.caption}</strong>
               <span>
-                Photograph: {slide.credit} · {slide.license} ·{" "}
+                Photograph: {slide.credit} ·{" "}
                 <a href={slide.sourceUrl} target="_blank" rel="noopener noreferrer">Image source</a>
+                {" · "}<a href={slide.licenseUrl} target="_blank" rel="noopener noreferrer">{slide.license}</a>
               </span>
               {slide.context && <small>{slide.context}</small>}
             </figcaption>
