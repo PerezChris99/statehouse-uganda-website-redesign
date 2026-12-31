@@ -283,22 +283,44 @@ function Footer() {
   return (
     <footer className="site-footer">
       <div className="container footer-grid">
-        <section className="footer-intro"><span className="footer-kicker">INDEPENDENT DIGITAL EXPERIENCE CONCEPT</span><h2>State House</h2><p>This is a demonstration concept only. It is not the official State House website and does not provide government services.</p></section>
-        <section className="footer-column"><h3>Institutions</h3><Link to="/the-government/institutional-atlas">Institutional Atlas</Link><Link to="/the-state-house/overview">The State House</Link><Link to="/the-president">The President</Link><Link to="/the-vice-president">The Vice President</Link><Link to="/the-first-lady">The First Lady</Link><Link to="/the-government">The Government</Link></section>
-        <section className="footer-column"><h3>Public information</h3><Link to="/public-information/documents">Public Documents</Link><Link to="/national-priorities">National Priorities</Link><Link to="/presidential-initiatives">Presidential Initiatives</Link><Link to="/media-centre">Media Centre</Link><Link to="/client-charter">Client Charter</Link><Link to="/service-delivery-standards">Service Delivery Standards</Link></section>
+        <section className="footer-intro">
+          <span className="footer-kicker">INDEPENDENT DIGITAL EXPERIENCE CONCEPT</span>
+          <h2>State House</h2>
+          <p>Demonstration only — not the official State House website or a government service.</p>
+        </section>
+        <nav className="footer-column" aria-label="Institutional links">
+          <h3>Institutions</h3>
+          <Link to="/the-government/institutional-atlas">Institutional Atlas</Link>
+          <Link to="/the-state-house/overview">State House</Link>
+          <Link to="/the-president">President</Link>
+          <Link to="/the-vice-president">Vice President</Link>
+          <Link to="/the-first-lady">First Lady</Link>
+          <Link to="/the-government">Government</Link>
+        </nav>
+        <nav className="footer-column" aria-label="Public information links">
+          <h3>Public information</h3>
+          <Link to="/public-information/documents">Documents</Link>
+          <Link to="/national-priorities">Priorities</Link>
+          <Link to="/presidential-initiatives">Initiatives</Link>
+          <Link to="/media-centre">Media Centre</Link>
+          <Link to="/client-charter">Client Charter</Link>
+          <Link to="/service-delivery-standards">Service Standards</Link>
+        </nav>
         <section className="footer-column footer-contact">
-          <h3>Official contact details</h3>
+          <h3>Official contact details · verify with publisher</h3>
           {officialFacts.map((fact) => <p key={fact.label}><strong>{fact.label}:</strong> {fact.href ? <a href={fact.href}>{fact.value}</a> : fact.value}</p>)}
-          <h3 className="social-heading">Official references</h3>
-          <a href="https://www.vicepresident.go.ug/national-symbols/" target="_blank" rel="noopener noreferrer">National symbols of Uganda</a>
-          <a href="https://www.mediacentre.go.ug/gallery" target="_blank" rel="noopener noreferrer">Uganda Media Centre photo archive</a>
-          <h3 className="social-heading">Social channels listed by State House</h3>
+          <h3 className="social-heading">Official references &amp; social channels</h3>
+          <a href="https://www.vicepresident.go.ug/national-symbols/" target="_blank" rel="noopener noreferrer">National symbols</a>
+          <a href="https://www.mediacentre.go.ug/gallery" target="_blank" rel="noopener noreferrer">Media archive</a>
           <p>{socialChannels.join(" · ")}</p>
         </section>
       </div>
       <div className="footer-legal"><div className="container footer-legal-inner">
         <span>Independent concept · Demonstration only</span>
-        <nav aria-label="Legal links"><Link to="/legal/privacy">Privacy</Link><Link to="/legal/terms">Terms</Link><Link to="/legal/cookies">Cookies</Link><Link to="/legal/accessibility">Accessibility</Link><Link to="/legal/verify-official-site">Verify official site</Link><Link to="/sitemap">Sitemap</Link></nav>
+        <nav aria-label="Legal links">
+          <Link to="/legal/privacy">Privacy</Link><Link to="/legal/terms">Terms</Link><Link to="/legal/cookies">Cookies</Link>
+          <Link to="/legal/accessibility">Accessibility</Link><Link to="/legal/verify-official-site">Verify official site</Link><Link to="/sitemap">Sitemap</Link>
+        </nav>
         <a className="footer-designed-by" href="https://kweeziperez.com" target="_blank" rel="noopener noreferrer">Designed by Perez</a>
       </div></div>
     </footer>
