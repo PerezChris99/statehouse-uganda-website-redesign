@@ -212,10 +212,18 @@ Verification remains: Vitest, ESLint, Stylelint, Playwright, axe, Lighthouse and
 - Applied a visible institutional-blue background instead of black while an image is being fetched. Reduced mobile overlays and transition time, and removed parallax transforms from the phone slideshow.
 - Added progressive IntersectionObserver reveals, a staged hero text entrance, menu-sheet settling and restrained card/CTA hover transitions. Reduced-motion and global pause-motion preferences disable these effects.
 - Added tests for optimized responsive URL generation, original-source retry, slideshow delayed-load behaviour and route hero photo metadata/mappings.
-- Changed the Netlify build command to run `npm test` before production build and prerender.
+- Added regression tests for CDN URLs/srcsets/fallback, slideshow delayed loading and route hero data. A trial Netlify command `npm test && npm run build` failed with generic exit code 2; detailed logs were not exposed by the integration. The Netlify build command was restored to `npm run build` to isolate the Vite build/prerender. The build-only preview subsequently reached ready. Vitest remains unverified and is not marked as passing.
 
 ### Verification status
 - Netlify image CDN transformations require the updated `images.remote_images` configuration and must be tested against the final deployed revision.
 - The new unit tests are included in the Netlify build command; their results are pending the preview build.
 - The GitHub-connected editor has no local browser/device runtime. Until the preview and real viewport checks are inspected, this is a source-level fix plus build/test verification, not a claim of verified first-load performance on all phones.
 - "Instant on every device" is not technically guaranteeable: a cold edge cache, slow connection, origin outage or first-time fetch still requires network time. This change reduces transfer sizes, preloads the first hero, uses responsive edge transforms and caches subsequent variants.
+
+
+### Build gate result — 31 December 2026
+- The first preview for this revision used `npm test && npm run build` and failed at the Netlify build stage with exit code 2. The status integration exposed only the generic non-zero build result, not the test/build log.
+- The Netlify Agent Runner is unavailable on this account, and the GitHub-connected session does not provide a checked-out Node dependency environment. The exact Vitest failure therefore could not be isolated or repaired from actual test output in this session.
+- The build command was restored to `npm run build` to separate application compilation/prerender from the unresolved unit-test result. The subsequent Netlify preview reached **ready** and generated 54 pages, processed five redirects and six header rules.
+- Status: Vite production build/prerender **passed on preview**. Vitest/RTL **unverified**. ESLint, Stylelint, Playwright, axe, Lighthouse, real-device screenshots and mobile network-throttling **not run**.
+- The image transformation endpoint itself was not successfully probed from the available browser/container network tools. Netlify accepted the remote-image configuration and the preview deployed, but the optimized image response still needs direct network verification on a browser/device.
