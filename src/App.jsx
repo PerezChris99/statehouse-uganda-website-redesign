@@ -19,6 +19,7 @@ export function App() {
   const scale = usePrefs((state) => state.scale);
   const contrast = usePrefs((state) => state.contrast);
   const underline = usePrefs((state) => state.underline);
+  const pauseMotion = usePrefs((state) => state.pauseMotion);
 
   useEffect(() => {
     usePrefs.persist.rehydrate();
@@ -29,7 +30,8 @@ export function App() {
     root.dataset.contrast = contrast ? "high" : "normal";
     root.dataset.underline = underline ? "yes" : "no";
     root.dataset.textScale = String(scale);
-  }, [scale, contrast, underline]);
+    root.dataset.motionPaused = pauseMotion ? "yes" : "no";
+  }, [scale, contrast, underline, pauseMotion]);
 
   return (
     <SiteShell>
