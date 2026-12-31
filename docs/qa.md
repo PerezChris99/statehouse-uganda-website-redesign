@@ -136,3 +136,24 @@ The deploy screenshot endpoint could not be opened for manual visual inspection 
 - Netlify deploy preview #17: `6b36221e9867d009d7205362`, state **ready**, branch `perez`, commit `22ec971cec73dd61679d42c2a57961674056c567`. Preview: https://deploy-preview-17--statehouseug-concept.netlify.app. Netlify reports 54 generated pages, three changed assets, five redirects and six header rules processed without deployment errors.
 - Vitest, ESLint, Stylelint, Playwright, axe, Lighthouse and manual desktop/tablet/mobile checks remain **not run** in this session. A ready Netlify deploy verifies build/prerender/publishing only; it does not verify interaction behaviour, accessibility or device rendering.
 - The Netlify Agent Runner was unavailable for this account, so no remote browser automation or coding-agent test session was possible.
+
+
+## Navigation, hero, footer and route-page refinement — 31 December 2026
+
+- Removed all manual hero carousel buttons (previous, next, pause/resume and slide-selection controls). The ten-image sequence remains automatic at five-second intervals; the remaining position indicator is decorative and non-interactive. Existing global motion and reduced-motion preferences still govern animation.
+- Replaced the dark low-contrast desktop navigation treatment with a clearer medium blue surface, white navigation/wordmark text, stronger hover/active/focus states and a blue-toned dropdown surface.
+- Reworked the central hero content backing into a translucent, feathered optical-lens treatment. Existing hero CTA markup and styling were left unchanged.
+- Rebuilt the footer as a compact horizontal information band on desktop, with inline institutional links, public-information links, source/contact references, legal navigation and the external "Designed by Perez" credit. Small screens intentionally wrap the same information to avoid horizontal overflow.
+- Added route-specific visual treatments for Presidency, State House, State House overview/history/administration/past presidents, presidential profiles, Government/constitutional institutions, national priorities, initiatives, media routes, public documents, contact/protocol, anti-corruption reference, FAQs, sitemap, search and legal pages. Content remains source-led; the visual redesign does not invent missing official records or document text.
+- Updated the hero component tests to assert the absence of manual controls and retain checks for automatic five-second advancement, persisted slide-cycle restoration, reduced-motion/global motion preference and unapproved slide rejection.
+
+### Verification status
+
+The GitHub-connected editing session does not expose a checked-out Node environment. Vitest, ESLint, Stylelint, Playwright, axe, Lighthouse and visual screenshot/device checks have **not been run** for this revision. The Netlify Agent Runner is unavailable for this account plan/credit state. A Netlify preview is required to verify the production build; browser and device verification remain separate gates. Do not describe the pages as fully tested or accessibility-certified until those checks are completed.
+
+
+### Latest preview — revision `f9c891fd`
+
+Netlify deploy preview `6b36259dccbe6bf9f1f80b9a` reached **ready** for branch `perez` at commit `f9c891fd4c4f5c887da238f0a5baa016137df872`. Preview: https://deploy-preview-18--statehouseug-concept.netlify.app. GitHub reports the Netlify deploy-preview status as **success**. This verifies the hosted build and prerender for this revision only. It does not verify visual quality, browser interactions, viewport behaviour or accessibility.
+
+The PR is open and GitHub currently reports it as mergeable. It has not been merged into `main`. Production remains on the previous merged revision. Vitest, ESLint, Stylelint, Playwright, axe, Lighthouse and manual viewport checks remain **not run**.

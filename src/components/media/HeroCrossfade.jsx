@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from "react";
-import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { usePrefs } from "../../store.js";
 
 const HERO_INTERVAL = 5000;
@@ -28,7 +27,6 @@ export function HeroCrossfade({ slides = [] }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
-  const [paused, setPaused] = useState(false);
   const [pageVisible, setPageVisible] = useState(true);
   const [reducedMotion, setReducedMotion] = useState(true);
   const pauseMotion = usePrefs((state) => state.pauseMotion);
@@ -56,28 +54,15 @@ export function HeroCrossfade({ slides = [] }) {
     if (cycleAnchor === null || approvedSlides.length !== REQUIRED_SLIDES) return undefined;
     const syncSlide = () => setActiveIndex(Math.floor(Math.max(0, Date.now() - cycleAnchor) / HERO_INTERVAL) % REQUIRED_SLIDES);
     syncSlide();
-    if (reducedMotion || pauseMotion || paused || hovered || focused || !pageVisible) return undefined;
+    if (reducedMotion || pauseMotion || hovered || focused || !pageVisible) return undefined;
     const elapsed = Math.max(0, Date.now() - cycleAnchor);
     const remainder = elapsed % HERO_INTERVAL;
     const timer = window.setTimeout(syncSlide, HERO_INTERVAL - remainder + 20);
     return () => window.clearTimeout(timer);
-  }, [approvedSlides.length, cycleAnchor, focused, hovered, pageVisible, pauseMotion, paused, reducedMotion, activeIndex]);
+  }, [approvedSlides.length, cycleAnchor, focused, hovered, pageVisible, pauseMotion, reducedMotion, activeIndex]);
 
   if (approvedSlides.length !== REQUIRED_SLIDES) return null;
 
-  const setSlide = (index) => {
-    const next = (index + REQUIRED_SLIDES) % REQUIRED_SLIDES;
-    const nextAnchor = Date.now() - (next * HERO_INTERVAL);
-    try { window.localStorage.setItem(STORAGE_KEY, String(nextAnchor)); } catch { /* Storage may be unavailable. */ }
-    setCycleAnchor(nextAnchor);
-    setActiveIndex(next);
-  };
-  const resume = () => {
-    const nextAnchor = Date.now() - (activeIndex * HERO_INTERVAL);
-    try { window.localStorage.setItem(STORAGE_KEY, String(nextAnchor)); } catch { /* Storage may be unavailable. */ }
-    setCycleAnchor(nextAnchor);
-    setPaused(false);
-  };
   const current = approvedSlides[activeIndex];
 
   return (
@@ -117,19 +102,10 @@ export function HeroCrossfade({ slides = [] }) {
         <span>Photograph: {current.credit} · <a href={current.sourceUrl} target="_blank" rel="noopener noreferrer">Source</a> · <a href={current.licenseUrl} target="_blank" rel="noopener noreferrer">{current.license}</a></span>
         {current.context && <small>{current.context}</small>}
       </div>
-      <div className="hero-carousel-ui">
-        <div className="hero-carousel-controls" aria-label="Slideshow controls">
-          <button type="button" onClick={() => setSlide(activeIndex - 1)} aria-label="Previous photograph"><ChevronLeft aria-hidden="true" /></button>
-          <span className="hero-slide-count" aria-live="off">{String(activeIndex + 1).padStart(2, "0")} / 10</span>
-          <button type="button" onClick={() => setSlide(activeIndex + 1)} aria-label="Next photograph"><ChevronRight aria-hidden="true" /></button>
-          <button type="button" onClick={() => paused ? resume() : setPaused(true)} aria-label={paused ? "Resume slideshow" : "Pause slideshow"} aria-pressed={paused}>
-            {paused ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}
-          </button>
-        </div>
-        <div className="hero-carousel-dots" aria-label="Choose a photograph">
-          {approvedSlides.map((slide, index) => (
-            <button key={slide.id} type="button" className={index === activeIndex ? "is-active" : ""} onClick={() => setSlide(index)} aria-label={`Show photograph ${index + 1}: ${slide.caption}`} aria-current={index === activeIndex ? "true" : undefined} />
-          ))}
+      <div className="hero-carousel-ui" aria-label="Slideshow position">
+        <span className="hero-slide-count" aria-live="off">{String(activeIndex + 1).padStart(2, "0")} <span aria-hidden="true">/</span> 10</span>
+        <div className="hero-carousel-dots" aria-hidden="true">
+          {approvedSlides.map((slide, index) => <span key={slide.id} className={index === activeIndex ? "is-active" : ""} />)}
         </div>
       </div>
     </div>
