@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, render, screen } from "@testing-library/react";
 import { HeroCrossfade } from "../src/components/media/HeroCrossfade.jsx";
 import { usePrefs } from "../src/store.js";
 
@@ -39,17 +39,15 @@ function allowMotion() {
 }
 
 describe("ten-image hero slideshow", () => {
-  it("renders ten approved photographs with accessible controls and source attribution", () => {
+  it("renders ten approved photographs without manual carousel controls", () => {
     allowMotion();
     const { container } = render(<HeroCrossfade slides={slides} />);
 
     expect(screen.getByRole("region", { name: "Photographs of Uganda" })).toBeInTheDocument();
     expect(container.querySelectorAll(".hero-carousel-slide")).toHaveLength(10);
     expect(container.querySelectorAll(".hero-carousel-slide img")).toHaveLength(10);
-    expect(screen.getByRole("button", { name: "Previous photograph" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Next photograph" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Pause slideshow" })).toBeInTheDocument();
-    expect(container.querySelectorAll(".hero-carousel-dots button")).toHaveLength(10);
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
+    expect(container.querySelectorAll(".hero-carousel-dots > span")).toHaveLength(10);
     expect(screen.getByText("Photographer 1")).toBeInTheDocument();
 
     const images = [...container.querySelectorAll(".hero-carousel-slide img")];
@@ -80,21 +78,6 @@ describe("ten-image hero slideshow", () => {
     expect(container.querySelector(".hero-carousel")).toHaveAttribute("data-active-index", "3");
   });
 
-  it("lets visitors pause, resume, and select a slide without breaking persistence", () => {
-    allowMotion();
-    vi.useFakeTimers();
-    localStorage.setItem(STORAGE_KEY, String(Date.now()));
-    const { container } = render(<HeroCrossfade slides={slides} />);
-
-    fireEvent.click(screen.getByRole("button", { name: "Next photograph" }));
-    expect(container.querySelector(".hero-carousel")).toHaveAttribute("data-active-index", "1");
-    expect(localStorage.getItem(STORAGE_KEY)).not.toBeNull();
-
-    fireEvent.click(screen.getByRole("button", { name: "Pause slideshow" }));
-    expect(screen.getByRole("button", { name: "Resume slideshow" })).toHaveAttribute("aria-pressed", "true");
-    fireEvent.click(screen.getByRole("button", { name: "Resume slideshow" }));
-    expect(screen.getByRole("button", { name: "Pause slideshow" })).toBeInTheDocument();
-  });
 
   it("keeps the image sequence paused when the global motion preference is enabled", () => {
     allowMotion();
