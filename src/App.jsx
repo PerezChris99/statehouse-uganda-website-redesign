@@ -12,10 +12,9 @@ function RouteEffects() {
 
   useEffect(() => {
     if (location.pathname !== "/" && !location.pathname.endsWith("/")) {
-      const canonicalPath = `${location.pathname.replace(/\\/+$/, "")}/`;
       navigate(
         {
-          pathname: canonicalPath,
+          pathname: `${location.pathname}/`,
           search: location.search,
           hash: location.hash
         },
