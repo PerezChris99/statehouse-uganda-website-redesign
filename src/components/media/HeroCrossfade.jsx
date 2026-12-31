@@ -110,8 +110,8 @@ export function HeroCrossfade({ slides = [] }) {
               <strong>{slide.caption}</strong>
               <span>
                 Photograph: {slide.credit} ·{" "}
-                <a href={slide.sourceUrl} target="_blank" rel="noopener noreferrer">Image source</a>
-                {" · "}<a href={slide.licenseUrl} target="_blank" rel="noopener noreferrer">{slide.license}</a>
+                <a href={slide.sourceUrl} target="_blank" rel="noopener noreferrer" tabIndex={index === activeIndex ? 0 : -1}>Image source</a>
+                {" · "}<a href={slide.licenseUrl} target="_blank" rel="noopener noreferrer" tabIndex={index === activeIndex ? 0 : -1}>{slide.license}</a>
               </span>
               {slide.context && <small>{slide.context}</small>}
             </figcaption>
