@@ -1,5 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { heroSlides } from "../../data/heroSlides.js";
 import { pageHeroPhotos, pageHeroPhotoByRoute } from "../../data/pageHeroPhotos.js";
 import {
@@ -54,9 +54,11 @@ export function PageHeader({ section, title, lead, breadcrumbs = [] }) {
   const { pathname } = useLocation();
   const image = resolvePageHero(pathname, section);
   const [imageLoaded, setImageLoaded] = useState(false);
+  const imageRef = useRef(null);
 
   useEffect(() => {
-    setImageLoaded(false);
+    const imageElement = imageRef.current;
+    setImageLoaded(Boolean(imageElement?.complete && imageElement.naturalWidth > 0));
   }, [image.url]);
 
   const optimizedProps = optimizedHeroImageProps(image.url, { sizes: "100vw", width: 1280, quality: 76 });
@@ -65,6 +67,7 @@ export function PageHeader({ section, title, lead, breadcrumbs = [] }) {
     <header className="page-header" data-page-hero={pathname}>
       <div className={"page-header-photograph " + (imageLoaded ? "is-loaded" : "")} aria-hidden="true">
         <img
+          ref={imageRef}
           {...optimizedProps}
           alt=""
           width={image.width || 1600}
