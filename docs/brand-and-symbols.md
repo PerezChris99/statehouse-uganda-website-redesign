@@ -6,33 +6,31 @@ This is an independent redesign concept, not an official State House or Governme
 
 ## Colour system
 
-The interface is light-only: whitesmoke, white, black and yellow. Colour is an interface decision; it is not a reproduction of the National Flag or an official identity system. See [design system](design-system.md).
+The interface is light-only: whitesmoke, white, black and yellow. Colour is an interface decision; it is not a reproduction of the National Flag or an official identity system. See docs/design-system.md.
 
 ## National symbols
 
-The National Flag and Armorial Ensigns Act, section 4, restricts use of the national flag or armorial ensigns in connection with a business, trade, calling or profession without Ministerial authority when the use is calculated to lead people to believe the user is duly authorised. This is an independent professional concept. The National Flag and Coat of Arms are therefore not placed in the site masthead, navigation, hero, favicon or promotional material without written authority and a legal review.
+Section 4 of Uganda's National Flag and Armorial Ensigns Act restricts certain uses of the National Flag or Armorial Ensigns in connection with a business, trade, calling or profession, without Ministerial authority, where the use is calculated to lead people to believe the user is duly authorised to use those symbols in that connection. Because this is a professional government-style concept, the National Flag and Coat of Arms are not displayed. Do not add them to the masthead, favicon, hero, footer or promotional assets unless the relevant Ministerial authority and legal review have been obtained.
 
 Reference: https://ulii.org/en/akn/ug/act/ord/1962/64/eng%402023-12-31
 
-The masthead uses original text-only typography, not a redrawn logo, coat of arms or seal. Never download an unofficial copy or recreate an official mark.
-
 ## Photography
 
-The homepage currently uses a community-contributed photograph of State House Nakasero, plus independently contributed images of Kampala and Queen Elizabeth National Park. Their source records, author names and CC BY-SA 4.0 licence links are documented in [credits](credits.md) and in the image captions. The State House building photograph is explicitly labelled as third-party photography and not official State House/PPU material or an endorsement.
+The homepage's ten-slide hero uses CC BY-SA community-contributed Wikimedia Commons photographs. The State House Nakasero building photo is not an official State House/Presidential Press Unit photo and does not imply endorsement. Each slide shows its photographer, source record and licence. Full asset credits are in docs/credits.md.
 
-Official State House or Presidential Press Unit media can be added only after:
+Authentic State House or Presidential Press Unit media can be added only after:
 - the authoritative source and exact asset are recorded;
-- the copyright/reuse permission is confirmed in writing;
-- any people depicted and the context/caption are verified;
+- copyright/reuse permission is confirmed in writing;
+- each person depicted and the context/caption are verified;
 - the content owner and legal reviewer approve its placement;
-- proper publisher/photographer attribution is included.
+- proper publisher/photographer attribution and accessibility metadata are included.
 
 Do not use stock photos of other political leaders, synthetic State House photographs, deepfakes or AI-generated images of real people.
 
 ## Asset storage
 
-- `public/brand/`: approved official identity assets only.
-- `public/media/`: licensed authentic media only.
-- `public/fonts/`: approved, properly licensed self-hosted font files only.
+- public/brand/: approved official identity assets only.
+- public/media/: licensed authentic media only.
+- public/fonts/: approved, properly licensed self-hosted font files only.
 
 No official brand assets are currently stored in these directories.

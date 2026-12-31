@@ -5,6 +5,9 @@ describe("complete route inventory", () => {
   it("contains every supplied static route family", () => {
     const required = [
       "/about-uganda",
+      "/the-presidency",
+      "/public-information",
+      "/the-state-house",
       "/the-state-house/overview",
       "/the-state-house/history",
       "/the-state-house/past-presidents",
@@ -56,6 +59,8 @@ describe("complete route inventory", () => {
 
   it("normalizes trailing slashes before resolving routes", () => {
     expect(resolveRoute("/the-president/")).toMatchObject({ kind: "profile" });
+    expect(resolveRoute("/the-presidency/")).toMatchObject({ kind: "page" });
+    expect(resolveRoute("/public-information/")).toMatchObject({ kind: "page" });
     expect(resolveRoute("/the-government/assented-bills/bill-1/")).toMatchObject({ kind: "bill" });
     expect(resolveRoute("/media-centre/news/")).toMatchObject({ kind: "mediaList" });
   });

@@ -5,23 +5,52 @@ export const mission = "To provide support, at all times, to the Presidency in o
 export const officialFacts = [
   {label:"Telephone",value:"+256 414 231 900",href:"tel:+256414231900"},
   {label:"Postal address",value:"P.O. Box 25497, Kampala, Uganda"},
-  {label:"Email",value:"support@statehouse.go.ug",href:"mailto:support@statehouse.go.ug"},
-  {label:"Office hours",value:"Monday–Friday, 8:00am–12:45pm and 2:00pm–5:00pm"},
-  {label:"Security operations",value:"Operational 24 hours a day, 7 days a week"}
+  {label:"Official website",value:"statehouse.go.ug",href:"https://statehouse.go.ug/"}
 ];
 
 export const socialChannels = ["X","Instagram","YouTube","TikTok","Flickr"];
 
 export const navigation = [
-  {label:"About Uganda",to:"/about-uganda"},
-  {label:"The State House",to:"/the-state-house",children:[["Overview","/the-state-house/overview"],["History","/the-state-house/history"],["Past Presidents","/the-state-house/past-presidents"],["Administration","/the-state-house/administration"]]},
-  {label:"The President",to:"/the-president"},
-  {label:"The Vice President",to:"/the-vice-president"},
-  {label:"The First Lady",to:"/the-first-lady"},
-  {label:"The Government",to:"/the-government",children:[["Cabinet","/the-government/cabinet"],["Prime Minister","/the-government/prime-minister"],["Constitution","/the-government/constitution"],["Assented Bills","/the-government/assented-bills"],["Executive","/the-government/executive"],["Judiciary","/the-government/judiciary"],["Legislature","/the-government/legislature"]]},
-  {label:"National Priorities",to:"/national-priorities"},
-  {label:"Presidential Initiatives",to:"/presidential-initiatives"},
-  {label:"Media Centre",to:"/media-centre",children:[["News","/media-centre/news"],["Speeches","/media-centre/speeches"],["Presidential Statements","/media-centre/presidential-statements"],["Press Releases","/media-centre/press-releases"],["Photos","/media-centre/photos"],["Videos","/media-centre/videos"]]}
+  {label:"The Presidency",to:"/the-presidency",children:[
+    ["The President","/the-president"],
+    ["The Vice President","/the-vice-president"],
+    ["The First Lady","/the-first-lady"]
+  ]},
+  {label:"State House",to:"/the-state-house",children:[
+    ["Overview","/the-state-house/overview"],
+    ["History","/the-state-house/history"],
+    ["Administration","/the-state-house/administration"],
+    ["Past Presidents","/the-state-house/past-presidents"]
+  ]},
+  {label:"Government",to:"/the-government",children:[
+    ["Cabinet","/the-government/cabinet"],
+    ["Prime Minister","/the-government/prime-minister"],
+    ["Constitution","/the-government/constitution"],
+    ["Assented Bills","/the-government/assented-bills"],
+    ["Executive","/the-government/executive"],
+    ["Legislature","/the-government/legislature"],
+    ["Judiciary","/the-government/judiciary"]
+  ]},
+  {label:"National Direction",to:"/national-priorities",children:[
+    ["National Priorities","/national-priorities"],
+    ["Presidential Initiatives","/presidential-initiatives"]
+  ]},
+  {label:"Media Centre",to:"/media-centre",children:[
+    ["News","/media-centre/news"],
+    ["Speeches","/media-centre/speeches"],
+    ["Presidential Statements","/media-centre/presidential-statements"],
+    ["Press Releases","/media-centre/press-releases"],
+    ["Photos","/media-centre/photos"],
+    ["Videos","/media-centre/videos"]
+  ]},
+  {label:"Public Information",to:"/public-information",children:[
+    ["Contact details","/contact-us"],
+    ["Protocol and visits","/contact-us/protocol"],
+    ["Client Charter","/client-charter"],
+    ["Service Delivery Standards","/service-delivery-standards"],
+    ["Strategic Development Plan","/strategic-development-plan"],
+    ["FAQs","/faqs"]
+  ]}
 ];
 
 export const officialSourceRegister = [
@@ -31,6 +60,16 @@ export const officialSourceRegister = [
 ];
 
 export const sectionDescriptions = {
+  "/the-presidency":"The Presidency directory brings together public information about the President, Vice President, First Lady and State House.",
+  "/public-information":"Official public information, contact details, service documents and protocol guidance. This concept does not accept requests or submissions.",
+  "/the-state-house":"The institution supporting the Presidency: mandate, history, administration and public information.",
+  "/the-state-house/overview":"Mandate, constitutional context and publicly described institutional functions.",
+  "/the-state-house/history":"An institutional history of the presidential residences and State House.",
+  "/the-state-house/administration":"Published State House leadership positions and the listed administrative units.",
+  "/the-president":"The State House biography and constitutional profile of the President.",
+  "/the-vice-president":"Constitutional information and the official State House profile of the Vice President.",
+  "/the-first-lady":"The published State House biographical profile of the First Lady.",
+
   "/about-uganda":"An introduction to Uganda. Population, district and demographic figures are withheld until current official datasets can be cited with their publication and update dates.",
   "/the-state-house":"Explore the institution, its mandate, history, administration and public information.",
   "/the-state-house/overview":"The State House mandate, vision, mission and documented institutional values.",

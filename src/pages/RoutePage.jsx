@@ -7,6 +7,14 @@ import { DemoDetail } from "../components/content/templates/DemoDetail.jsx";
 import { routeInventory,staticRoutes } from "../routes.js";
 import { useDemoResource } from "../hooks/useDemoResource.js";
 import { officialFacts,sectionDescriptions,legalContent } from "../content.js";
+import {
+  PresidencyHub, StateHouseHub, StateHouseOverviewPage, StateHouseHistoryPage,
+  StateHouseAdministrationPage, PresidentProfilePage, VicePresidentProfilePage,
+  FirstLadyProfilePage, GovernmentHubPage, ConstitutionPage, CabinetPage,
+  ExecutivePage, LegislaturePage, JudiciaryPage, NationalPrioritiesPage,
+  InitiativesPage, MediaCentreHubPage, PublicInformationHubPage, AboutUgandaPage,
+  PrimeMinisterPage, AssentedBillsPage, PastPresidentsPage, DocumentReferencePage
+} from "./InstitutionalPages.jsx";
 
 function SourceState({status="SOURCE REVIEW REQUIRED"}){
  return <div className="source-state"><strong>{status}</strong><p>Content is not represented as an official record until its source, publication date, review date and rights status are verified.</p><small>Concept page reviewed 30 December 2026 · No claim of official approval.</small></div>;
@@ -89,7 +97,35 @@ function SearchResults({query}){
 function GenericPage({route,search,params}){
  const description=sectionDescriptions[route.path]||"This route is part of the supplied information architecture. Its content is being held until authoritative records and publication permissions are available.";
  const slug=params?.slug;
- if(route.path==="/the-state-house/overview"||route.path==="/the-state-house")return <StateHouseOverview/>;
+ const dedicatedPages={
+  "/about-uganda":AboutUgandaPage,
+  "/the-presidency":PresidencyHub,
+  "/the-state-house":StateHouseHub,
+  "/the-state-house/overview":StateHouseOverviewPage,
+  "/the-state-house/history":StateHouseHistoryPage,
+  "/the-state-house/administration":StateHouseAdministrationPage,
+  "/the-state-house/past-presidents":PastPresidentsPage,
+  "/the-president":PresidentProfilePage,
+  "/the-vice-president":VicePresidentProfilePage,
+  "/the-first-lady":FirstLadyProfilePage,
+  "/the-government":GovernmentHubPage,
+  "/the-government/prime-minister":PrimeMinisterPage,
+  "/the-government/constitution":ConstitutionPage,
+  "/the-government/cabinet":CabinetPage,
+  "/the-government/assented-bills":AssentedBillsPage,
+  "/the-government/executive":ExecutivePage,
+  "/the-government/legislature":LegislaturePage,
+  "/the-government/judiciary":JudiciaryPage,
+  "/national-priorities":NationalPrioritiesPage,
+  "/presidential-initiatives":InitiativesPage,
+  "/media-centre":MediaCentreHubPage,
+  "/public-information":PublicInformationHubPage,
+  "/client-charter":()=> <DocumentReferencePage kind="charter"/>,
+  "/service-delivery-standards":()=> <DocumentReferencePage kind="standards"/>,
+  "/strategic-development-plan":()=> <DocumentReferencePage kind="strategy"/>
+ };
+ const DedicatedPage=dedicatedPages[route.path];
+ if(DedicatedPage)return <DedicatedPage/>;
  if(route.path==="/the-government")return <GovernmentHub/>;
  if(route.path==="/presidential-initiatives")return <InitiativeList/>;
  if(route.path==="/national-priorities")return <PrioritiesList/>;
