@@ -53,3 +53,8 @@ Run Lighthouse at 320/768/1440 and the requested six representative page classes
 ### Measurement and limits
 - Edge transform output, browser network waterfall, cold-cache and warm-cache timings, LCP, image transfer sizes, Lighthouse, mobile network throttling and actual device rendering have not yet been measured in this source-editing environment.
 - A successful Netlify test/build/deploy confirms test/build/prerender/publish, not external source availability or real-world perceived load time. Record those measurements separately; do not mark the mobile image issue fully verified until phone/tablet browser checks are completed.
+
+
+## Build gate investigation — 31 December 2026
+
+A Netlify preview using `npm test && npm run build` failed during the build stage with a non-zero exit code (2). The GitHub check only exposed the generic "Build script returned non-zero exit code" status; the connected Netlify tool did not expose the detailed build output, and the Netlify Agent Runner is unavailable for this account. The build command was returned to `npm run build` to isolate the app build and image pipeline. That deployment reached ready. This means Vite build/prerender passed; it does **not** establish that Vitest passed. Keep unit tests marked not run/unverified until run output is available.
