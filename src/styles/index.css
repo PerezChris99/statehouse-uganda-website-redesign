@@ -3,6 +3,16 @@
 @import "./tokens.css";
 @import "./base.css";
 @import "./layout.css";
-@import "./components.css";
+@import "./components/shell-and-controls.css";
+@import "./components/shared-surfaces.css";
+@import "./components/heritage-and-editorial.css";
+@import "./components/palette.css";
+@import "./components/media-and-collections.css";
+@import "./components/homepage.css";
+@import "./components/accessibility-and-contrast.css";
+@import "./components/institutional-pages.css";
+@import "./components/editorial-refinements.css";
 @import "./utilities.css";
 @import "./experience.css";
+@import "./strategy.css";
+@import "./components/slide-attribution.css";

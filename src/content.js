@@ -27,6 +27,7 @@ export const navigation = [
     ["Prime Minister","/the-government/prime-minister"],
     ["Constitution","/the-government/constitution"],
     ["Assented Bills","/the-government/assented-bills"],
+    ["Institutional Atlas","/the-government/institutional-atlas"],
     ["Executive","/the-government/executive"],
     ["Legislature","/the-government/legislature"],
     ["Judiciary","/the-government/judiciary"]
@@ -44,6 +45,7 @@ export const navigation = [
     ["Videos","/media-centre/videos"]
   ]},
   {label:"Public Information",to:"/public-information",children:[
+    ["Public Documents","/public-information/documents"],
     ["Contact details","/contact-us"],
     ["Protocol and visits","/contact-us/protocol"],
     ["Client Charter","/client-charter"],
@@ -80,6 +82,8 @@ export const sectionDescriptions = {
   "/the-vice-president":"Official biographical and constitutional information about the Vice President, pending source and portrait permission verification.",
   "/the-first-lady":"Official biographical and public-work information about the First Lady, pending source and portrait permission verification.",
   "/the-government":"An overview of Uganda's constitutional institutions and public government information.",
+  "/the-government/institutional-atlas":"An accessible map of the Executive, Legislature and Judiciary, with a text equivalent and links to existing constitutional reference pages.",
+  "/public-information/documents":"A searchable index of document reference pages already recorded in this concept. Original files remain with their publishers.",
   "/the-government/cabinet":"A searchable Cabinet directory will be populated only from a verified, current official list.",
   "/the-government/prime-minister":"The constitutional and administrative role of the Prime Minister, with verified officeholder information when available.",
   "/the-government/constitution":"The Constitution of the Republic of Uganda and selected provisions relevant to the Presidency and government.",

@@ -16,6 +16,8 @@ describe("complete route inventory", () => {
       "/the-vice-president",
       "/the-first-lady",
       "/the-government/cabinet",
+      "/the-government/institutional-atlas",
+      "/public-information/documents",
       "/the-government/assented-bills",
       "/national-priorities",
       "/presidential-initiatives",

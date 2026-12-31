@@ -15,6 +15,8 @@ import {
   InitiativesPage, MediaCentreHubPage, PublicInformationHubPage, AboutUgandaPage,
   PrimeMinisterPage, AssentedBillsPage, PastPresidentsPage, DocumentReferencePage
 } from "./InstitutionalPages.jsx";
+import { InstitutionalAtlasPage } from "./InstitutionalAtlasPage.jsx";
+import { PublicDocumentsPage } from "./PublicDocumentsPage.jsx";
 
 function SourceState({status="SOURCE REVIEW REQUIRED"}){
  return <div className="source-state"><strong>{status}</strong><p>Content is not represented as an official record until its source, publication date, review date and rights status are verified.</p><small>Concept page reviewed 30 December 2026 · No claim of official approval.</small></div>;
@@ -109,6 +111,7 @@ function GenericPage({route,search,params}){
   "/the-vice-president":VicePresidentProfilePage,
   "/the-first-lady":FirstLadyProfilePage,
   "/the-government":GovernmentHubPage,
+  "/the-government/institutional-atlas":InstitutionalAtlasPage,
   "/the-government/prime-minister":PrimeMinisterPage,
   "/the-government/constitution":ConstitutionPage,
   "/the-government/cabinet":CabinetPage,
@@ -120,6 +123,7 @@ function GenericPage({route,search,params}){
   "/presidential-initiatives":InitiativesPage,
   "/media-centre":MediaCentreHubPage,
   "/public-information":PublicInformationHubPage,
+  "/public-information/documents":PublicDocumentsPage,
   "/client-charter":()=> <DocumentReferencePage kind="charter"/>,
   "/service-delivery-standards":()=> <DocumentReferencePage kind="standards"/>,
   "/strategic-development-plan":()=> <DocumentReferencePage kind="strategy"/>
@@ -185,7 +189,7 @@ export function RoutePage(){
   if(description)description.setAttribute("content",lead);
  },[title,lead,route]);
  if(!route)return <><PageHeader section="404 · NOT FOUND" title="Page not found" lead={lead}/><div className="container route-content"><p>Check the address or use the site map to find a page.</p><Link className="button button-primary" to="/sitemap">Open the site map</Link></div></>;
- return <><PageHeader section={section} title={title} lead={lead} breadcrumbs={[section]}/><div className="container route-layout"><article className="route-content">
+ return <><PageHeader section={section} title={title} lead={lead} breadcrumbs={[section]}/><div className="container route-layout"><article className="route-content" data-page-kind={route.kind} data-route={route.path}>
   {i18n.language!=="en"&&<div className="translation-notice" role="note">{t("translationPending")}</div>}
   <GenericPage route={route} search={location.search} params={params}/>
   <p className="record-meta">Project record last reviewed: 30 December 2026. Official source publication dates are shown only when available from the source record.</p>

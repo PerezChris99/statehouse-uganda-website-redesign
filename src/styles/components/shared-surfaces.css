@@ -1,0 +1,91 @@
+@layer components {
+  /* Shared semantic surfaces keep the full experience coherent in both themes. */
+  .utility-bar,
+  .primary-navigation {
+    background: var(--sh-charcoal);
+    color: var(--sh-inverse);
+  }
+  .utility-bar p,
+  .utility-actions a,
+  .utility-actions select,
+  .primary-navigation-inner > a,
+  .navigation-trigger,
+  .navigation-search {
+    color: var(--sh-inverse);
+  }
+  .utility-actions option {
+    background: var(--sh-paper);
+    color: var(--sh-ink);
+  }
+  .primary-navigation-inner > a:hover,
+  .primary-navigation-inner > a.active,
+  .navigation-trigger:hover,
+  .navigation-trigger[aria-expanded="true"] {
+    background: color-mix(in srgb, var(--sh-inverse) 12%, transparent);
+  }
+  .button-primary,
+  .accessibility-launch {
+    background: var(--sh-accent-red);
+    color: var(--sh-on-lake);
+  }
+  .button-outline-light {
+    border-color: color-mix(in srgb, var(--sh-inverse) 60%, transparent);
+    color: var(--sh-inverse);
+  }
+  .site-footer {
+    background: var(--sh-footer);
+    color: var(--sh-inverse);
+  }
+  .site-footer h2,
+  .site-footer a {
+    color: var(--sh-inverse);
+  }
+  .site-footer p,
+  .footer-legal-inner {
+    color: var(--sh-inverse-muted);
+  }
+  .footer-legal {
+    border-top-color: color-mix(in srgb, var(--sh-inverse) 24%, transparent);
+  }
+  .footer-legal-inner nav a {
+    color: var(--sh-inverse);
+  }
+  .search-dialog input,
+  .collection-filters input,
+  .collection-filters select,
+  .preference-select select {
+    border-color: var(--sh-control-border);
+    background: var(--sh-control-bg);
+    color: var(--sh-ink);
+  }
+  .preference-row button,
+  .search-suggestions button {
+    border-radius: 6px;
+    background: var(--sh-control-bg);
+    color: var(--sh-ink);
+  }
+  .preference-reset {
+    min-height: 42px;
+    padding: .6rem .8rem;
+    border: 1px solid var(--sh-border);
+    border-radius: 6px;
+    background: var(--sh-paper-muted);
+    color: var(--sh-ink);
+    font-size: .8rem;
+    font-weight: 700;
+  }
+  .preference-select {
+    display: grid;
+    gap: .4rem;
+    color: var(--sh-ink);
+    font-size: .84rem;
+    font-weight: 650;
+  }
+  .preference-select select {
+    min-height: 42px;
+    width: 100%;
+    padding: .5rem .65rem;
+    border: 1px solid var(--sh-control-border);
+    border-radius: 6px;
+  }
+}
