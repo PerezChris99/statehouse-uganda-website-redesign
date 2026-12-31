@@ -91,19 +91,23 @@ export function HeroCrossfade({ slides = [] }) {
       aria-label="Ten photographs of Uganda"
     >
       <div className="hero-carousel-slides" aria-live="off">
-        {approvedSlides.map((slide, index) => (
+        {approvedSlides.map((slide, index) => {
+          const isNearby = index === activeIndex
+            || index === (activeIndex + 1) % REQUIRED_SLIDES
+            || index === (activeIndex - 1 + REQUIRED_SLIDES) % REQUIRED_SLIDES;
+          return (
           <figure
             className={`hero-carousel-slide ${index === activeIndex ? "is-active" : ""}`}
             key={slide.id}
             aria-hidden={index !== activeIndex}
           >
             <img
-              src={slide.url}
+              src={isNearby ? slide.url : undefined}
               alt={index === activeIndex ? slide.alt : ""}
               width={slide.width}
               height={slide.height}
-              loading={index === 0 ? "eager" : "lazy"}
-              fetchPriority={index === 0 ? "high" : "auto"}
+              loading={index === activeIndex ? "eager" : "lazy"}
+              fetchPriority={index === activeIndex ? "high" : "auto"}
               decoding="async"
             />
             <figcaption className="hero-slide-caption">
@@ -116,7 +120,8 @@ export function HeroCrossfade({ slides = [] }) {
               {slide.context && <small>{slide.context}</small>}
             </figcaption>
           </figure>
-        ))}
+          );
+        })}
       </div>
 
       <div className="hero-carousel-ui">
