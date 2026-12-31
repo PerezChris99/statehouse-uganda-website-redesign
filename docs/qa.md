@@ -1,80 +1,78 @@
 # QA and release readiness report
 
 - **Report date:** 31 December 2026
-- **Branch:** perez
-- **Current work:** source-based institutional restructuring, ten-image hero slideshow and light-theme visibility pass.
-- **Verified application commit:** 35fda71a65fca9adbba3d1d4a36c5c77bd262326
-- **Netlify preview:** ready — deploy ID 6b3604ecc83015edcaa58e83.
-- **Preview URL:** https://deploy-preview-12--statehouseug-concept.netlify.app
-- **Verification policy:** no check is marked passed unless there is recorded evidence. No CI workflow is used.
+- **Development branch:** `perez`
+- **Production branch:** `main` (left unchanged by this visual/security pass)
+- **Production baseline:** ready Netlify deploy from the previously merged information-architecture release.
+- **Current visual/security pass:** source changes committed on `perez`; deployment and browser verification pending.
+- **Verification policy:** no check is marked passed without a result tied to the exact commit. No CI workflow is used.
 
-## Current implementation
+## Changes in this pass
 
 | Area | Status | Evidence / limitation |
 |---|---|---|
-| Live State House source audit | Implemented in documentation | docs/source-audit-2026-12-31.md maps public-facing State House pages and identifies a source-site integrity concern. |
-| Primary navigation | Source updated | Six coherent destinations: Presidency, State House, Government, National Direction, Media Centre and Public Information. Previous concept URLs remain in route inventory. |
-| Institutional pages | Implemented in source; preview build ready | Dedicated summaries/hubs for the Presidency, State House, history, administration, Government, Cabinet, constitutional branches, national priorities, initiatives, Media Centre and public information. Pages carry source links. |
-| Source attribution | Source updated | Direct official page links and source panels added. Current/volatile details are labelled source-reported and require rechecking. |
-| State House administrative structure | Source updated | Published leadership positions and 15 source-listed unit names are organised in a page. Remits are summarised only where the official overview explains them. Sensitive operational detail is omitted. |
-| Cabinet information | Partial/source-linked | Current source page's published counts (32 Cabinet Ministers / 50 Ministers of State) are labelled as source-reported. The official roster remains linked at the publisher to avoid a stale cached roster. |
-| Media Centre | Source updated | Separate news, speeches, statements, releases, photo and video sections; PPU byline/date/source and rights requirements retained. The homepage links to selected recent PPU records rather than claiming a live feed. |
-| Ten-image hero slideshow | Implemented; preview build ready | Ten high-resolution Wikimedia Commons images with photographer/source/licence links, alternative text and dimensions. Automatic seven-second crossfade, manual controls, pause, reduced-motion and visibility handling. Only the active slide and adjacent slides are requested; inactive attribution links are removed from tab order. |
-| Photo rights record | Documentation updated | Ten source records and licences are recorded in docs/credits.md. The State House Nakasero photograph is explicitly third-party photography, not official PPU media or endorsement. The Parliament building photo was replaced with Lake Bunyonyi to avoid incidental national symbols in this independent concept. |
-| Light-only visibility system | Source updated; browser check pending | Whitesmoke/white reading surfaces, black typography, black utility/navigation/footer bands and yellow accents. A collision with the legacy hidden-carousel rule was corrected; browser rendering check remains outstanding. |
-| National Flag / Coat of Arms | Deliberately withheld | No use until the required authority and legal review are documented. |
-| Personal data and government transactions | Safeguard retained | No live citizen submissions, payments, appointments, booking, account or case-handling functions. Contact/protocol mock controls remain disabled. |
-| Source-site integrity issue | Documented | Unrelated injected external commercial links were observed on the original site's output and are excluded from the concept. See the source audit. |
+| Visual language | Implemented in source | Warm ivory, near-black, deep red and restrained yellow; editorial system-serif headings, system sans-serif body; simple borders and deliberate spacing. |
+| Decorative noise | Reduced | Removed repeated homepage content, icon-heavy cards, numeric treatment and decorative components that did not add information. No generic gradients, neon or glassmorphism added. |
+| Hero slideshow | Implemented in source | Exactly ten approved image records; seven-second rotation; pause/resume and direct selection. Previous/next arrows and the numeric slide count are removed. |
+| Hero parallax | Implemented as progressive enhancement | CSS scroll-driven image transform, feature-detected with `@supports`; no JavaScript scroll handler or scroll-jacking. Disabled for reduced-motion users. Unsupported browsers retain a static hero. |
+| Hero motion/accessibility | Source updated | Auto-advance stops for reduced motion, hidden tabs, off-screen hero, pointer hover and keyboard focus. Alt text, active-slide photo attribution and source/licence links are retained. |
+| Viewport composition | Implemented in source | Desktop hero and homepage panels use viewport-aware minimum heights and can grow when content requires it. Tablet/mobile sections use natural page flow rather than fixed-height clipping or nested scroll panels. |
+| Responsive layout | Source updated; visual checks pending | Breakpoints cover desktop, tablet and phone widths; grid layouts collapse; text can wrap; viewport-fit is enabled; page overflow is clipped at the root. Real device/browser verification remains required. |
+| Third-party fonts | Removed | Google Fonts preconnect and stylesheet removed. The site now uses system font stacks. |
+| Content Security Policy | Tightened in source | No `unsafe-inline`, no production localhost connection, no external script/style/font origin, and image requests are limited to the app plus the two documented Wikimedia hosts. |
+| Browser security headers | Tightened in source | MIME sniffing and framing protections, strict referrer policy, restrictive Permissions Policy, COOP, CORP, X-Permitted-Cross-Domain-Policies and DNS-prefetch controls. Netlify config retains HSTS. |
+| Dependency audit | Re-enabled in deploy configuration | The Netlify npm flags no longer disable audit. No current audit report has been inspected. |
+| Inline style bootstrap | Updated | Removed the root inline-style mutation so the strict `style-src 'self'` policy is compatible with display preferences. |
+| Security documentation | Added | `docs/security-posture.md` describes the controls and what remains to be verified. |
 
-## Netlify build evidence
+## Source-level checks performed
 
-Netlify deploy for application commit 35fda71a65fca9adbba3d1d4a36c5c77bd262326 reached state ready:
-- Deploy ID: 6b3604ecc83015edcaa58e83
-- 52 generated pages and 2 assets changed/uploaded
-- Five redirect rules and six header rules processed without errors
-- No Netlify Functions were deployed, as expected for the static frontend
+- Verified the updated slideshow source contains no previous/next controls and no numeric counter.
+- Verified the slideshow still requires exactly ten approved photographs.
+- Verified the shared component stylesheet has balanced opening and closing braces.
+- Verified the shared component stylesheet no longer contains the old Google Fonts host or an `unsafe-inline` policy reference.
+- Verified the preference bootstrap no longer writes `root.style.colorScheme` inline.
+- Verified `public/_headers` no longer allows inline scripts/styles or a localhost connection.
+- Verified `netlify.toml` no longer suppresses npm audit.
+- Updated a slideshow test to check ten images, source links, pause/direct-selection controls and absence of arrows/counter.
 
-This confirms the Vite build and prerender deployment step. It does not confirm interactive browser QA, remote image success, responsive overlap or production readiness.
-
-## Tests added or updated
-
-- tests/routes.test.js includes the new primary hubs.
-- tests/hero-crossfade.test.jsx checks ten approved slides, manual controls, active-slide keyboard focus, adjacent-slide loading and rejection of incomplete/unapproved slide sets.
-- tests/preferences.test.jsx continues to check the light-only display settings.
-- Tests have not yet been executed in this environment.
+These are source inspections, not a successful build or browser test.
 
 ## Not run / not verified
 
-| Check | Status | Reason |
-|---|---|---|
-| npm test / Vitest / RTL | Not run | No current test log. |
-| npm run lint / Stylelint | Not run | No current lint log. |
-| Playwright critical journeys | Not run | Must run against the ready preview. |
-| axe-core audits | Not run | Browser runtime audit not run. |
-| Manual keyboard and screen-reader review | Not run | Requires browser/assistive-technology review. |
-| 320px / tablet / desktop responsive review | Not run | Source CSS is updated; actual rendered overlap checks remain required. |
-| Carousel timing and reduced-motion behaviour | Not run | Source logic and unit tests are added; browser timing and screen-reader behaviour still require testing. |
-| Remote image loading / CSP | Not run | Image sources and CSP are source-checked; live requests and image rendering remain pending. |
-| Lighthouse / LCP / CLS / INP | Not run | Requires a stable preview and browser audit. |
-| Manual refresh of every generated route | Not run | Netlify generated the pages; manual deep-link refresh still needs testing. |
-| Actual HTTP response-header inspection / rollback | Not run | Netlify processed header rules; manual response and rollback checks remain required. |
-| Legacy URL redirects | Blocked | Complete live WordPress URL export is not available. |
-| Complete Cabinet data synchronisation | Not implemented | Current State House page is linked; no independently maintained live roster sync. |
-| Complete official biographies / past-president archive | Partial/source-linked | Source pages are linked; current and historical records need review and dates before local publication. |
-| Official identity marks, portraits and event photography | Blocked | Written State House/PPU permissions and exact official files not supplied. |
-| National Flag and Coat of Arms display | Blocked | Ministerial authority and legal review remain required for this professional concept. |
-| Human-reviewed Luganda / Kiswahili pages | Not run | UI labels exist; full-page translations and native-language review are incomplete. |
+| Check | Status |
+|---|---|
+| Netlify build for this visual/security revision | Pending |
+| Vitest / React Testing Library | Not run |
+| ESLint | Not run |
+| Stylelint | Not run |
+| Playwright desktop, tablet and mobile journeys | Not run |
+| 280px / 320px / 375px / 768px / 1024px / 1440px visual overflow checks | Not run |
+| Lighthouse performance, accessibility, best practices and SEO | Not run |
+| axe-core | Not run |
+| Keyboard and screen-reader review | Not run |
+| Real reduced-motion and scroll-parallax browser behaviour | Not run |
+| Actual CSP console and report verification | Not run |
+| Response-header inspection on all generated routes | Not run |
+| Dependency audit results | Not run |
+| Secret scanning of built assets and source maps | Not run |
+| Penetration test | Not run |
 
 ## Release gates
 
-Do not label this concept production-ready or officially approved.
+1. Build the current branch and fix all build or dependency-audit failures.
+2. Run Vitest, ESLint and Stylelint; resolve failures rather than suppressing them.
+3. Run Playwright at representative short/tall phone, tablet, laptop and wide-desktop viewports. Check wrapping, header collapse, no horizontal overflow, image captions and controls.
+4. Run axe-core and manually inspect keyboard order, contrast, focus, screen-reader output and reduced-motion behaviour.
+5. Inspect real network responses and CSP console errors. Verify headers on the homepage, generated pages, 404s and redirects.
+6. Review npm audit output and update vulnerable dependencies safely.
+7. Scan public assets, built output and source maps for secrets and development endpoints.
+8. Run Lighthouse and investigate LCP, CLS, INP, image payloads and unused JS/CSS.
+9. Obtain image, content and legal approvals before any official brand marks, State House identity or PPU media are added.
+10. Keep the independent-concept notice and noindex policy until approvals and release checks are complete.
 
-1. Run Vitest, lint, Playwright and axe-core against the ready preview.
-2. Inspect all ten images in desktop, tablet and mobile hero layouts; validate external requests, captions, crops and source/licence links.
-3. Manually check route refreshes, keyboard menus, slideshow controls, reduced motion, cookie consent and accessibility panel.
-4. Obtain a complete legacy URL export and test necessary 301 redirects.
-5. Obtain content-owner sign-off on official biographies, appointments, Cabinet, plans and all time-sensitive information.
-6. Obtain image/identity permissions and any required legal authority before official symbols, portraits or PPU media are used.
-7. Complete human-reviewed Luganda and Kiswahili content.
-8. Complete privacy, legal, WCAG 2.2 AA / NITA-U and Lighthouse reviews.
-9. Keep noindex and the independent-concept notice until approvals are documented.
+## Security limits
+
+No static site or security-header configuration can be guaranteed safe from every known or future attack. These changes reduce the static frontend's exposed surface and provide defence in depth. They are not a penetration test, formal certification or a substitute for secure hosting, dependency maintenance and incident response.
+
+If the project gains authentication, uploads, citizen forms, payments, APIs or other write-capable backend features, a separate threat model and server-side security review are mandatory.
