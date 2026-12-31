@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { usePrefs } from "../../store.js";
 
 const HERO_INTERVAL = 5000;
-const REQUIRED_SLIDES = 10;
+const REQUIRED_SLIDES = 7;
 const STORAGE_KEY = "statehouse-hero-cycle-anchor-v1";
 
 function readCycleAnchor() {
@@ -72,7 +72,7 @@ export function HeroCrossfade({ slides = [] }) {
       data-active-index={activeIndex}
       role="region"
       aria-roledescription="carousel"
-      aria-label="Photographs of Uganda"
+      aria-label="State House and presidential activities"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       onFocusCapture={() => setFocused(true)}
@@ -101,12 +101,6 @@ export function HeroCrossfade({ slides = [] }) {
         <strong>{current.caption}</strong>
         <span>Photograph: {current.credit} · <a href={current.sourceUrl} target="_blank" rel="noopener noreferrer">Source</a> · <a href={current.licenseUrl} target="_blank" rel="noopener noreferrer">{current.license}</a></span>
         {current.context && <small>{current.context}</small>}
-      </div>
-      <div className="hero-carousel-ui" aria-label="Slideshow position">
-        <span className="hero-slide-count" aria-live="off">{String(activeIndex + 1).padStart(2, "0")} <span aria-hidden="true">/</span> 10</span>
-        <div className="hero-carousel-dots" aria-hidden="true">
-          {approvedSlides.map((slide, index) => <span key={slide.id} className={index === activeIndex ? "is-active" : ""} />)}
-        </div>
       </div>
     </div>
   );
