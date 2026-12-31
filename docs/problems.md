@@ -114,3 +114,11 @@ Findings are kept open until the fix is in the branch and the required re-audit 
 - **Root cause:** The previous flush-to-edge CSS override changed `.mobile-tabbar` from `position: fixed` to `position: relative`. That removed viewport anchoring and caused the dock to flow inside its fixed wrapper instead of staying at the bottom edge. The navigation was also rendered inside the sticky, blurred site header, which made viewport positioning more fragile across mobile browsers. Separately, the existing mobile image rules explicitly removed image transforms and animations, so the hero parallax was not available on touch-sized viewports.
 - **Fix:** Restored the dock as a fixed, full-width bottom bar with safe-area padding inside the bar, retained page clearance beneath content, and moved the mobile navigation into a portal attached to `document.body` so it is not constrained by the header's stacking/containing context. Added scroll-linked image translation on mobile using requestAnimationFrame, bounded to a small offset and disabled when the global motion pause or OS reduced-motion preference is active.
 - **Re-audit:** Source-level structure and CSS selector precedence reviewed. Netlify preview build, iOS Safari/Android Chrome viewport checks, touch interaction, and reduced-motion validation remain required before marking device verification complete.
+
+
+## APP-019 — Desktop homepage hero parallax was not active
+
+- **Priority:** P2
+- **Root cause:** The scroll-linked implementation was gated to viewports at or below 900px and wrote a mobile-only CSS variable. Desktop hero images had only a slow zoom on slide activation; they did not respond to page scrolling. The existing CSS scroll-timeline rules target editorial image classes, not the homepage carousel image class.
+- **Fix:** Generalized the requestAnimationFrame scroll handler to all viewport widths. Desktop uses an 88px displacement cap and slightly higher sensitivity; mobile retains its 54px cap. Both use the same hero parallax variable and an oversized image crop to avoid exposing edges. Global motion pause and OS reduced-motion remain respected.
+- **Re-audit:** Added a regression test for desktop scroll updates and displacement bounds. Build/automated test execution and visual checks at desktop sizes remain required before closing.
