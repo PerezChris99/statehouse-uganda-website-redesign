@@ -99,7 +99,8 @@ Official source records remain with their publishers. The concept links outward 
 | Official State House identity | Blocked on approval and exact official files |
 | National Flag / Coat of Arms | Withheld pending legal authority and review |
 | Luganda / Kiswahili | UI labels exist; full-page translations need human review |
-| Build, tests, lint and browser QA | Pending for current branch head |
+| Vite build / prerender | Netlify preview ready for current branch head; browser checks remain pending |
+| Tests, lint and browser QA | Not yet run for current branch head |
 
 The code has not been declared production-ready. See [QA report](docs/qa.md), [problems](docs/problems.md) and [backlog](docs/backlog.md).
 
