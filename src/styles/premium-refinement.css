@@ -803,3 +803,37 @@
     .site-footer .footer-legal-inner { display: grid; }
   }
 }
+
+
+/* Header colour lock: one uninterrupted solid institutional blue surface. */
+@layer components {
+  .site-header,
+  .site-header .masthead,
+  .site-header .primary-navigation,
+  .site-header .primary-navigation-inner {
+    background: #102b3e !important;
+    background-color: #102b3e !important;
+    background-image: none !important;
+    border-top-color: transparent !important;
+  }
+  .site-header {
+    border-bottom: 1px solid rgb(255 255 255 / 12%) !important;
+    box-shadow: 0 8px 24px rgb(6 24 37 / 13%) !important;
+  }
+  .site-header .masthead {
+    box-shadow: none !important;
+  }
+  .site-header .primary-navigation {
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+  .site-header::before,
+  .site-header::after,
+  .site-header .masthead::before,
+  .site-header .masthead::after,
+  .site-header .primary-navigation::before,
+  .site-header .primary-navigation::after {
+    content: none !important;
+    background: none !important;
+  }
+}
