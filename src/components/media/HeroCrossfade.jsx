@@ -36,12 +36,69 @@ export function HeroCrossfade({ slides = [] }) {
   const [focused, setFocused] = useState(false);
   const [pageVisible, setPageVisible] = useState(true);
   const [reducedMotion, setReducedMotion] = useState(true);
+  const carouselRef = useRef(null);
   const activeIndexRef = useRef(0);
   const loadedIndexesRef = useRef(new Set());
   const failedIndexesRef = useRef(new Set());
   const preloadPromisesRef = useRef(new Map());
   const pendingTargetRef = useRef(null);
+
   const pauseMotion = usePrefs((state) => state.pauseMotion);
+
+  // A small scroll-linked translation gives touch devices the same restrained
+  // depth effect as desktop without relying on background-attachment: fixed.
+  useEffect(() => {
+    if (slideCount === 0 || pauseMotion) return undefined;
+
+    const mobileQuery = window.matchMedia("(max-width: 900px)");
+    const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let frame = 0;
+
+    const clearParallax = () => {
+      carouselRef.current?.querySelectorAll(".hero-slide-image").forEach((image) => {
+        image.style.removeProperty("--mobile-parallax-y");
+      });
+    };
+
+    const update = () => {
+      if (!mobileQuery.matches || reducedMotionQuery.matches || document.visibilityState !== "visible") {
+        clearParallax();
+        return;
+      }
+      if (frame) return;
+
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        const carousel = carouselRef.current;
+        if (!carousel) return;
+        const bounds = carousel.getBoundingClientRect();
+        const viewportCenter = window.innerHeight / 2;
+        const carouselCenter = bounds.top + bounds.height / 2;
+        const displacement = Math.max(-54, Math.min(54, (viewportCenter - carouselCenter) * 0.13));
+
+        carousel.querySelectorAll(".hero-slide-image").forEach((image) => {
+          image.style.setProperty("--mobile-parallax-y", displacement.toFixed(2) + "px");
+        });
+      });
+    };
+
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    document.addEventListener("visibilitychange", update);
+    mobileQuery.addEventListener?.("change", update);
+    reducedMotionQuery.addEventListener?.("change", update);
+
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+      document.removeEventListener("visibilitychange", update);
+      mobileQuery.removeEventListener?.("change", update);
+      reducedMotionQuery.removeEventListener?.("change", update);
+      if (frame) window.cancelAnimationFrame(frame);
+      clearParallax();
+    };
+  }, [pauseMotion, slideCount]);
 
   const markLoaded = useCallback((index) => {
     loadedIndexesRef.current.add(index);
@@ -175,6 +232,7 @@ export function HeroCrossfade({ slides = [] }) {
 
   return (
     <div
+      ref={carouselRef}
       className="hero-carousel"
       data-hero-crossfade
       data-active-index={activeIndex}
