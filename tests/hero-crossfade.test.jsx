@@ -1,0 +1,57 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { HeroCrossfade } from "../src/components/media/HeroCrossfade.jsx";
+
+const slides = Array.from({ length: 10 }, (_, index) => ({
+  id: `slide-${index + 1}`,
+  url: `https://images.example.test/uganda-${index + 1}.jpg`,
+  alt: `Uganda landscape ${index + 1}`,
+  caption: `Uganda scene ${index + 1}`,
+  credit: `Photographer ${index + 1}`,
+  sourceUrl: `https://commons.wikimedia.org/wiki/File:Uganda_${index + 1}.jpg`,
+  license: "CC BY-SA 4.0",
+  licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+  width: 1600,
+  height: 900,
+  rightsStatus: "approved"
+}));
+
+afterEach(() => {
+  cleanup();
+  vi.restoreAllMocks();
+});
+
+describe("ten-image hero slideshow", () => {
+  it("renders ten approved slides and exposes manual controls", () => {
+    Object.defineProperty(window, "matchMedia", {
+      configurable: true,
+      value: vi.fn().mockImplementation(() => ({
+        matches: true,
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn()
+      }))
+    });
+
+    render(<HeroCrossfade slides={slides} />);
+
+    expect(screen.getByRole("region", { name: "Ten photographs of Uganda" })).toBeInTheDocument();
+    expect(screen.getAllByRole("button", { name: /^Show slide / })).toHaveLength(10);
+    expect(screen.getByText("01 / 10")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Next image" }));
+
+    expect(screen.getByText("02 / 10")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Show slide 2: Uganda scene 2" })).toHaveAttribute("aria-current", "true");
+  });
+
+  it("does not render an incomplete or unapproved slideshow", () => {
+    const incomplete = slides.slice(0, 9);
+    const unapproved = slides.map((slide, index) => index === 4 ? { ...slide, rightsStatus: "pending" } : slide);
+
+    const { rerender, container } = render(<HeroCrossfade slides={incomplete} />);
+    expect(container.querySelector("[data-hero-crossfade]")).toBeNull();
+
+    rerender(<HeroCrossfade slides={unapproved} />);
+    expect(container.querySelector("[data-hero-crossfade]")).toBeNull();
+  });
+});
