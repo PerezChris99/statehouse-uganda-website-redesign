@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { cleanup, render, screen } from "@testing-library/react";
+import { act, cleanup, render, screen } from "@testing-library/react";
 import { HeroCrossfade } from "../src/components/media/HeroCrossfade.jsx";
 import { usePrefs } from "../src/store.js";
 
@@ -60,10 +60,30 @@ describe("ten-image hero slideshow", () => {
     expect(container.querySelector(".hero-carousel")).toHaveAttribute("data-active-index", "0");
   });
 
+  it("crossfades automatically when motion is allowed", () => {
+    allowMotion();
+    vi.useFakeTimers();
+    Object.defineProperty(document, "visibilityState", { configurable: true, value: "visible" });
+    const { container } = render(<HeroCrossfade slides={slides} />);
+
+    act(() => {
+      vi.advanceTimersByTime(7000);
+    });
+
+    expect(container.querySelector(".hero-carousel")).toHaveAttribute("data-active-index", "1");
+  });
+
   it("keeps the image sequence paused when the global motion preference is enabled", () => {
     allowMotion();
+    vi.useFakeTimers();
     usePrefs.setState({ pauseMotion: true });
+    Object.defineProperty(document, "visibilityState", { configurable: true, value: "visible" });
     const { container } = render(<HeroCrossfade slides={slides} />);
+
+    act(() => {
+      vi.advanceTimersByTime(14000);
+    });
+
     expect(container.querySelector(".hero-carousel")).toHaveAttribute("data-active-index", "0");
   });
 
