@@ -31,7 +31,7 @@ export const pageHeroPhotos = {
     licenseUrl: ccBySa4
   },
   coffeeFarmers: {
-    url: "https://upload.wikimedia.org/wikipedia/commons/e/ee/Coffee_Farmers.jpg",
+    url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Coffee_Farmers.jpg/1280px-Coffee_Farmers.jpg",
     alt: "Ugandan coffee farmers harvesting their crop",
     caption: "Coffee farmers in Uganda",
     credit: "Yesua Aliki Uriah",
