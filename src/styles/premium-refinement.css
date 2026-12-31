@@ -656,6 +656,7 @@
     box-shadow: 0 24px 72px rgb(5 17 27 / 22%), inset 0 1px 0 rgb(255 255 255 / 82%);
     -webkit-backdrop-filter: blur(24px) saturate(145%);
     backdrop-filter: blur(24px) saturate(145%);
+    animation: search-dialog-settle .2s cubic-bezier(.2, .75, .2, 1) both;
   }
   .search-overlay[data-search-overlay] .search-dialog h2 { margin: .4rem 0 1rem; color: #102b3e; font-size: clamp(1.5rem, 3vw, 2rem); }
   .search-overlay[data-search-overlay] .search-dialog > p { color: #425561; font-size: .82rem; line-height: 1.55; }
@@ -701,6 +702,13 @@
   }
   .search-overlay[data-search-overlay] .search-suggestions button:hover { background: #e9eff1; }
   @keyframes search-overlay-enter { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes search-dialog-settle {
+    from { opacity: 0; transform: translateY(8px) scale(.99); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .search-overlay[data-search-overlay], .search-overlay[data-search-overlay] .search-dialog { animation: none !important; }
+  }
   @media (max-width: 480px) {
     .search-overlay[data-search-overlay] { place-items: center; padding: .75rem; }
     .search-overlay[data-search-overlay] .search-dialog { padding: 1.1rem; border-radius: 14px; }
