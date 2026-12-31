@@ -234,3 +234,13 @@ Verification remains: Vitest, ESLint, Stylelint, Playwright, axe, Lighthouse and
 - Standardized the footer heading box height, bottom alignment, padding and divider width across all five footer information columns. The divider rules now sit on the same horizontal baseline, with all columns aligned from the same grid start.
 - Applied the same heading alignment rules at tablet and mobile breakpoints.
 - Source-level CSS changes recorded. Screenshot/computed-layout inspection and mobile viewport verification remain outstanding until a browser preview is reviewed.
+
+## Homepage hero image recovery — 31 December 2026
+
+- Reviewed production Netlify edge request logs for the homepage `/.netlify/images` requests; all seven slideshow image transforms were returning HTTP 400.
+- Checked the linked Wikimedia Commons file pages: the available large thumbnail for these images is 1280px, whereas the application requested 1600px variants.
+- Replaced all seven source URLs with 1280px thumbnails, corrected intrinsic image dimensions and normalized the thumbnail host.
+- Changed the initial HTML preload to point directly at the valid first thumbnail.
+- Removed the exact-seven render gate. If a slide is removed or loses approval metadata, the remaining approved images still render.
+- Added regression tests for all seven asset paths and partial approved slide sets.
+- Build, unit-test and post-deploy image response verification are required before closing this issue. No browser screenshot or device-level visual result is claimed.

@@ -99,3 +99,10 @@ Findings are kept open until the fix is in the branch and the required re-audit 
 - **Root cause:** Most route content used static presentation with few purposeful transitions.
 - **Fix:** Add progressive IntersectionObserver reveals, staged homepage hero text entrance, dropdown/More-sheet settling, and restrained hover elevation on cards and featured links. Respect the OS reduced-motion setting and global motion pause.
 - **Re-audit:** Source and CSS reduced-motion guards are present; keyboard navigation, screen reader, reduced-motion and device visual review remain open.
+
+## APP-017 — Homepage slideshow images disappeared after the image-delivery change
+
+- **Priority:** P1
+- **Root cause:** The seven hero records requested Wikimedia `1600px-…` thumbnail paths. Current Commons file pages list 1280px as the available large thumbnail for these images; the 1600px variants were unavailable. Live Netlify edge logs showed the corresponding `/.netlify/images` requests returning HTTP 400. The one-time direct-source fallback reused the same unavailable thumbnail URL, so it could not recover the photograph. In addition, the carousel returned `null` unless exactly seven slides passed validation, allowing one missing or unapproved record to hide the entire slideshow.
+- **Fix:** Updated all seven image URLs to Commons 1280px thumbnail paths, moved the three `upload.wikimedia.org` thumbnail hosts to the current `thumb.wikimedia.org` thumbnail host, corrected the width/height metadata, and changed the HTML preload to the valid first thumbnail. Removed the exact-seven render requirement so all remaining approved slides can still render and cycle.
+- **Re-audit:** Production edge logs confirmed the 400 responses before the correction. Regression tests now cover the 1280px URLs and partial approved slide sets. A fresh deploy and post-deploy CDN response check are still required; browser screenshot and mobile visual inspection remain outstanding.
