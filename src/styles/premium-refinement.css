@@ -252,3 +252,295 @@
     .site-header *, .site-footer *, .page-header *, .mandate-band *, .home-direction * { color: CanvasText !important; }
   }
 }
+
+
+/* Requested visual corrections: legible blue navigation, optical hero lens and compact footer. */
+@layer components {
+  .site-header {
+    background: linear-gradient(108deg, #1767a6 0%, #155b96 48%, #174d7b 100%);
+    border-bottom-color: rgb(255 255 255 / 22%);
+    box-shadow: 0 8px 28px rgb(10 49 87 / 20%);
+  }
+  .wordmark-kicker { color: #eaf4ff !important; }
+  .wordmark-title { color: #fff !important; }
+  .wordmark-subtitle, .masthead-concept-label { color: rgb(255 255 255 / 88%) !important; }
+  .masthead-concept-label > span { color: #ffe5a2 !important; }
+  .masthead-language select, .masthead-phone, .masthead-contact { color: #fff !important; }
+  .primary-navigation-inner > a,
+  .navigation-trigger,
+  .navigation-search { color: #fff !important; text-shadow: 0 1px 1px rgb(0 30 65 / 18%); }
+  .primary-navigation-inner > a:hover,
+  .navigation-trigger:hover,
+  .navigation-search:hover,
+  .primary-navigation-inner > a.active,
+  .navigation-trigger[aria-expanded="true"] {
+    color: #fff !important;
+    background: rgb(255 255 255 / 16%);
+  }
+  .navigation-trigger svg { color: #ffe5a2 !important; }
+  .mega-menu { background: #103e69; border-color: rgb(255 255 255 / 25%); }
+  .mega-menu-links a { color: #f5f9ff; }
+  .mega-menu-links a:hover, .mega-menu-heading > a { color: #ffe5a2; }
+  .primary-navigation-inner :focus-visible,
+  .masthead :focus-visible { outline: 2px solid #ffe5a2; outline-offset: 3px; }
+
+  /* A soft lens, not a hard-edged content card. CTA treatments are intentionally untouched. */
+  .home-hero-content {
+    position: relative;
+    isolation: isolate;
+    background: transparent !important;
+  }
+  .home-hero-content::before {
+    position: absolute;
+    z-index: -1;
+    content: "";
+    inset: 3.5% -2.5% 5%;
+    border: 1px solid rgb(255 255 255 / 13%);
+    border-radius: 42px;
+    background:
+      radial-gradient(ellipse at 24% 20%, rgb(255 255 255 / 15%), transparent 52%),
+      linear-gradient(118deg, rgb(9 35 57 / 43%), rgb(13 53 76 / 25%) 58%, rgb(255 255 255 / 7%));
+    box-shadow: 0 22px 70px rgb(3 20 35 / 12%), inset 0 1px 0 rgb(255 255 255 / 12%);
+    -webkit-backdrop-filter: blur(13px) saturate(125%);
+    backdrop-filter: blur(13px) saturate(125%);
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 56%, rgb(0 0 0 / 82%) 76%, transparent 100%);
+    mask-image: radial-gradient(ellipse at center, #000 56%, rgb(0 0 0 / 82%) 76%, transparent 100%);
+    pointer-events: none;
+  }
+  .hero-carousel-ui { display: flex; align-items: center; justify-content: flex-end; gap: .75rem; }
+  .hero-slide-count { color: rgb(255 255 255 / 82%); font-size: .72rem; letter-spacing: .12em; }
+  .hero-carousel-dots { display: flex; align-items: center; gap: 5px; }
+  .hero-carousel-dots > span { display: block; width: 5px; height: 5px; border-radius: 50%; background: rgb(255 255 255 / 38%); }
+  .hero-carousel-dots > span.is-active { width: 20px; border-radius: 5px; background: #f0d28b; }
+
+  /* Single-line institutional footer on wide screens; intentional wrapping on small screens. */
+  .site-footer { background: linear-gradient(105deg, #0b2941, #12486b 62%, #153d54); }
+  .site-footer .footer-grid {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .65rem 1.6rem;
+    padding-block: 1.15rem;
+  }
+  .site-footer .footer-intro { flex: 0 1 260px; min-width: 210px; }
+  .site-footer .footer-intro h2 { margin: .12rem 0; font-size: 1.45rem; }
+  .site-footer .footer-intro p { max-width: 34ch; margin: 0; font-size: .68rem; line-height: 1.4; }
+  .site-footer .footer-kicker { font-size: .55rem; letter-spacing: .1em; }
+  .site-footer .footer-column { display: flex; align-items: center; flex: 1 1 auto; flex-wrap: wrap; gap: .3rem .85rem; min-width: 0; }
+  .site-footer .footer-column h3 { width: 100%; margin: 0; padding: 0; border: 0; font-size: .6rem; color: #e7ca83; }
+  .site-footer .footer-column a { display: inline-flex; width: auto; padding: .08rem 0; font-size: .68rem; line-height: 1.35; }
+  .site-footer .footer-contact { flex: 1.35 1 260px; gap: .25rem .75rem; }
+  .site-footer .footer-contact p { display: inline; margin: 0; font-size: .66rem; line-height: 1.4; }
+  .site-footer .footer-contact .social-heading { margin-top: .3rem; }
+  .site-footer .footer-legal-inner {
+    display: flex;
+    min-height: 42px;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .35rem 1rem;
+    padding-block: .45rem;
+  }
+  .site-footer .footer-legal-inner > span,
+  .site-footer .footer-legal nav a,
+  .site-footer .footer-designed-by { font-size: .66rem; }
+  .site-footer .footer-designed-by { margin-left: auto; }
+  @media (min-width: 901px) {
+    .site-footer .footer-grid { flex-wrap: nowrap; }
+    .site-footer .footer-intro { flex: 0 1 225px; }
+    .site-footer .footer-column { flex: 1 1 0; }
+    .site-footer .footer-contact { flex: 1.25 1 0; }
+  }
+  @media (max-width: 900px) {
+    .site-footer .footer-grid { display: flex; align-items: flex-start; }
+    .site-footer .footer-intro { flex: 1 1 100%; }
+    .site-footer .footer-column { flex: 1 1 220px; }
+    .site-footer .footer-contact { flex-basis: 100%; }
+    .site-footer .footer-designed-by { margin-left: auto; }
+  }
+  @media (max-width: 620px) {
+    .home-hero-content::before { inset: 1% -1% 4%; border-radius: 28px; }
+    .site-footer .footer-grid { gap: 1rem; padding-block: 1.4rem; }
+    .site-footer .footer-column { flex-basis: 100%; }
+    .site-footer .footer-legal-inner { display: flex; }
+    .site-footer .footer-designed-by { margin-left: 0; }
+  }
+
+  /* Bespoke route compositions: distinct visual identities using verified page content only. */
+  .route-content[data-route="/the-presidency"] .page-intro,
+  .route-content[data-route="/the-state-house"] .page-intro,
+  .route-content[data-route="/the-government"] .page-intro,
+  .route-content[data-route="/public-information"] .page-intro {
+    max-width: none;
+    border: 0;
+    border-top: 2px solid #c7a75e;
+    background: linear-gradient(115deg, #fffefa 0%, #eef3f1 100%);
+    box-shadow: 0 18px 42px rgb(16 38 56 / 6%);
+  }
+  .route-content[data-route="/the-presidency"] .institution-card-grid,
+  .route-content[data-route="/the-state-house"] .institution-card-grid,
+  .route-content[data-route="/the-government"] .institution-card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .route-content[data-route="/the-presidency"] .institution-card,
+  .route-content[data-route="/the-government"] .institution-card { border-top: 3px solid #2874a8; }
+  .route-content[data-route="/the-state-house"] .institution-card { border-top: 3px solid #b69a5c; }
+  .route-content[data-route="/the-state-house/history"] .history-explorer,
+  .route-content[data-route="/the-state-house/history"] .history-timeline { border-left: 2px solid #b69a5c; }
+  .route-content[data-route="/the-state-house/administration"] .institution-card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .route-content[data-route="/the-president"] .profile-summary,
+  .route-content[data-route="/the-first-lady"] .profile-summary,
+  .route-content[data-route="/the-vice-president"] .profile-summary,
+  .route-content[data-route="/the-government/prime-minister"] .profile-summary {
+    max-width: 920px; margin-inline: auto; padding: clamp(1.5rem, 4vw, 3rem);
+    border-top: 3px solid #c7a75e; background: #fffefa;
+    box-shadow: 0 18px 48px rgb(16 38 56 / 7%);
+  }
+  .route-content[data-route="/the-government/institutional-atlas"] .atlas-layout,
+  .route-content[data-route="/the-government/institutional-atlas"] .institutional-atlas { border-top: 3px solid #2674a8; }
+  .route-content[data-route="/the-government/cabinet"] .record-list,
+  .route-content[data-route="/the-government/assented-bills"] .record-list,
+  .route-content[data-route="/presidential-initiatives"] .record-list,
+  .route-content[data-route="/national-priorities"] .record-list {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem;
+  }
+  .route-content[data-route="/the-government/cabinet"] .record-card,
+  .route-content[data-route="/the-government/assented-bills"] .record-card { border-left: 3px solid #2674a8; }
+  .route-content[data-route="/presidential-initiatives"] .record-card { border-left: 3px solid #b69a5c; }
+  .route-content[data-route="/national-priorities"] .record-card { border-left: 3px solid #477d6e; }
+  .route-content[data-route^="/media-centre"] .page-intro { border-left-color: #377e9e; background: linear-gradient(115deg, #edf4f6, #fffefa); }
+  .route-content[data-route^="/media-centre"] .media-category-links { display: flex; flex-wrap: wrap; gap: .55rem; margin-block: 1.5rem; }
+  .route-content[data-route^="/media-centre"] .media-category-links a { padding: .65rem .9rem; border: 1px solid rgb(39 103 139 / 22%); background: #fffefa; color: #174e70; font-size: .82rem; text-decoration: none; }
+  .route-content[data-route^="/media-centre"] .media-requirements { margin-top: 2.5rem; padding: 1.4rem; border-left: 3px solid #377e9e; background: #edf4f6; }
+  .route-content[data-route="/public-information/documents"] .document-reference-card,
+  .route-content[data-route="/client-charter"] .document-reference-card,
+  .route-content[data-route="/service-delivery-standards"] .document-reference-card,
+  .route-content[data-route="/strategic-development-plan"] .document-reference-card {
+    border-top: 3px solid #b69a5c; padding: clamp(1.4rem, 3vw, 2.3rem);
+  }
+  .route-content[data-route="/contact-us"] .facts-list,
+  .route-content[data-route="/contact-us/protocol"] .facts-list { padding: 1.2rem; background: #fffefa; }
+  .route-content[data-route="/contact-us"] .content-section:first-of-type,
+  .route-content[data-route="/contact-us/protocol"] .content-section:first-of-type { padding: 1.3rem; background: linear-gradient(120deg, #fffefa, #edf3f4); }
+  .route-content[data-route="/state-house-anti-corruption-unit"] .safety-callout { padding: 2rem; border-left-width: 4px; background: linear-gradient(120deg, #fffefa, #f1eee5); }
+  .route-content[data-route="/faqs"] .faq-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+  .route-content[data-route="/faqs"] .faq-list details { padding: 1.1rem 1.2rem; border: 1px solid rgb(16 38 56 / 13%); border-top: 2px solid #c7a75e; background: #fffefa; }
+  .route-content[data-route="/sitemap"] .sitemap-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; }
+  .route-content[data-route="/sitemap"] .sitemap-grid > section { padding: 1.2rem; border-top: 3px solid #2674a8; background: #fffefa; }
+  .route-content[data-route^="/legal/"] .legal-toc { padding: 1.2rem 1.4rem; border-left: 3px solid #2674a8; background: #fffefa; }
+  .route-content[data-route^="/legal/"] .content-section { max-width: 78ch; }
+  @media (max-width: 760px) {
+    .route-content[data-route="/the-presidency"] .institution-card-grid,
+    .route-content[data-route="/the-state-house"] .institution-card-grid,
+    .route-content[data-route="/the-state-house/administration"] .institution-card-grid,
+    .route-content[data-route="/the-government/cabinet"] .record-list,
+    .route-content[data-route="/the-government/assented-bills"] .record-list,
+    .route-content[data-route="/presidential-initiatives"] .record-list,
+    .route-content[data-route="/national-priorities"] .record-list,
+    .route-content[data-route="/faqs"] .faq-list,
+    .route-content[data-route="/sitemap"] .sitemap-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+}
+
+
+/* Route-specific editorial finishes for the remaining institutional subpages. */
+@layer components {
+  .route-content[data-route="/about-uganda"] .institutional-list,
+  .route-content[data-route="/the-state-house/past-presidents"] .institutional-list,
+  .route-content[data-route="/the-government/constitution"] .constitutional-reference-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .route-content[data-route="/about-uganda"] .institutional-list > *,
+  .route-content[data-route="/the-state-house/past-presidents"] .institutional-list > *,
+  .route-content[data-route="/the-government/constitution"] .constitutional-reference-grid > * {
+    min-width: 0;
+    padding: clamp(1rem, 2vw, 1.5rem);
+    border: 1px solid rgb(16 38 56 / 13%);
+    border-top: 3px solid #2874a8;
+    background: #fffefa;
+    box-shadow: 0 12px 30px rgb(16 38 56 / 4%);
+  }
+  .route-content[data-route="/the-state-house/overview"] .institutional-quote,
+  .route-content[data-route="/the-state-house/overview"] blockquote {
+    margin: 1.2rem 0;
+    padding: clamp(1.3rem, 3vw, 2.2rem);
+    border-left: 4px solid #c7a75e;
+    background: linear-gradient(115deg, #fffefa, #edf2ef);
+    color: #173b50;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.25rem, 2.2vw, 1.8rem);
+    line-height: 1.55;
+  }
+  .route-content[data-route="/the-state-house/overview"] .content-section {
+    padding: clamp(1rem, 2vw, 1.6rem);
+    border: 1px solid rgb(16 38 56 / 10%);
+    background: rgb(255 254 250 / 72%);
+  }
+  .route-content[data-route="/the-state-house/history"] .history-explorer,
+  .route-content[data-route="/the-state-house/history"] .history-timeline {
+    padding: 1rem;
+    border: 1px solid rgb(16 38 56 / 12%);
+    background: #fffefa;
+  }
+  .route-content[data-route="/the-government/executive"] .institutional-list,
+  .route-content[data-route="/the-government/judiciary"] .institutional-list,
+  .route-content[data-route="/the-government/legislature"] .institutional-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .9rem;
+  }
+  .route-content[data-route="/the-government/executive"] .institutional-list > *,
+  .route-content[data-route="/the-government/judiciary"] .institutional-list > *,
+  .route-content[data-route="/the-government/legislature"] .institutional-list > * {
+    padding: 1.2rem;
+    border-left: 3px solid #2874a8;
+    background: #fffefa;
+  }
+  .route-content[data-route="/the-government/prime-minister"] .official-source-panel,
+  .route-content[data-route="/the-president"] .official-source-panel,
+  .route-content[data-route="/the-vice-president"] .official-source-panel,
+  .route-content[data-route="/the-first-lady"] .official-source-panel {
+    margin-top: 2rem;
+    padding: 1.3rem 1.5rem;
+    border-top: 2px solid #c7a75e;
+    background: #edf3f5;
+  }
+  .route-content[data-route="/public-information/documents"] .document-reference-card,
+  .route-content[data-route="/client-charter"] .document-reference-card,
+  .route-content[data-route="/service-delivery-standards"] .document-reference-card,
+  .route-content[data-route="/strategic-development-plan"] .document-reference-card {
+    border: 1px solid rgb(16 38 56 / 14%);
+    border-top: 4px solid #c7a75e;
+    box-shadow: 0 16px 36px rgb(16 38 56 / 6%);
+  }
+  .route-content[data-route="/search"] .search-result,
+  .route-content[data-route="/media-centre"] .record-card,
+  .route-content[data-route^="/media-centre/"] .record-card {
+    transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+  }
+  .route-content[data-route="/search"] .search-result:hover,
+  .route-content[data-route="/media-centre"] .record-card:hover,
+  .route-content[data-route^="/media-centre/"] .record-card:hover {
+    transform: translateY(-2px);
+    border-color: rgb(39 116 168 / 42%);
+    box-shadow: 0 18px 36px rgb(16 38 56 / 9%);
+  }
+  .route-content[data-route^="/legal/"] .content-section {
+    padding-bottom: 1.3rem;
+    border-bottom: 1px solid rgb(16 38 56 / 11%);
+  }
+  .route-content .source-state,
+  .route-content .official-source-panel {
+    border-left: 3px solid #c7a75e;
+    background: linear-gradient(110deg, #f0f3ef, #fffefa);
+  }
+  @media (max-width: 760px) {
+    .route-content[data-route="/about-uganda"] .institutional-list,
+    .route-content[data-route="/the-state-house/past-presidents"] .institutional-list,
+    .route-content[data-route="/the-government/constitution"] .constitutional-reference-grid,
+    .route-content[data-route="/the-government/executive"] .institutional-list,
+    .route-content[data-route="/the-government/judiciary"] .institutional-list,
+    .route-content[data-route="/the-government/legislature"] .institutional-list {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}
