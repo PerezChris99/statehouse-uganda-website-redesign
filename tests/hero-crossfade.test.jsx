@@ -46,6 +46,9 @@ function allowMotion({ autoLoadImages = true } = {}) {
       this.onerror = null;
       this.complete = false;
       this.naturalWidth = 0;
+      this._src = "";
+      this.srcset = "";
+      this.sizes = "";
       preloadedImages.push(this);
     }
     set src(value) {
@@ -58,12 +61,13 @@ function allowMotion({ autoLoadImages = true } = {}) {
     }
     get src() { return this._src; }
     decode() { return Promise.resolve(); }
+    removeAttribute(name) { if (name === "srcset") this.srcset = ""; if (name === "sizes") this.sizes = ""; }
   }
   vi.stubGlobal("Image", MockImage);
 }
 
 describe("seven-image State House hero slideshow", () => {
-  it("renders seven approved photographs, with only the active and next image requested", () => {
+  it("renders seven approved photographs through responsive Netlify image transforms", () => {
     allowMotion();
     const { container } = render(<HeroCrossfade slides={slides} />);
 
@@ -75,8 +79,10 @@ describe("seven-image State House hero slideshow", () => {
     expect(screen.getByText("Photographer 1")).toBeInTheDocument();
 
     const images = [...container.querySelectorAll(".hero-carousel-slide img")];
-    expect(images[0].getAttribute("src")).toBe(slides[0].url);
-    expect(images[1].getAttribute("src")).toBe(slides[1].url);
+    expect(images[0].getAttribute("src")).toContain("/.netlify/images?");
+    expect(images[0].getAttribute("srcSet")).toContain("480w");
+    expect(images[0].getAttribute("srcSet")).toContain("1440w");
+    expect(images[1].getAttribute("src")).toContain("/.netlify/images?");
     expect(images.slice(2).every((image) => !image.hasAttribute("src"))).toBe(true);
     expect(images[0]).toHaveAttribute("loading", "eager");
     expect(images[1]).toHaveAttribute("loading", "eager");
@@ -92,6 +98,7 @@ describe("seven-image State House hero slideshow", () => {
 
     await act(async () => {
       vi.advanceTimersByTime(5020);
+      await Promise.resolve();
       await Promise.resolve();
       await Promise.resolve();
     });
@@ -111,7 +118,7 @@ describe("seven-image State House hero slideshow", () => {
     });
     expect(container.querySelector(".hero-carousel")).toHaveAttribute("data-active-index", "0");
 
-    const nextImage = preloadedImages.find((image) => image.src === slides[1].url);
+    const nextImage = preloadedImages.find((image) => image.srcset.includes(encodeURIComponent(slides[1].url)));
     expect(nextImage).toBeDefined();
     await act(async () => {
       nextImage.complete = true;
@@ -131,6 +138,7 @@ describe("seven-image State House hero slideshow", () => {
     const { container } = render(<HeroCrossfade slides={slides} />);
 
     await act(async () => {
+      await Promise.resolve();
       await Promise.resolve();
       await Promise.resolve();
     });
