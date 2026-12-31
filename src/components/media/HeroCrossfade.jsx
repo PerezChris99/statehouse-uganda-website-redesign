@@ -1,5 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { usePrefs } from "../../store.js";
+import {
+  fallbackToOriginalImage,
+  optimizedHeroImageProps,
+  preloadHeroImage
+} from "./optimizedHeroImage.js";
 
 const HERO_INTERVAL = 5000;
 const REQUIRED_SLIDES = 7;
@@ -35,6 +40,7 @@ export function HeroCrossfade({ slides = [] }) {
   const loadedIndexesRef = useRef(new Set());
   const failedIndexesRef = useRef(new Set());
   const preloadPromisesRef = useRef(new Map());
+  const pendingTargetRef = useRef(null);
   const pauseMotion = usePrefs((state) => state.pauseMotion);
 
   const markLoaded = useCallback((index) => {
@@ -57,8 +63,8 @@ export function HeroCrossfade({ slides = [] }) {
     });
   }, []);
 
-  // Preload and decode before changing the visible slide. The current photograph
-  // remains in place while a slow connection fetches the next one.
+  // Transform and edge-cache hero images at responsive widths. The helper
+  // retries the original public image once if the optimizer cannot serve it.
   const preloadSlide = useCallback((index) => {
     if (loadedIndexesRef.current.has(index)) return Promise.resolve(true);
     if (failedIndexesRef.current.has(index)) return Promise.resolve(false);
@@ -67,37 +73,38 @@ export function HeroCrossfade({ slides = [] }) {
     const slide = approvedSlides[index];
     if (!slide || typeof window === "undefined") return Promise.resolve(false);
 
-    const promise = new Promise((resolve) => {
-      const image = new Image();
-      let finished = false;
-      const finish = async (loaded) => {
-        if (finished) return;
-        finished = true;
-        if (loaded && image.naturalWidth > 0) {
-          try {
-            await image.decode?.();
-          } catch {
-            // A successfully loaded image can still be displayed when decode()
-            // is unsupported or rejects; the browser will decode it on paint.
-          }
-          markLoaded(index);
-          resolve(true);
-          return;
-        }
+    const promise = preloadHeroImage(slide.url, { sizes: "100vw", width: 1280, quality: 76 })
+      .then((ready) => {
+        if (ready) markLoaded(index);
+        else markFailed(index);
+        return ready;
+      })
+      .catch(() => {
         markFailed(index);
-        resolve(false);
-      };
-
-      image.decoding = "async";
-      image.onload = () => { void finish(true); };
-      image.onerror = () => { void finish(false); };
-      image.src = slide.url;
-      if (image.complete && image.naturalWidth > 0) void finish(true);
-    });
+        return false;
+      });
 
     preloadPromisesRef.current.set(index, promise);
     return promise;
   }, [approvedSlides, markFailed, markLoaded]);
+
+  const activateIndex = useCallback((index) => {
+    activeIndexRef.current = index;
+    setActiveIndex(index);
+  }, []);
+
+  const activateNextAvailable = useCallback(async (startingIndex) => {
+    for (let offset = 0; offset < approvedSlides.length; offset += 1) {
+      const candidate = (startingIndex + offset) % approvedSlides.length;
+      if (failedIndexesRef.current.has(candidate)) continue;
+      const ready = loadedIndexesRef.current.has(candidate) || await preloadSlide(candidate);
+      if (ready) {
+        activateIndex(candidate);
+        return true;
+      }
+    }
+    return false;
+  }, [activateIndex, approvedSlides.length, preloadSlide]);
 
   useEffect(() => {
     if (approvedSlides.length !== REQUIRED_SLIDES) return undefined;
@@ -118,33 +125,49 @@ export function HeroCrossfade({ slides = [] }) {
     };
   }, [approvedSlides.length]);
 
-  // Warm the next image immediately, not only when its five-second slot arrives.
   useEffect(() => {
     if (approvedSlides.length !== REQUIRED_SLIDES) return;
     const nextIndex = (activeIndex + 1) % REQUIRED_SLIDES;
-    void preloadSlide(nextIndex);
+    if (!failedIndexesRef.current.has(nextIndex)) void preloadSlide(nextIndex);
   }, [activeIndex, approvedSlides.length, preloadSlide]);
 
   useEffect(() => {
     if (cycleAnchor === null || approvedSlides.length !== REQUIRED_SLIDES) return undefined;
 
     const syncSlide = () => {
-      const targetIndex = Math.floor(Math.max(0, Date.now() - cycleAnchor) / HERO_INTERVAL) % REQUIRED_SLIDES;
-      if (targetIndex === activeIndexRef.current) return;
+      const scheduledIndex = Math.floor(Math.max(0, Date.now() - cycleAnchor) / HERO_INTERVAL) % REQUIRED_SLIDES;
+      let targetIndex = scheduledIndex;
+
+      for (let offset = 0; offset < REQUIRED_SLIDES; offset += 1) {
+        const candidate = (scheduledIndex + offset) % REQUIRED_SLIDES;
+        if (!failedIndexesRef.current.has(candidate)) {
+          targetIndex = candidate;
+          break;
+        }
+      }
+
+      if (targetIndex === activeIndexRef.current || pendingTargetRef.current === targetIndex) return;
+      pendingTargetRef.current = targetIndex;
       void preloadSlide(targetIndex).then((ready) => {
-        if (!ready || reducedMotion || pauseMotion || hovered || focused || !pageVisible) return;
-        activeIndexRef.current = targetIndex;
-        setActiveIndex(targetIndex);
+        pendingTargetRef.current = null;
+        if (!ready) {
+          void activateNextAvailable((targetIndex + 1) % REQUIRED_SLIDES);
+          return;
+        }
+        if (reducedMotion || pauseMotion || hovered || focused || !pageVisible) return;
+        activateIndex(targetIndex);
       });
     };
 
     syncSlide();
     if (reducedMotion || pauseMotion || hovered || focused || !pageVisible) return undefined;
 
-    // Check the wall-clock boundary without ever blanking the current image.
     const timer = window.setInterval(syncSlide, 500);
     return () => window.clearInterval(timer);
-  }, [activeIndex, approvedSlides.length, cycleAnchor, focused, hovered, pageVisible, pauseMotion, preloadSlide, reducedMotion]);
+  }, [
+    activeIndex, activateIndex, activateNextAvailable, approvedSlides.length,
+    cycleAnchor, focused, hovered, pageVisible, pauseMotion, preloadSlide, reducedMotion
+  ]);
 
   if (approvedSlides.length !== REQUIRED_SLIDES) return null;
 
@@ -170,11 +193,17 @@ export function HeroCrossfade({ slides = [] }) {
           const isActive = index === activeIndex;
           const isPreloadTarget = index === (activeIndex + 1) % REQUIRED_SLIDES;
           const shouldLoad = isActive || isPreloadTarget;
+          const imageProps = shouldLoad
+            ? optimizedHeroImageProps(slide.url, { sizes: "100vw", width: 1280, quality: 76 })
+            : { src: undefined, srcSet: undefined, sizes: undefined };
+
           return (
-            <figure className={`hero-carousel-slide ${isActive ? "is-active" : ""}`} key={slide.id} aria-hidden={!isActive}>
+            <figure className={"hero-carousel-slide " + (isActive ? "is-active" : "")} key={slide.id} aria-hidden={!isActive}>
               <img
-                className="parallax-photo"
-                src={shouldLoad ? slide.url : undefined}
+                className="hero-slide-image"
+                src={imageProps.src}
+                srcSet={imageProps.srcSet}
+                sizes={imageProps.sizes}
                 alt={isActive ? slide.alt : ""}
                 width={slide.width}
                 height={slide.height}
@@ -182,17 +211,10 @@ export function HeroCrossfade({ slides = [] }) {
                 fetchPriority={isActive ? "high" : "low"}
                 decoding="async"
                 onLoad={() => markLoaded(index)}
-                onError={() => {
+                onError={(event) => {
+                  if (fallbackToOriginalImage(event, slide.url)) return;
                   markFailed(index);
-                  if (isActive) {
-                    const fallbackIndex = (index + 1) % REQUIRED_SLIDES;
-                    void preloadSlide(fallbackIndex).then((ready) => {
-                      if (ready) {
-                        activeIndexRef.current = fallbackIndex;
-                        setActiveIndex(fallbackIndex);
-                      }
-                    });
-                  }
+                  if (isActive) void activateNextAvailable((index + 1) % REQUIRED_SLIDES);
                 }}
               />
             </figure>

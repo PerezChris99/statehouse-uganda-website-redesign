@@ -80,3 +80,22 @@ Findings are kept open until the fix is in the branch and the required re-audit 
 - **Root cause:** Header imagery was selected from a section-name index rather than the actual route. Multiple routes in the same section reused one generic photo.
 - **Fix:** Added a route-aware page hero image catalogue with contextual photographs and per-image alt text, source links, photographer/publisher credits and licence metadata. Most-specific route matching takes precedence over section fallback.
 - **Re-audit:** Main route families now have contextual photographs. Some closely related detail routes share the same subject, and the available image set does not provide a separate asset for every generated URL. Verify every image and its rights before public or official use.
+
+
+## APP-014 — Hero image layer mismatch and mobile black/glitch state
+- **Priority:** P1
+- **Root cause:** A legacy ten-photo CSS pseudo-element layer conflicted with the current seven-photo React slideshow. Desktop hid the true React image elements and depended on the obsolete CSS backgrounds; mobile explicitly disabled the pseudo-background and depended on third-party remote image loading. When those requests were slow or failed, the dark hero background was exposed. The shared interior page-header photo wrapper also lacked absolute full-size positioning.
+- **Fix:** Remove the stale pseudo-background and image-hiding rule; use one real responsive React image layer; set a blue fallback; make page-header image wrappers absolute/full size; add optimized responsive CDN paths, first-slide HTML preload, eager/high-priority requests, decode-before-transition and one-time original-source fallbacks. Reduce mobile overlays and disable slideshow parallax on mobile.
+- **Re-audit:** Source changes and regression tests are present. Netlify image CDN allow-list, preview tests and production deployment must pass. Cold/warm mobile network timing, screenshot review and real-device visual testing remain open until separately measured.
+
+## APP-015 — Hero photography was not using responsive edge delivery
+- **Priority:** P1
+- **Root cause:** Homepage and interior hero images were requested from Wikimedia URLs directly, without responsive srcset, high-priority page-specific loading, HTML preload for the initial slide or edge transformation/caching. One page header used a full original image.
+- **Fix:** Add the shared `optimizedHeroImage.js` helper, Netlify remote image configuration, 480/768/1024/1440 width candidates, 76 quality transforms, first-slide responsive preload and original-source fallback. Use a thumbnail source for the heavy coffee-farmer page hero.
+- **Re-audit:** Netlify production build with image transformation config must succeed; verify transformed image response formats, cold/warm cache behaviour, bytes transferred and phone LCP. Do not describe all images as instant before these measurements.
+
+## APP-016 — Institutional pages felt static
+- **Priority:** P2
+- **Root cause:** Most route content used static presentation with few purposeful transitions.
+- **Fix:** Add progressive IntersectionObserver reveals, staged homepage hero text entrance, dropdown/More-sheet settling, and restrained hover elevation on cards and featured links. Respect the OS reduced-motion setting and global motion pause.
+- **Re-audit:** Source and CSS reduced-motion guards are present; keyboard navigation, screen reader, reduced-motion and device visual review remain open.

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { pageHeroPhotos, pageHeroPhotoByRoute } from "../src/data/pageHeroPhotos.js";
+import { optimizedHeroImageProps } from "../src/components/media/optimizedHeroImage.js";
 
 describe("route-specific institutional page hero photography", () => {
   it("provides source, attribution, licence and alternative text for every image", () => {
@@ -41,5 +42,13 @@ describe("route-specific institutional page hero photography", () => {
     for (const [route, imageKey] of Object.entries(pageHeroPhotoByRoute)) {
       expect(pageHeroPhotos[imageKey], route).toBeDefined();
     }
+  });
+
+  it("routes page hero images through same-origin responsive Netlify image transforms", () => {
+    const props = optimizedHeroImageProps(pageHeroPhotos.parliament.url, { sizes: "100vw", width: 1280 });
+    expect(props.src).toMatch(/^\/\.netlify\/images\?/);
+    expect(props.srcSet).toContain("480w");
+    expect(props.srcSet).toContain("1440w");
+    expect(props.src).toContain(encodeURIComponent(pageHeroPhotos.parliament.url));
   });
 });

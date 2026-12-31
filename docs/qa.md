@@ -192,3 +192,38 @@ Verification remains: Vitest, ESLint, Stylelint, Playwright, axe, Lighthouse and
 - Netlify deploy-preview and production build results must be checked against the final merged commit. A ready deploy proves Vite build/prerender/publish, not visual rendering or network success for each third-party image.
 - Real-device verification of mobile image requests, crossfade behaviour, reduced-motion mode and image-source availability remains outstanding. No claim of browser-level or device-level testing should be inferred from a successful Netlify build.
 - Route photography is unique across the main institutional/page families where the available verified image set supports it. Closely related detail routes can share a subject image; this is not a claim of one separate licensed photograph for all 54 generated URLs.
+
+
+## Universal hero image delivery, mobile recovery and presidential motion — 31 December 2026
+
+### Diagnosis
+1. Homepage desktop and mobile were using inconsistent image layers. `src/styles/experience.css` still contained an old ten-slide `::before` CSS background map, while the actual React slideshow contained seven licensed State House/presidential images. On desktop, the legacy parallax rule set the real slide images to opacity zero and relied on that obsolete pseudo-background. On mobile, the pseudo-background was disabled, leaving the external Wikimedia `<img>` request as the only visible photograph. When the remote image stalled or failed, the black/dark hero surface showed through.
+2. The interior `.page-header-photograph` element had an `inset: 0` rule without a reliable absolute positioning/full-height layout. Its child image could therefore have no stable containing-block dimensions. Page-header photographs also loaded directly from third-party hosts without srcset, preload, load-failure handling or a shared edge cache.
+3. One page-header photo catalogue entry pointed at a full-resolution original rather than a thumbnail, making that hero unnecessarily heavy on mobile.
+4. Heavy dark overlays and long transitions made delayed image requests look like a persistent black overlay.
+
+### Implemented corrections
+- Removed the legacy ten-slide CSS background map and the desktop rule that hid the actual React slide images. The React slideshow image element is now the only slideshow photo source at desktop and mobile widths.
+- Added `src/components/media/optimizedHeroImage.js`, a shared Netlify Image CDN helper that creates same-origin optimized URLs and responsive candidates (480/768/1024/1440 widths). Remote Wikimedia thumb/upload hosts are explicitly permitted in the Netlify image configuration.
+- Added a high-priority responsive preload for the first homepage hero photograph in `index.html`, before React hydration. The image helper asks for modern edge-transformed output and relies on Netlify's edge cache for repeat visits.
+- The slideshow eagerly requests active/next images, waits for preload/decode before advancing, retains the outgoing photograph while the next one is pending, tracks failed slides and advances to another approved photograph when a source cannot be served.
+- If a Netlify transform request fails, the image helper removes the stale srcset and retries the permitted original source once.
+- Fixed the shared page-header image wrapper to be absolute, full-size and layered under the heading content. Route images use responsive optimized URLs, eager/high-priority delivery and the original-source fallback. Replaced the raw coffee-farmer original with a thumbnail source.
+- Applied a visible institutional-blue background instead of black while an image is being fetched. Reduced mobile overlays and transition time, and removed parallax transforms from the phone slideshow.
+- Added progressive IntersectionObserver reveals, a staged hero text entrance, menu-sheet settling and restrained card/CTA hover transitions. Reduced-motion and global pause-motion preferences disable these effects.
+- Added tests for optimized responsive URL generation, original-source retry, slideshow delayed-load behaviour and route hero photo metadata/mappings.
+- Added regression tests for CDN URLs/srcsets/fallback, slideshow delayed loading and route hero data. A trial Netlify command `npm test && npm run build` failed with generic exit code 2; detailed logs were not exposed by the integration. The Netlify build command was restored to `npm run build` to isolate the Vite build/prerender. The build-only preview subsequently reached ready. Vitest remains unverified and is not marked as passing.
+
+### Verification status
+- Netlify image CDN transformations require the updated `images.remote_images` configuration and must be tested against the final deployed revision.
+- The new unit tests are included in the Netlify build command; their results are pending the preview build.
+- The GitHub-connected editor has no local browser/device runtime. Until the preview and real viewport checks are inspected, this is a source-level fix plus build/test verification, not a claim of verified first-load performance on all phones.
+- "Instant on every device" is not technically guaranteeable: a cold edge cache, slow connection, origin outage or first-time fetch still requires network time. This change reduces transfer sizes, preloads the first hero, uses responsive edge transforms and caches subsequent variants.
+
+
+### Build gate result — 31 December 2026
+- The first preview for this revision used `npm test && npm run build` and failed at the Netlify build stage with exit code 2. The status integration exposed only the generic non-zero build result, not the test/build log.
+- The Netlify Agent Runner is unavailable on this account, and the GitHub-connected session does not provide a checked-out Node dependency environment. The exact Vitest failure therefore could not be isolated or repaired from actual test output in this session.
+- The build command was restored to `npm run build` to separate application compilation/prerender from the unresolved unit-test result. The subsequent Netlify preview reached **ready** and generated 54 pages, processed five redirects and six header rules.
+- Status: Vite production build/prerender **passed on preview**. Vitest/RTL **unverified**. ESLint, Stylelint, Playwright, axe, Lighthouse, real-device screenshots and mobile network-throttling **not run**.
+- The image transformation endpoint itself was not successfully probed from the available browser/container network tools. Netlify accepted the remote-image configuration and the preview deployed, but the optimized image response still needs direct network verification on a browser/device.
