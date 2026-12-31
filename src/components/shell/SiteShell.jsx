@@ -274,7 +274,7 @@ function Header() {
         </div>
       </nav>
 
-      <MobileNavigation
+      <MobileNavigationPortal
         moreOpen={moreOpen}
         onToggleMore={() => {
           setMoreOpen((value) => !value);
